@@ -1,0 +1,149 @@
+{
+  "fromPrice": "$25/mo",
+  "fees": {
+    "creditCardMonthly": "$5.00",
+    "creditCardAnnual": "3%"
+  },
+  "plans": {
+    "monthToMonth": {
+      "name": "Month-to-Month",
+      "description": "Pay one month at a time at the gym office. No 1-year promise - stop whenever you want.",
+      "notes": ["Pay by cash, check, or credit card.", "$5.00 convenience fee if using a credit card."]
+    },
+    "payInFull": {
+      "name": "Pay-In-Full Year",
+      "description": "Pay once upfront for the whole year. No monthly payments to worry about and our biggest discount.",
+      "notes": ["Pay by cash, check, or credit card.", "3% convenience fee if using a credit card."]
+    },
+    "yearPlan": {
+      "name": "1-Year Plan (Paid Monthly)",
+      "description": "Commit to 1 full year and pay once a month at the gym office instead of all upfront.",
+      "notes": ["Pay monthly at the office by cash or check for 12 months."]
+    }
+  },
+  "profiles": [
+    {
+      "id": "adult",
+      "label": "Adult",
+      "rate": "adult"
+    },
+    {
+      "id": "high-school",
+      "label": "High School Student",
+      "rate": "reduced"
+    },
+    {
+      "id": "college",
+      "label": "College Student",
+      "rate": "college",
+      "detail": "Full-Time"
+    },
+    {
+      "id": "family",
+      "label": "Family (2 to 4)",
+      "rate": "family"
+    },
+    {
+      "id": "senior",
+      "label": "Sr. Citizen",
+      "rate": "reduced"
+    },
+    {
+      "id": "veteran",
+      "label": "Veteran",
+      "rate": "reduced"
+    },
+    {
+      "id": "law-enforcement",
+      "label": "Law Enforcement",
+      "rate": "reduced"
+    }
+  ],
+  "rates": {
+    "adult": {
+      "label": "Adult",
+      "monthly": 45,
+      "yearly": 325,
+      "yearlySave": 215,
+      "plan": {
+        "monthly": 32,
+        "total": 384,
+        "save": 156
+      }
+    },
+    "reduced": {
+      "label": "High School, Sr. Citizen, Veteran, Law Enforcement",
+      "monthly": 25,
+      "yearly": 250,
+      "yearlySave": 50,
+      "plan": {
+        "monthly": 25,
+        "total": 300,
+        "save": 0
+      }
+    },
+    "college": {
+      "label": "College Student (Full-Time)",
+      "monthly": 30,
+      "yearly": 300,
+      "yearlySave": 60,
+      "plan": {
+        "monthly": 30,
+        "total": 360,
+        "save": 0
+      }
+    },
+    "family": {
+      "label": "Family (2 to 4)",
+      "monthly": 125,
+      "yearly": 800,
+      "yearlySave": 700,
+      "plan": {
+        "monthly": 80,
+        "total": 960,
+        "save": 540
+      },
+      "addOn": "Each additional member is +$10/mo on monthly plans or +$75/yr on Pay-In-Full.",
+      "extras": {
+        "monthly": "up to 4; $10/mo each additional",
+        "yearly": "up to 4; $75/yr each additional",
+        "plan": "up to 4; $10/mo each additional - $960/yr"
+      }
+    }
+  },
+  "rateOrder": [
+    "adult",
+    "reduced",
+    "college",
+    "family"
+  ],
+  "training": {
+    "eyebrow": "Optional Add-On",
+    "title": "Personal Fitness Training",
+    "subtext": "No contract required. Work 1-on-1 or get a custom plan built for your goals.",
+    "items": [
+      {
+        "label": "1 Session",
+        "price": "$40"
+      },
+      {
+        "label": "10-Session Package",
+        "price": "$30",
+        "unit": "/ session"
+      },
+      {
+        "label": "20-Session Package",
+        "price": "$25",
+        "unit": "/ session"
+      },
+      {
+        "label": "Custom Workout Plan",
+        "price": "$50"
+      },
+      {
+        "label": "Custom Diet Plan",
+        "price": "$50"
+      }
+    ]
+  }
+}

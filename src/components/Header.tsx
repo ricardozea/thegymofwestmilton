@@ -1,0 +1,145 @@
+import { useEffect, useRef, useState } from 'react'
+import ShaderPillButton from './ShaderPillButton'
+import Lifter from './Lifter'
+import ThemeToggle from './ThemeToggle'
+import { CloseIcon, MailIcon, MenuIcon, PhoneIcon, SunIcon, MoonIcon } from './icons'
+import { useTheme } from '../lib/theme'
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Memberships', href: '/memberships' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact Us', href: '/contact' },
+]
+
+const isCurrent = (href: string) => window.location.pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
+
+export function Brand({ compact = false }: { compact?: boolean }) {
+  return (
+    <a href="/" className="tgwm-brand" aria-label="The GYM of West Milton - home">
+      <span className="tgwm-brand__mark">
+        <Lifter size={28} />
+      </span>
+      <span className="tgwm-brand__text">
+        The GYM
+        <small className={compact ? 'hidden sm:block' : undefined}>of West Milton</small>
+      </span>
+    </a>
+  )
+}
+
+export default function Header() {
+  const { theme, toggle } = useTheme()
+  const [open, setOpen] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false)
+    }
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onMq = () => mq.matches && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    mq.addEventListener('change', onMq)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+      mq.removeEventListener('change', onMq)
+    }
+  }, [open])
+
+  return (
+    <header ref={headerRef} className="tgwm-header">
+      <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
+        <a href="/" className="tgwm-logo-link flex shrink-0 items-center" aria-label="The GYM of West Milton - home">
+          <img
+            src="/images/logo-tgwm.svg"
+            alt="The GYM of West Milton"
+            width={464}
+            height={292}
+            className="tgwm-logo block h-14 w-auto max-w-none lg:h-[84px]"
+          />
+        </a>
+
+        {/* Desktop navigation */}
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
+          {NAV_LINKS.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="tgwm-nav-link"
+              aria-current={isCurrent(l.href) ? 'page' : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Desktop actions */}
+        <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
+          <ThemeToggle theme={theme} onToggle={toggle} />
+          <ShaderPillButton href="/contact" small className="whitespace-nowrap">
+            Join / Contact
+          </ShaderPillButton>
+        </div>
+
+        {/* Mobile permanent action bar */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <ShaderPillButton href="tel:9372393134" small aria-label="Call The GYM">
+            Call
+            <PhoneIcon size={18} />
+          </ShaderPillButton>
+          <a href="/contact" className="tgwm-action tgwm-action--message">
+            Contact
+            <MailIcon size={18} />
+          </a>
+          <button
+            type="button"
+            className="tgwm-icon-btn"
+            aria-expanded={open}
+            aria-controls="tgwm-mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+      </div>
+
+      {/* Always mounted so the 300ms slide-out is visible; hidden from AT/focus while closed */}
+      {(
+        <div id="tgwm-mobile-menu" className="tgwm-menu lg:hidden" data-open={open} aria-hidden={!open}>
+          <div className="tgwm-menu__panel">
+          <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="tgwm-menu__link"
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {l.label}
+              </a>
+            ))}
+            <button type="button" className="tgwm-menu__theme" onClick={() => {
+                toggle()
+                setOpen(false)
+              }} aria-pressed={theme === 'dark'}>
+              <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
+              <span className="tgwm-icon-btn" aria-hidden="true">
+                {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+              </span>
+            </button>
+          </nav>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}

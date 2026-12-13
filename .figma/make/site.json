@@ -1,0 +1,10 @@
+{
+  "description": "Explore memberships, equipment, coaching, hours, and member reviews at this family-owned West Milton gym, then call or message to get started.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

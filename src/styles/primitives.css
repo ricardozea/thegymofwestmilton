@@ -1,0 +1,237 @@
+/* Color primitives (TGWM). Light is the default; dark overrides via [data-theme="dark"]. */
+
+:root {
+  /* carbon-black: static Light and Dark ramps (Dark "50*" normalized to 50) */
+  --color-carbon-black-light-50: #fcfcfc;
+  --color-carbon-black-light-100: #e0e0e0;
+  --color-carbon-black-light-200: #c5c5c5;
+  --color-carbon-black-light-300: #aaaaaa;
+  --color-carbon-black-light-400: #909090;
+  --color-carbon-black-light-500: #676767;
+  --color-carbon-black-light-600: #5f5f5f;
+  --color-carbon-black-light-700: #484848;
+  --color-carbon-black-light-800: #323232;
+  --color-carbon-black-light-900: #1e1e1e;
+  --color-carbon-black-light-950: #0b0b0b;
+  --color-carbon-black-dark-50: #121212;
+  --color-carbon-black-dark-100: #252525;
+  --color-carbon-black-dark-200: #393939;
+  --color-carbon-black-dark-300: #4e4e4e;
+  --color-carbon-black-dark-400: #656565;
+  --color-carbon-black-dark-500: #7c7c7c;
+  --color-carbon-black-dark-600: #949494;
+  --color-carbon-black-dark-700: #adadad;
+  --color-carbon-black-dark-800: #c7c7c7;
+  --color-carbon-black-dark-900: #e1e1e1;
+  --color-carbon-black-dark-950: #fdfdfd;
+
+  /* carbon-black: active ramp, follows theme */
+  --color-carbon-black-50: var(--color-carbon-black-light-50);
+  --color-carbon-black-100: var(--color-carbon-black-light-100);
+  --color-carbon-black-200: var(--color-carbon-black-light-200);
+  --color-carbon-black-300: var(--color-carbon-black-light-300);
+  --color-carbon-black-400: var(--color-carbon-black-light-400);
+  --color-carbon-black-500: var(--color-carbon-black-light-500);
+  --color-carbon-black-600: var(--color-carbon-black-light-600);
+  --color-carbon-black-700: var(--color-carbon-black-light-700);
+  --color-carbon-black-800: var(--color-carbon-black-light-800);
+  --color-carbon-black-900: var(--color-carbon-black-light-900);
+  --color-carbon-black-950: var(--color-carbon-black-light-950);
+
+  /* tgwm */
+  --tgwm-50: #f7fdf2;
+  --tgwm-100: #ebf8dd;
+  --tgwm-200: #d9f3bf;
+  --tgwm-300: #c0eb94;
+  --tgwm-400: #a6e369;
+  --tgwm-500: #8dda3e;
+  --tgwm-600: #6bb322;
+  --tgwm-700: #538b1a;
+  --tgwm-800: #3b6313;
+  --tgwm-900: #243c0b;
+  --tgwm-950: #111e06;
+
+  /* heavy-metal */
+  --heavy-metal-50: #f7f8f6;
+  --heavy-metal-100: #eaede8;
+  --heavy-metal-200: #d8ded4;
+  --heavy-metal-300: #bec8b7;
+  --heavy-metal-400: #a4b29a;
+  --heavy-metal-500: #8a9c7d;
+  --heavy-metal-600: #708263;
+  --heavy-metal-700: #57654d;
+  --heavy-metal-800: #3e4837;
+  --heavy-metal-900: #2c3327;
+  --heavy-metal-950: #0f110d;
+
+  /* camouflage-green */
+  --camouflage-green-50: #f7f7f7;
+  --camouflage-green-100: #ebebeb;
+  --camouflage-green-200: #d9d9d9;
+  --camouflage-green-300: #bfbfbf;
+  --camouflage-green-400: #a6a6a6;
+  --camouflage-green-500: #8c8c8c;
+  --camouflage-green-600: #737770;
+  --camouflage-green-700: #595959;
+  --camouflage-green-800: #404040;
+  --camouflage-green-900: #262626;
+  --camouflage-green-950: #131313;
+
+  /* emerald */
+  --emerald-50: #f2fdf8;
+  --emerald-100: #dcf9ec;
+  --emerald-200: #bef3db;
+  --emerald-300: #93ebc3;
+  --emerald-400: #68e4ab;
+  --emerald-500: #3ddc93;
+  --emerald-600: #23c27a;
+  --emerald-700: #1b975f;
+  --emerald-800: #16794c;
+  --emerald-900: #0c4129;
+  --emerald-950: #062217;
+
+  /* crimson-red */
+  --crimson-red-50: #fdf2f3;
+  --crimson-red-100: #f9dcdf;
+  --crimson-red-200: #f4bec3;
+  --crimson-red-300: #ec929b;
+  --crimson-red-400: #e46773;
+  --crimson-red-500: #dd3c4b;
+  --crimson-red-600: #c82333;
+  --crimson-red-700: #941a26;
+  --crimson-red-800: #601118;
+  --crimson-red-900: #2c080b;
+  --crimson-red-950: #160405;
+
+  /* cobalt-blue */
+  --cobalt-blue-50: #f2f7fd;
+  --cobalt-blue-100: #dce9f9;
+  --cobalt-blue-200: #bdd6f5;
+  --cobalt-blue-300: #91bbee;
+  --cobalt-blue-400: #659fe7;
+  --cobalt-blue-500: #3984e0;
+  --cobalt-blue-600: #1d63b8;
+  --cobalt-blue-700: #174d8f;
+  --cobalt-blue-800: #103766;
+  --cobalt-blue-900: #0a213d;
+  --cobalt-blue-950: #051221;
+
+  /* amber-gold */
+  --amber-gold-50: #fef6f0;
+  --amber-gold-100: #fde8d8;
+  --amber-gold-200: #fbd4b6;
+  --amber-gold-300: #f9b786;
+  --amber-gold-400: #f69b55;
+  --amber-gold-500: #f47e24;
+  --amber-gold-600: #db650b;
+  --amber-gold-700: #b45309;
+  --amber-gold-800: #7a3806;
+  --amber-gold-900: #3f1d03;
+  --amber-gold-950: #180c01;
+}
+
+[data-theme="dark"] {
+  /* carbon-black active ramp */
+  --color-carbon-black-50: var(--color-carbon-black-dark-50);
+  --color-carbon-black-100: var(--color-carbon-black-dark-100);
+  --color-carbon-black-200: var(--color-carbon-black-dark-200);
+  --color-carbon-black-300: var(--color-carbon-black-dark-300);
+  --color-carbon-black-400: var(--color-carbon-black-dark-400);
+  --color-carbon-black-500: var(--color-carbon-black-dark-500);
+  --color-carbon-black-600: var(--color-carbon-black-dark-600);
+  --color-carbon-black-700: var(--color-carbon-black-dark-700);
+  --color-carbon-black-800: var(--color-carbon-black-dark-800);
+  --color-carbon-black-900: var(--color-carbon-black-dark-900);
+  --color-carbon-black-950: var(--color-carbon-black-dark-950);
+
+  /* tgwm */
+  --tgwm-50: #1c2f09;
+  --tgwm-100: #2a460d;
+  --tgwm-200: #457316;
+  --tgwm-300: #61a21f;
+  --tgwm-400: #73c024;
+  --tgwm-500: #85d830;
+  --tgwm-600: #96dd4e;
+  --tgwm-700: #b1e67c;
+  --tgwm-800: #d2f0b3;
+  --tgwm-900: #ebf9dd;
+  --tgwm-950: #f8fdf2;
+
+  /* heavy-metal */
+  --heavy-metal-50: #1a2a0e;
+  --heavy-metal-100: #233a13;
+  --heavy-metal-200: #375a1e;
+  --heavy-metal-300: #436e25;
+  --heavy-metal-400: #5a9431;
+  --heavy-metal-500: #77c043;
+  --heavy-metal-600: #9bd174;
+  --heavy-metal-700: #bde0a3;
+  --heavy-metal-800: #d9edca;
+  --heavy-metal-900: #edf7e6;
+  --heavy-metal-950: #f4faf0;
+
+  /* camouflage-green */
+  --camouflage-green-50: #1c1c1c;
+  --camouflage-green-100: #2b2b2b;
+  --camouflage-green-200: #494949;
+  --camouflage-green-300: #686868;
+  --camouflage-green-400: #7a7a7a;
+  --camouflage-green-500: #8c8c8c;
+  --camouflage-green-600: #9e9e9e;
+  --camouflage-green-700: #bababa;
+  --camouflage-green-800: #dbdbdb;
+  --camouflage-green-900: #f4f4f4;
+  --camouflage-green-950: #fbfbfb;
+
+  /* emerald */
+  --emerald-50: #092f1e;
+  --emerald-100: #0d462c;
+  --emerald-200: #157549;
+  --emerald-300: #1b935c;
+  --emerald-400: #20b16f;
+  --emerald-500: #28d888;
+  --emerald-600: #5de2a5;
+  --emerald-700: #92ebc3;
+  --emerald-800: #c1f4dc;
+  --emerald-900: #e1faef;
+  --emerald-950: #f7fefb;
+
+  /* crimson-red */
+  --crimson-red-50: #30080c;
+  --crimson-red-100: #490d13;
+  --crimson-red-200: #7e1620;
+  --crimson-red-300: #b41f2e;
+  --crimson-red-400: #d22536;
+  --crimson-red-500: #dd3e4d;
+  --crimson-red-600: #e25c69;
+  --crimson-red-700: #e9838d;
+  --crimson-red-800: #f2b7bc;
+  --crimson-red-900: #f9dee1;
+  --crimson-red-950: #fdf4f4;
+
+  /* cobalt-blue */
+  --cobalt-blue-50: #07182c;
+  --cobalt-blue-100: #0a2342;
+  --cobalt-blue-200: #123d72;
+  --cobalt-blue-300: #1a57a2;
+  --cobalt-blue-400: #1d63b8;
+  --cobalt-blue-500: #206cc9;
+  --cobalt-blue-600: #3b86e0;
+  --cobalt-blue-700: #74a9e9;
+  --cobalt-blue-800: #acccf2;
+  --cobalt-blue-900: #d8e7f9;
+  --cobalt-blue-950: #e9f1fc;
+
+  /* amber-gold */
+  --amber-gold-50: #351903;
+  --amber-gold-100: #562704;
+  --amber-gold-200: #974608;
+  --amber-gold-300: #a04a08;
+  --amber-gold-400: #e66300;
+  --amber-gold-500: #f37616;
+  --amber-gold-600: #f58f41;
+  --amber-gold-700: #f8b27d;
+  --amber-gold-800: #fbd3b4;
+  --amber-gold-900: #fdeadc;
+  --amber-gold-950: #fef9f4;
+}

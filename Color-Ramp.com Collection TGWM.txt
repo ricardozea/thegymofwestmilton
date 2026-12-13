@@ -1,0 +1,233 @@
+***
+Collection Name: "TGWM"
+Color Space: HSL
+
+Save this JSON file to restore this color ramp here on Color-Ramp.com. Both ".json" or ".txt" file extensions are supported.
+
+This JSON file is NOT to be used with the Figma plugin. For that, use the provided Dual Ramps or Single Ramp JSON formats.
+***
+
+{
+  "collections": [
+    {
+      "id": "bqj1zow7stl",
+      "name": "TGWM",
+      "createdAt": "2026-11-29T03:26:30.410Z",
+      "colors": [
+        {
+          "id": "pkgv7dt908s",
+          "name": "TGWM",
+          "base": "#6bb322",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T16:45:27.301Z",
+          "lightRamp": {
+            "50": "#f7fdf2",
+            "100": "#ebf8dd",
+            "200": "#d9f3bf",
+            "300": "#c0eb94",
+            "400": "#a6e369",
+            "500": "#8dda3e",
+            "600": "#6bb322",
+            "700": "#538b1a",
+            "800": "#3b6313",
+            "900": "#243c0b",
+            "950": "#111e06"
+          },
+          "darkRamp": {
+            "50": "#1c2f09",
+            "100": "#2a460d",
+            "200": "#457316",
+            "300": "#61a21f",
+            "400": "#73c024",
+            "500": "#85d830",
+            "600": "#96dd4e",
+            "700": "#b1e67c",
+            "800": "#d2f0b3",
+            "900": "#ebf9dd",
+            "950": "#f8fdf2"
+          }
+        },
+        {
+          "id": "9x7gvrvbqqb",
+          "name": "Heavy Metal",
+          "base": "#2c3327",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:50:13.355Z",
+          "lightRamp": {
+            "50": "#f7f8f6",
+            "100": "#eaede8",
+            "200": "#d8ded4",
+            "300": "#bec8b7",
+            "400": "#a4b29a",
+            "500": "#8a9c7d",
+            "600": "#708263",
+            "700": "#57654d",
+            "800": "#3e4837",
+            "900": "#2c3327",
+            "950": "#0f110d"
+          },
+          "darkRamp": {
+            "50": "#1a2a0e",
+            "100": "#233a13",
+            "200": "#375a1e",
+            "300": "#436e25",
+            "400": "#5a9431",
+            "500": "#77c043",
+            "600": "#9bd174",
+            "700": "#bde0a3",
+            "800": "#d9edca",
+            "900": "#edf7e6",
+            "950": "#f4faf0"
+          }
+        },
+        {
+          "id": "99aw2sqe3wp",
+          "name": "Camouflage Green",
+          "base": "#737770",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:51:32.562Z",
+          "lightRamp": {
+            "50": "#f7f7f7",
+            "100": "#ebebeb",
+            "200": "#d9d9d9",
+            "300": "#bfbfbf",
+            "400": "#a6a6a6",
+            "500": "#8c8c8c",
+            "600": "#737770",
+            "700": "#595959",
+            "800": "#404040",
+            "900": "#262626",
+            "950": "#131313"
+          },
+          "darkRamp": {
+            "50": "#1c1c1c",
+            "100": "#2b2b2b",
+            "200": "#494949",
+            "300": "#686868",
+            "400": "#7a7a7a",
+            "500": "#8c8c8c",
+            "600": "#9e9e9e",
+            "700": "#bababa",
+            "800": "#dbdbdb",
+            "900": "#f4f4f4",
+            "950": "#fbfbfb"
+          }
+        },
+        {
+          "id": "sai93b8dt8a",
+          "name": "Emerald",
+          "base": "#16794c",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:58:16.022Z",
+          "lightRamp": {
+            "50": "#f2fdf8",
+            "100": "#dcf9ec",
+            "200": "#bef3db",
+            "300": "#93ebc3",
+            "400": "#68e4ab",
+            "500": "#3ddc93",
+            "600": "#23c27a",
+            "700": "#1b975f",
+            "800": "#16794c",
+            "900": "#0c4129",
+            "950": "#062217"
+          },
+          "darkRamp": {
+            "50": "#092f1e",
+            "100": "#0d462c",
+            "200": "#157549",
+            "300": "#1b935c",
+            "400": "#20b16f",
+            "500": "#28d888",
+            "600": "#5de2a5",
+            "700": "#92ebc3",
+            "800": "#c1f4dc",
+            "900": "#e1faef",
+            "950": "#f7fefb"
+          }
+        },
+        {
+          "id": "yk55mpxmlo",
+          "name": "Crimson Red",
+          "base": "#c82333",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:58:30.069Z",
+          "lightRamp": {
+            "50": "#fdf2f3",
+            "100": "#f9dcdf",
+            "200": "#f4bec3",
+            "300": "#ec929b",
+            "400": "#e46773",
+            "500": "#dd3c4b",
+            "600": "#c82333",
+            "700": "#941a26",
+            "800": "#601118",
+            "900": "#2c080b",
+            "950": "#160405"
+          },
+          "darkRamp": {
+            "50": "#30080c",
+            "100": "#490d13",
+            "200": "#7e1620",
+            "300": "#b41f2e",
+            "400": "#d22536",
+            "500": "#dd3e4d",
+            "600": "#e25c69",
+            "700": "#e9838d",
+            "800": "#f2b7bc",
+            "900": "#f9dee1",
+            "950": "#fdf4f4"
+          }
+        },
+        {
+          "id": "h5o7h0c7skg",
+          "name": "Cobalt Blue",
+          "base": "#1d63b8",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:58:41.189Z"
+        },
+        {
+          "id": "65qo86eq36p",
+          "name": "Amber Gold",
+          "base": "#b45309",
+          "defaultMode": "light",
+          "vibrancy": 0,
+          "createdAt": "2026-12-04T04:58:53.165Z",
+          "lightRamp": {
+            "50": "#fef6f0",
+            "100": "#fde8d8",
+            "200": "#fbd4b6",
+            "300": "#f9b786",
+            "400": "#f69b55",
+            "500": "#f47e24",
+            "600": "#db650b",
+            "700": "#b45309",
+            "800": "#7a3806",
+            "900": "#3f1d03",
+            "950": "#180c01"
+          },
+          "darkRamp": {
+            "50": "#351903",
+            "100": "#562704",
+            "200": "#974608",
+            "300": "#a04a08",
+            "400": "#e66300",
+            "500": "#f37616",
+            "600": "#f58f41",
+            "700": "#f8b27d",
+            "800": "#fbd3b4",
+            "900": "#fdeadc",
+            "950": "#fef9f4"
+          }
+        }
+      ],
+      "tokenCount": 7
+    }
+  ]
+}

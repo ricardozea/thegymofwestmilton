@@ -1,0 +1,275 @@
+import type React from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+
+const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
+
+const FRAG = `
+precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform float u_hover;
+uniform vec3 u_color;
+uniform float u_dpr;
+uniform vec2 u_mouse; // device px, y up
+
+float hash(vec2 p){
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+// Signed distance to a pill (rounded box with radius = half height)
+float sdPill(vec2 p, vec2 half_, float r){
+  vec2 q = abs(p) - (half_ - r);
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+void main(){
+  vec2 res = u_resolution;
+  vec2 p = gl_FragCoord.xy - 0.5 * res;
+  float r = res.y * 0.5;
+  float d = sdPill(p, 0.5 * res, r);
+  float px = u_dpr; // exactly one css pixel in device pixels
+  float shape = 1.0 - smoothstep(-1.0, 0.5, d);
+
+  // Resting state: high-contrast base with a beam travelling the perimeter
+  vec3 base = vec3(0.06, 0.07, 0.055);
+  // crisp 1 css px band hugging the inner edge of the pill
+  float edge = 1.0 - smoothstep(0.5 * px, 0.5 * px + 1.0, abs(d + 0.5 * px));
+  // Arc-length parameter of this pixel along the capsule outline, measured clockwise from top centre.
+  // Straight edges are length 2s each, end caps are pi*r each, so the beam moves at constant speed.
+  float s = max(0.5 * res.x - r, 0.0);
+  float L = 4.0 * s + 6.28318 * r;
+  float t;
+  if (abs(p.x) <= s) {
+    t = p.y >= 0.0 ? p.x : 2.0 * s + 3.14159 * r - p.x;
+  } else if (p.x > 0.0) {
+    t = s + r * atan(p.x - s, p.y);
+  } else {
+    t = 3.0 * s + 3.14159 * r + r * atan(-(p.x + s), -p.y);
+  }
+  float head = u_time * 44.0 * px; // ~44 css px per second (about 10s per loop on a typical button)
+  float a = (mod(t - head + 0.5 * L, L) - 0.5 * L) / L * 6.28318; // signed arc behind the head, in radians-equivalent
+  float tail = a < 0.0 ? exp(a * 0.9) : exp(-a * 10.0);
+  float beam = edge * (0.22 + 2.4 * tail);
+  vec3 rest = base + u_color * 0.07 + u_color * beam + vec3(0.9) * edge * pow(tail, 4.0) * 0.5;
+  rest += u_color * exp(-max(-d, 0.0) / (7.0 * px)) * tail * 0.4; // soft inner glow
+
+  // Hover state: illuminated green surface with a shimmering dot matrix
+  float cell = 4.0 * px;
+  vec2 g = gl_FragCoord.xy / cell;
+  vec2 id = floor(g);
+  float n = hash(id);
+  float pulse = 0.5 + 0.5 * sin(u_time * 2.2 + n * 6.2831 + id.x * 0.12);
+  float flick = step(0.93, hash(id + floor(u_time * 6.0))) * 0.6;
+  float dotMask = smoothstep(0.52, 0.28, length(fract(g) - 0.5));
+  // Lit dots ride a sweep that travels across the pill; gaps stay darker so the matrix reads clearly.
+  // Surface never drops below ~60% of the brand colour so the dark label keeps AA contrast.
+  float sweep = 0.5 + 0.5 * sin((gl_FragCoord.x / res.x) * 7.0 - u_time * 4.0 + n * 1.5);
+  // Dark green-tinted surface lit by a spotlight that follows the pointer.
+  float md = length(gl_FragCoord.xy - u_mouse) / (px * 70.0);
+  float spot = exp(-md * md * 1.6);
+  vec3 dark = vec3(0.045, 0.06, 0.04) + u_color * 0.10;
+  float dots = dotMask * (0.30 * pulse + 0.70 * sweep) + 0.25 * flick * dotMask;
+  vec3 lit = dark + u_color * spot * 0.34;                 // soft pool of light
+  lit += u_color * dotMask * (0.10 + 0.75 * spot) * (0.35 + 0.65 * dots) * 0.9; // dots brighten near the pointer
+  lit += u_color * edge * 0.2;
+
+  vec3 col = mix(rest, lit, smoothstep(0.0, 1.0, u_hover));
+  gl_FragColor = vec4(col * shape, shape);
+}
+`
+
+function hexToRgb(h: string): [number, number, number] {
+  const n = parseInt(h.slice(1), 16)
+  return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
+}
+const LIGHT = hexToRgb('#6BB322')
+const DARK = hexToRgb('#85D830')
+
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+export default function ShaderPillButton({
+  href,
+  type,
+  children,
+  small = false,
+  className = '',
+}: {
+  /** Renders a link when provided; otherwise a native <button>. */
+  href?: string
+  type?: 'button' | 'submit' | 'reset'
+  children: ReactNode
+  small?: boolean
+  className?: string
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const target = useRef(0)
+  const pointer = useRef({ x: 0, y: 0 })
+  const snap = useRef(true) // jump the light to the entry point instead of flying in from the old spot
+  const [lit, setLit] = useState(false)
+  const [fallback, setFallback] = useState(() => reducedMotion())
+
+  const set = (v: boolean) => {
+    target.current = v ? 1 : 0
+    setLit(v)
+  }
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas || fallback) return
+    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true })
+    if (!gl) {
+      setFallback(true)
+      return
+    }
+    const compile = (type: number, src: string) => {
+      const s = gl.createShader(type)!
+      gl.shaderSource(s, src)
+      gl.compileShader(s)
+      return s
+    }
+    const vs = compile(gl.VERTEX_SHADER, VERT)
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG)
+    const prog = gl.createProgram()!
+    gl.attachShader(prog, vs)
+    gl.attachShader(prog, fs)
+    gl.linkProgram(prog)
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn('ShaderPillButton: shader failed to build', gl.getShaderInfoLog(fs))
+      setFallback(true)
+      return
+    }
+    gl.useProgram(prog)
+    const buf = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    const loc = gl.getAttribLocation(prog, 'p')
+    gl.enableVertexAttribArray(loc)
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+    const uTime = gl.getUniformLocation(prog, 'u_time')
+    const uRes = gl.getUniformLocation(prog, 'u_resolution')
+    const uHover = gl.getUniformLocation(prog, 'u_hover')
+    const uColor = gl.getUniformLocation(prog, 'u_color')
+    const uDpr = gl.getUniformLocation(prog, 'u_dpr')
+    const uMouse = gl.getUniformLocation(prog, 'u_mouse')
+
+    let w = 1
+    let h = 1
+    const resize = () => {
+      const dpr = window.devicePixelRatio || 1
+      const r = canvas.getBoundingClientRect()
+      w = Math.max(1, Math.round(r.width * dpr))
+      h = Math.max(1, Math.round(r.height * dpr))
+      canvas.width = w
+      canvas.height = h
+      gl.viewport(0, 0, w, h)
+    }
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+    resize()
+
+    let visible = true
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    io.observe(canvas)
+
+    let hover = 0
+    let mx = 0
+    let my = 0
+    let last = performance.now()
+    let raf = 0
+    const start = performance.now()
+    const frame = () => {
+      raf = requestAnimationFrame(frame)
+      if (!visible || document.hidden) return
+      const dprNow = window.devicePixelRatio || 1
+      const tx = pointer.current.x * dprNow
+      const ty = h - pointer.current.y * dprNow
+      const now = performance.now()
+      const dt = Math.min((now - last) / 1000, 0.1)
+      last = now
+      if (snap.current) {
+        mx = tx
+        my = ty
+        snap.current = false
+      } else {
+        // frame-rate independent damping, tau ~0.11s (~0.14 per 60fps frame)
+        const k = 1 - Math.exp(-dt / 0.11)
+        mx += (tx - mx) * k
+        my += (ty - my) * k
+      }
+      hover += (target.current - hover) * 0.14
+      if (Math.abs(target.current - hover) < 0.001) hover = target.current
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark'
+      const c = dark ? DARK : LIGHT
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniform1f(uTime, (performance.now() - start) / 1000)
+      gl.uniform2f(uRes, w, h)
+      gl.uniform1f(uHover, hover)
+      gl.uniform2f(uMouse, mx, my)
+      gl.uniform1f(uDpr, window.devicePixelRatio || 1)
+      gl.uniform3f(uColor, c[0], c[1], c[2])
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    }
+    raf = requestAnimationFrame(frame)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      gl.deleteBuffer(buf)
+      gl.deleteProgram(prog)
+      gl.deleteShader(vs)
+      gl.deleteShader(fs)
+    }
+  }, [fallback])
+
+  const track = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    pointer.current = { x: e.clientX - r.left, y: e.clientY - r.top }
+  }
+
+  const shared = {
+    className: `tgwm-btn tgwm-shaderbtn${small ? ' tgwm-btn--sm' : ''}${fallback ? ' tgwm-shaderbtn--static' : ''} ${className}`,
+    'data-lit': lit,
+    onPointerEnter: (e: React.PointerEvent<HTMLElement>) => {
+      track(e)
+      snap.current = true
+      set(true)
+    },
+    onPointerMove: track,
+    onPointerLeave: () => set(false),
+    onFocus: (e: React.FocusEvent<HTMLElement>) => {
+      const r = e.currentTarget.getBoundingClientRect()
+      pointer.current = { x: r.width / 2, y: r.height / 2 }
+      snap.current = true
+      set(true)
+    },
+    onBlur: () => set(false),
+  }
+  const content = (
+    <>
+      {!fallback && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full rounded-full"
+        />
+      )}
+      <span className="tgwm-shaderbtn__label">{children}</span>
+    </>
+  )
+
+  return href !== undefined ? (
+    <a href={href} {...shared}>
+      {content}
+    </a>
+  ) : (
+    <button type={type ?? 'button'} {...shared}>
+      {content}
+    </button>
+  )
+}

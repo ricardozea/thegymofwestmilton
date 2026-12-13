@@ -1,0 +1,12 @@
+{
+  "openTime": "4:00 AM",
+  "closeTime": "11:00 PM",
+  "openShort": "4 AM",
+  "closeShort": "11 PM",
+  "openHour": 4,
+  "openMinute": 0,
+  "closeHour": 23,
+  "closeMinute": 0,
+  "days": "daily",
+  "timezone": "America/New_York"
+}

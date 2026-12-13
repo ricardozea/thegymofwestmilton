@@ -1,0 +1,236 @@
+/*
+  Semantic tokens mapped from primitives. 60-30-10:
+  60% Camouflage Green surfaces, 30% Heavy Metal type + cards, 10% TGWM Green accent.
+*/
+:root {
+  color-scheme: light;
+
+  /* 60% - surfaces */
+  --bg-page: var(--camouflage-green-50);
+  --bg-surface: var(--camouflage-green-100);
+  --bg-surface-elevated: var(--camouflage-green-50);
+  --bg-inverse: var(--heavy-metal-950);
+
+  /* 30% - typography and structure */
+  --text-primary: var(--heavy-metal-950);
+  --text-secondary: var(--heavy-metal-900);
+  --text-muted: var(--heavy-metal-700);
+  --text-inverse: var(--tgwm-950); /* dark ink on the green accent (6.6:1 on #6bb322) */
+  --text-on-inverse: var(--camouflage-green-50);
+  --text-accent: var(--tgwm-800);
+  --border-subtle: var(--camouflage-green-200);
+
+  /* 10% - accent */
+  --accent-primary: var(--tgwm-600);
+  --accent-primary-hover: var(--tgwm-700);
+  --accent-soft: var(--tgwm-100);
+  --accent-on-inverse: var(--tgwm-500);
+  --accent-on-inverse-hover: var(--tgwm-400);
+  --accent-on-inverse-text: var(--tgwm-950);
+
+
+  /* Carbon Black neutral semantics (Light) */
+  --bg-page: var(--color-carbon-black-50);
+  --bg-surface: color-mix(in srgb, var(--color-carbon-black-50) 55%, var(--color-carbon-black-100));
+  --bg-surface-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: var(--color-carbon-black-50);
+  --bg-modal: #ffffff;
+  --bg-input: #ffffff;
+  --bg-placeholder: var(--color-carbon-black-100);
+  --bg-inverse: var(--color-carbon-black-950);
+  --text-primary: var(--color-carbon-black-950);
+  --text-secondary: var(--color-carbon-black-900);
+  --text-muted: var(--color-carbon-black-700);
+  --text-on-inverse: #fdfdfd;
+  --border-subtle: var(--color-carbon-black-200);
+  --border-card: var(--color-carbon-black-100);
+  --border-input: var(--color-carbon-black-500);
+  --border-divider: var(--color-carbon-black-100);
+  --border-grid: var(--color-carbon-black-100);
+  --icon-default: var(--color-carbon-black-900);
+  --icon-muted: var(--color-carbon-black-700);
+  --icon-interactive: var(--tgwm-700);
+  --icon-accent: #6bb322;
+  --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.08);
+  --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.22);
+  --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.4);
+  --shadow-button: 0 4px 10px -2px rgba(11, 11, 11, 0.28);
+  --btn-lift: -2px; /* shared hover/focus lift for .tgwm-btn and gallery browse button */
+  --shadow-button-hover: 0 8px 16px -4px rgba(11, 11, 11, 0.34);
+
+  /* Status */
+  --status-success: var(--emerald-800);
+  --status-error: var(--crimson-red-600);
+  --status-info: var(--cobalt-blue-600);
+  --status-warning: var(--amber-gold-700);
+
+  /* WebGL hero shader: frosted capsule-tread glass (read by HeroShader.tsx) */
+  --shader-bg: #f7f9f5;
+  --shader-frost: #c3c8ce; /* neutral cool-gray tread faces */
+  --shader-shade: #24272c; /* charcoal bevel shadow */
+  --shader-spec: #ffffff;
+  --shader-accent: #3a3f46; /* edge refraction (neutral) */
+  --shader-sub: #6bb322; /* translucent TGWM green aura */
+  --shader-relief: 0.9;
+  --shader-bevel: 0.25;
+  --shader-shine: 0.05;
+  --shader-sub-amt: 0.5;
+  --shader-face-tint: 0.3; /* keep light tread faces neutral */
+  --shader-rim: 0.22;
+  --shader-additive: 0; /* light glass tints toward colours instead of adding light */
+  --shader-cursor: #14171a; /* inflated treads darken to near-black under the cursor */
+  --shader-cursor-mix: 0.8;
+  --shader-edge: #f5f7f9; /* soft off-white / cool-silver rim light */
+  --shader-edge-lit: 1;
+  --shader-rim-hover: 0.9;
+  --shader-pop: 12;
+  --shader-relief-pop: 2.6;
+  --shader-pop-shadow: 0.3;
+  --shader-inflate: 0.75;
+  --shader-halo: 0.06;
+  --shader-flow: 1;
+  --shader-grain: 0.45; /* film grain, 0-1 scale */
+
+  /* Live status */
+  --status-open: var(--tgwm-600);
+  --status-open-ring: var(--emerald-600);
+  --status-closed: var(--crimson-red-600);
+
+  /* Athletic nameplates (same in both themes) */
+  --plate-green-a: #7cc82b;
+  --plate-green-b: #4a8215;
+  --plate-metal-a: #252525;
+  --plate-metal-b: #0b0b0b;
+  --plate-bevel: rgba(255, 255, 255, 0.22);
+  --plate-shadow: rgba(11, 11, 11, 0.24);
+  --plate-border: var(--tgwm-600);
+  --plate-text: #ffffff;
+  --plate-text-silver: #e2e8de;
+  --plate-text-shadow: rgba(0, 0, 0, 0.7);
+
+  /* Gallery lightbox: always dark so media reads the same in both themes */
+  --lightbox-backdrop: rgba(11, 11, 11, 0.97);
+  --lightbox-text: #fdfdfd; /* 17:1 on backdrop */
+  --lightbox-text-subtle: #c5c5c5; /* 10:1 on backdrop */
+  --lightbox-control-bg: #252525;
+  --lightbox-control-border: #909090; /* 6:1 on backdrop (non-text 3:1 needed) */
+  --lightbox-control-hover-bg: #8dda3e;
+  --lightbox-control-hover-text: #111e06; /* 10:1 on hover bg */
+  --lightbox-focus: #a6e369; /* 11:1 on backdrop */
+  --lightbox-badge-bg: rgba(11, 11, 11, 0.82);
+
+  /* Header: permanently dark. Light mode = deeper, more saturated green-black */
+  --header-bg: var(--color-carbon-black-light-950); /* #0b0b0b, high contrast vs header-text */
+  --header-border: var(--color-carbon-black-light-800); /* #323232 */
+  --header-text: #fdfdfd;
+  --header-text-muted: #c7c7c7; /* ~12:1 */
+  --header-link: #e1e1e1; /* ~15:1 */
+  --header-link-active: #ffffff;
+  --header-accent: #8dda3e; /* ~9:1 on bg */
+  --header-accent-text: #111e06;
+  --header-mark-bg: #252525;
+  --header-mark-fg: #fdfdfd;
+  --header-control-bg: #1e1e1e;
+  --header-control-border: #909090; /* >3:1 non-text */
+  --header-control-hover-bg: #323232;
+  --header-menu-shadow: rgba(11, 11, 11, 0.7);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Header: subtly lighter dark so it separates from the dark page */
+  --header-bg: var(--color-carbon-black-dark-100); /* #252525 */
+  --header-border: var(--color-carbon-black-dark-200); /* #393939 */
+  --header-text: #fdfdfd;
+  --header-text-muted: #c7c7c7;
+  --header-link: #e1e1e1;
+  --header-link-active: #ffffff;
+  --header-accent: #8dda3e;
+  --header-accent-text: #111e06;
+  --header-mark-bg: #393939;
+  --header-mark-fg: #f7f8f6;
+  --header-control-bg: #2e2e2e;
+  --header-control-border: #949494;
+  --header-control-hover-bg: #4e4e4e;
+  --header-menu-shadow: rgba(0, 0, 0, 0.7);
+
+  --bg-inverse: var(--tgwm-100);
+  --text-inverse: var(--tgwm-50);
+  --text-accent: var(--tgwm-500);
+
+  /* Carbon Black neutral semantics (Dark) */
+  --bg-page: var(--color-carbon-black-50);
+  --bg-surface: color-mix(in srgb, var(--color-carbon-black-50) 50%, var(--color-carbon-black-100));
+  --bg-surface-elevated: var(--color-carbon-black-100);
+  --bg-card: var(--color-carbon-black-100);
+  --bg-card-hover: var(--color-carbon-black-200);
+  --bg-modal: var(--color-carbon-black-100);
+  --bg-input: var(--color-carbon-black-50);
+  --bg-placeholder: var(--color-carbon-black-100);
+  --text-primary: var(--color-carbon-black-950);
+  --text-secondary: var(--color-carbon-black-900);
+  --text-muted: var(--color-carbon-black-700);
+  --text-on-inverse: var(--color-carbon-black-50);
+  --gallery-caption-text: #fdfdfd; /* light footnote text on the dark caption surface */
+  --border-subtle: var(--color-carbon-black-200);
+  --border-card: var(--color-carbon-black-200);
+  --border-input: var(--color-carbon-black-400);
+  --border-divider: var(--color-carbon-black-200);
+  --border-grid: var(--color-carbon-black-100);
+  --icon-default: var(--color-carbon-black-900);
+  --icon-muted: var(--color-carbon-black-700);
+  --icon-interactive: #85d830;
+  --icon-accent: #85d830;
+  --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.5);
+  --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.7);
+  --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.85);
+  --shadow-button: 0 4px 10px -2px rgba(11, 11, 11, 0.7);
+  --shadow-button-hover: 0 8px 16px -4px rgba(11, 11, 11, 0.8);
+
+  --accent-primary: var(--tgwm-500);
+  --accent-primary-hover: var(--tgwm-600);
+  --accent-soft: var(--tgwm-200);
+  --accent-on-inverse: var(--tgwm-500);
+  --accent-on-inverse-hover: var(--tgwm-600);
+  --accent-on-inverse-text: var(--tgwm-50);
+
+  --status-success: var(--emerald-500);
+  --status-error: var(--crimson-red-600);
+  --status-info: var(--cobalt-blue-600);
+  --status-warning: var(--amber-gold-500);
+
+  /* Carbon Black smoked glass */
+  --shader-bg: #121212;
+  --shader-frost: #2b2d2a;
+  --shader-shade: #040404;
+  --shader-spec: #e6ebee;
+  --shader-accent: #85d830;
+  --shader-sub: #85d830;
+  --shader-relief: 0.5;
+  --shader-bevel: 0.25;
+  --shader-shine: 0.05;
+  --shader-sub-amt: 0.5;
+  --shader-rim: 0.12;
+  --shader-additive: 1;
+  --shader-cursor: #85d830;
+  --shader-cursor-mix: 0.28;
+  --shader-edge: #e9eef1; /* neutral cool-silver rim light */
+  --shader-edge-lit: 1.2;
+  --shader-rim-hover: 1;
+  --shader-pop: 12;
+  --shader-relief-pop: 2.6;
+  --shader-pop-shadow: 0.35;
+  --shader-face-tint: 1.5;
+  --shader-inflate: 0.75;
+  --shader-halo: 0.09;
+  --shader-flow: 1;
+  --shader-grain: 0.45; /* film grain, 0-1 scale */
+
+  --status-open: var(--tgwm-600);
+  --status-open-ring: var(--emerald-600);
+  --status-closed: var(--crimson-red-500);
+
+  --plate-border: var(--tgwm-600);
+}
