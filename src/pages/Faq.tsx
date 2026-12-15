@@ -22,16 +22,16 @@ const faqs: { q: string; a: ReactNode; link?: ReactNode }[] = [
       </>
     ),
   },
-  { q: 'How do I get in?', a: 'Members are given an automated keycard.' },
+  { q: 'How do I get in?', a: 'Members are given an automated key fob.' },
   {
-    q: 'How do I sign up and get my keycard?',
-    a: 'Since doors are keycard-controlled, reach out through our Contact form, email, or phone to schedule your registration. We will get back to you within 24 hours to get you signed up and set up your automated keycard.',
+    q: 'How do I sign up and get my key fob?',
+    a: 'Since doors are key fob-controlled, reach out through our Contact form, email, or phone to schedule your registration. We will get back to you within 24 hours to get you signed up and set up your automated key fob.',
     link: link('/contact', 'Contact us to get started'),
   },
   {
     q: 'What types of membership are there?',
     a: 'We offer monthly and yearly memberships.',
-    link: link('/memberships', 'See our memberships here'),
+    link: link('/memberships', 'See all our membership plans here'),
   },
   {
     q: 'What is the cost of a monthly membership?',
@@ -56,18 +56,31 @@ const faqs: { q: string; a: ReactNode; link?: ReactNode }[] = [
     q: 'What payment methods do you accept?',
     a: (
       <>
-        All payments are made in person at the gym office.
         <ul className="faq-answer-list mt-3">
-          <li><strong>Month-to-Month:</strong> Cash, check, or credit card ($5.00 convenience fee if using a credit card).</li>
-          <li><strong>Pay-In-Full Year:</strong> Cash, check, or credit card (3% convenience fee if using a credit card).</li>
-          <li><strong>1-Year Plan (Paid Monthly):</strong> Cash or check only (paid monthly at the office for 12 months).</li>
+          <li><strong>Cash or Check:</strong> Accepted with no convenience fee.</li>
+          <li><strong>Credit Card:</strong> Accepted with a $5.00 convenience fee on Month-to-Month payments or a 3% convenience fee on Pay-In-Full Year payments. Credit Card not accepted for the 1-Year Plan Paid Monthly.</li>
         </ul>
       </>
     ),
   },
   {
     q: 'Do you offer personal training?',
-    a: 'We do not sell formal personal training packages. Our goal is to help you learn how to exercise and eat healthy so you feel confident working out on your own - just ask Tim, Todd, or Gaye if you ever need a pointer.',
+    a: (
+      <>
+        Yes! We offer flexible, no-contract personal fitness training and custom plans built around your goals:
+        <ul className="faq-answer-list mt-3">
+          <li><strong>1 Session:</strong> $40.</li>
+          <li><strong>10-Session Package:</strong> $30 / session.</li>
+          <li><strong>20-Session Package:</strong> $25 / session.</li>
+          <li><strong>Custom Workout Plan:</strong> $50.</li>
+          <li><strong>Custom Diet Plan:</strong> $50.</li>
+        </ul>
+        <p className="mt-3">
+          Our goal is to help you learn how to exercise and eat healthy so you feel confident working out on your own - and if you ever just need a quick pointer, Tim, Todd, or Gaye are always happy to help.
+        </p>
+      </>
+    ),
+    link: link('/contact', 'Contact us to get started'),
   },
 ]
 
@@ -81,7 +94,7 @@ export default function Faq() {
               <span className="tgwm-kicker">FAQ</span>
               <h1 className="tgwm-h2 mt-3">Frequently Asked Questions</h1>
               <p className="tgwm-lead mt-4">
-                Here&apos;s a list of the most common questions about hours, keycard access, memberships, and getting
+                Here&apos;s a list of the most common questions about hours, key fob access, memberships, and getting
                 started.
               </p>
             </div>

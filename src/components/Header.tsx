@@ -57,13 +57,7 @@ export default function Header() {
     <header ref={headerRef} className="tgwm-header">
       <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
         <a href="/" className="tgwm-logo-link flex shrink-0 items-center" aria-label="The GYM of West Milton - home">
-          <img
-            src="/images/logo-tgwm.svg"
-            alt="The GYM of West Milton"
-            width={464}
-            height={292}
-            className="tgwm-logo block h-14 w-auto max-w-none lg:h-[84px]"
-          />
+          <span className="tgwm-logo block h-14 aspect-[464/292] lg:h-[84px]" aria-hidden="true" />
         </a>
 
         {/* Desktop navigation */}

@@ -35,6 +35,8 @@ export function isOpenNow(date = new Date()) {
 
 export default function StatusBar() {
   const [open, setOpen] = useState(() => isOpenNow())
+  const [forceClosed, setForceClosed] = useState(false)
+  const effectiveOpen = forceClosed ? false : open
 
   useEffect(() => {
     const tick = () => setOpen(isOpenNow())
@@ -44,25 +46,38 @@ export default function StatusBar() {
   }, [])
 
   return (
-    <p className="tgwm-status" data-open={open} role="status" aria-live="polite">
+    <p className="tgwm-status" data-open={effectiveOpen} role="status" aria-live="polite">
       <span className="tgwm-status__dot" aria-hidden="true" />
       <span className="flex flex-col">
         <span className="tgwm-status__line1">
-          {open ? (
+          {effectiveOpen ? (
             <>
-              <strong>Currently open!</strong>
-              <span className="tgwm-status__tail"> &raquo; (Get your butt in here! {'\u{1F601}'})</span>
+              <strong>Gym is Open!</strong>
+              <span> - (Get your butt in here! {'\u{1F601}'})</span>
             </>
           ) : (
-            <strong>Currently closed.</strong>
+            <strong>Gym currently closed.</strong>
           )}
         </span>
-        <span className="tgwm-status__line2 hidden md:block">{formatHours('range')} Daily {'\u2022'}{' '}
-          <a href={`/contact${MAIL_HASH}`} className="tgwm-status__addr" onClick={onAddressClick}>
-            {ADDRESS}
-          </a>
+        <span className="tgwm-status__line2 hidden md:block">
+          {formatHours('range')} Daily
+          {effectiveOpen && (
+            <>
+              {' \u2022 '}
+              <a href={`/contact${MAIL_HASH}`} className="tgwm-status__addr" onClick={onAddressClick}>
+                {ADDRESS}
+              </a>
+            </>
+          )}
         </span>
       </span>
+      <button
+        type="button"
+        onClick={() => setForceClosed((v) => !v)}
+        className="ml-auto shrink-0 cursor-pointer text-xs font-medium underline opacity-60 hover:opacity-100"
+      >
+        {forceClosed ? 'Live' : 'Preview Closed'}
+      </button>
     </p>
   )
 }

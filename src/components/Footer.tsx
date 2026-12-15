@@ -1,5 +1,5 @@
 import GymHours from './GymHours'
-import { Brand, NAV_LINKS } from './Header'
+import { NAV_LINKS } from './Header'
 import { ClockIcon, FacebookIcon, MailIcon, MapPinIcon, PhoneIcon } from './icons'
 
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=176+Front+St+West+Milton+OH+45383'
@@ -9,13 +9,15 @@ export default function Footer() {
     <footer className="tgwm-footer">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.4fr] lg:px-8">
         <div className="flex flex-col items-start gap-5">
-          <Brand />
+          <a href="/" className="tgwm-brand tgwm-footer__logo-link inline-block" aria-label="The GYM of West Milton - home">
+            <span className="tgwm-footer__logo" aria-hidden="true" />
+          </a>
           <p className="max-w-xs">
             Family-owned fitness in the heart of West Milton, Ohio. Serious equipment, small-town roots.
           </p>
           <a
             className="tgwm-social"
-            href="https://www.facebook.com/thegymofwestmilton"
+            href="https://www.facebook.com/The-Gym-of-West-Milton-456965084327083/"
             target="_blank"
             rel="noopener noreferrer"
           >

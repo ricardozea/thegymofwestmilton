@@ -10,7 +10,7 @@ import { ArrowRightIcon, MailIcon } from './icons'
 const STATS = [
   { value: formatHours('range'), label: 'Daily Hours' },
   { value: 'From $25/mo', label: 'No Contract' },
-  { value: '24/7', label: 'Security & Keycard Access' },
+  { value: '24/7', label: 'Security & Key Fob Access' },
   { value: 'Since 2012', label: 'Family-Owned' },
 ]
 
@@ -100,7 +100,7 @@ export default function Hero() {
 
             <Reveal delay={160}>
               <p className="tgwm-hero__lead mt-6 max-w-2xl">
-                Stop driving 20 miles to Tipp City or Troy. Train on your schedule with automated keycard access,
+                Stop driving 20 miles to Tipp City or Troy. Train on your schedule with automated key fob access,
                 plate-loaded and selectorized machines, and no-contract memberships starting at $25/mo.
               </p>
             </Reveal>
@@ -126,9 +126,9 @@ export default function Hero() {
                 ratio="4x3"
                 tone="dark"
                 src="/images/gym-main-weight-cardio-floor.avif"
-                alt="Main weight & cardio floor at The Gym of West Milton"
-                label="Main weight & cardio floor"
-                caption={'Main Weight & Cardio Floor \u2022 West Milton, OH'}
+                alt="Main weight floor at The Gym of West Milton"
+                label="Main weight floor"
+                caption={'Main Weight Floor'}
                 className={`tgwm-photo--hero ${isDragging ? 'is-dragging' : ''}`}
               >
                 <span className="tgwm-photo__pan-hint" aria-hidden="true">

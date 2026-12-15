@@ -42,14 +42,34 @@ const PERKS = [
     text: 'A full lineup of plate-loaded machines, selectorized resistance equipment, and free weights.',
     chips: ['Plate-Loaded', 'Selectorized', 'Free Weights'],
     photo: 'Plate-loaded machines & free-weight area',
+    photos: [
+      {
+        src: '/images/gym-strength-and-plates-1.avif',
+        alt: 'Strength & plate-loaded machines',
+      },
+      {
+        src: '/images/gym-main-weight-cardio-floor.avif',
+        alt: 'Main weight & free-weight floor',
+      },
+    ],
     tone: 'dark' as const,
   },
   {
     icon: KeyIcon,
-    title: 'Safe, Flexible Keycard Access',
-    text: `Open ${formatHours('full')} every day with automated keycard entry, clean showers, and full security camera coverage.`,
+    title: 'Safe, Flexible Key Fob Access',
+    text: `Open ${formatHours('full')} every day with automated key fob entry, clean showers, and full security camera coverage.`,
     chips: [formatHours('short'), 'Showers', 'Cameras'],
-    photo: 'Keycard entry, showers & security cameras',
+    photo: 'Key fob entry, showers & security cameras',
+    photos: [
+      {
+        src: '/images/gallery/18 24-7 Gym Access Key Fob.avif',
+        alt: '24/7 gym access key fob',
+      },
+      {
+        src: '/images/gallery/19 Member Key Fob.avif',
+        alt: 'Member key fob for gym access',
+      },
+    ],
     tone: 'dark' as const,
   },
   {
@@ -58,6 +78,12 @@ const PERKS = [
     text: 'Experienced local trainers (Tim & Todd Hoover) offering personalized workout and diet plans with zero long-term training contracts.',
     chips: ['Workout Plans', 'Diet Plans', 'No Contracts'],
     photo: 'Tim & Todd Hoover coaching a member',
+    photos: [
+      {
+        src: '/images/gym-tim-training-a-gym-member.avif',
+        alt: 'Tim Hoover training a gym member',
+      },
+    ],
     tone: 'light' as const,
   },
 ]
@@ -173,22 +199,26 @@ export function Legacy() {
           </a>
         </Reveal>
 
-        <Reveal delay={120} className="grid gap-6">
-          <Photo
-            ratio="4x3"
-            tone="light"
-            label="Tim, Todd & Gaye Hoover"
-            hint="Owners portrait placeholder"
-            caption="The Hoover family, owners since 2012"
-          />
-          <figure className="tgwm-legacy-card m-0 p-8 sm:p-12">
-            <p className="tgwm-legacy-card__big">&ldquo;Attitude affects your altitude&rdquo;</p>
-            <blockquote className="tgwm-legacy-card__quote m-0 mt-8">
-              &ldquo;Attitude, to me, is more important than facts. It is more important than the past, than
-              education, than money, than circumstances, than failures, than successes&hellip;&rdquo;
-            </blockquote>
-            <figcaption className="tgwm-legacy-card__cite mt-5">Charles Swindoll on attitude</figcaption>
-          </figure>
+        <Reveal delay={120}>
+          <article className="tgwm-card flex flex-col overflow-hidden">
+            <Photo
+              ratio="4x3"
+              tone="light"
+              src="/images/tim-gaye-todd-in-office.avif"
+              alt="Tim, Gaye, and Todd Hoover in the office at The GYM of West Milton"
+              label="Tim, Gaye, and Todd Hoover"
+              caption="The Hoover family, owners since 2012"
+            />
+            <figure className="tgwm-legacy-card m-0 !rounded-none p-8 sm:p-12">
+              <p className="tgwm-legacy-card__quote mb-4">We really connect with Charles Swindoll's message on attitude and believe it rings true.</p>
+              <p className="tgwm-legacy-card__big text-center">&ldquo;Attitude affects<br />your altitude&rdquo;</p>
+              <blockquote className="tgwm-legacy-card__quote m-0 mt-8">
+                &ldquo;Attitude, to me, is more important than facts. It is more important than the past, than
+                education, than money, than circumstances, than failures, than successes&hellip;&rdquo;
+              </blockquote>
+              <figcaption className="tgwm-legacy-card__cite mt-5">Charles Swindoll on attitude</figcaption>
+            </figure>
+          </article>
         </Reveal>
       </div>
     </section>
@@ -199,17 +229,17 @@ export function Legacy() {
 const REVIEWS = [
   {
     name: 'Stephen Smiley',
-    initials: 'SS',
-    text: "They said it couldn't be done. For years I heard 'A gym will never make it in West Milton.' Well they were wrong. The Hoover brothers have proved all the naysayers wrong... One no longer has to drive 15-20 miles to train with top rate trainers and equipment.",
+    avatar: '/images/tn-review-stephen-smiley.avif',
+    text: "They said it couldn't be done. For years I heard \u201CA gym will never make it in West Milton.\u201D Well they were wrong. The Hoover brothers have proved all the naysayers wrong... One no longer has to drive 15-20 miles to train with top rate trainers and equipment.",
   },
   {
     name: 'Lloyd Banks',
-    initials: 'LB',
+    avatar: '/images/tn-review-lloyd-banks.avif',
     text: 'Friendly, clean and local. I live in West Milton and this place is excellent for being a small town. The gym has 4 treadmills, 2 row machines, a couple bikes, 2 elliptical. All the machines are plate loaded except for a handful of changeable resistance ones. If you live nearby and drive into Tipp or Troy to exercise, you are a dang fool :)',
   },
   {
     name: 'Christine Eric',
-    initials: 'CE',
+    avatar: '/images/tn-review-christine-eric.avif',
     text: 'Great ownership, rates, and motivating environment! Clean equipment, showers and key fob to come at the time that fits your schedule. Security cameras give you comfort of safety on those late night/early morning workouts. Guaranteed results... if you listen to your trainer!',
   },
 ]
@@ -230,21 +260,30 @@ export function Reviews() {
           {REVIEWS.map((r, i) => (
             <Reveal as="li" key={r.name} delay={i * 90}>
               <figure className="tgwm-card tgwm-review gap-5 p-6 sm:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="tgwm-review__quote-mark" aria-hidden="true">
-                    &ldquo;
-                  </span>
+                <div className="flex items-center justify-end">
                   <span className="tgwm-stars" role="img" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((s) => (
                       <StarIcon key={s} size={20} />
                     ))}
                   </span>
                 </div>
-                <blockquote className="tgwm-review__text m-0">&ldquo;{r.text}&rdquo;</blockquote>
-                <figcaption className="flex items-center gap-3">
-                  <span className="tgwm-avatar" aria-hidden="true">
-                    {r.initials}
+                <blockquote className="tgwm-review__text relative m-0 border-l-2 border-[var(--accent-primary)] pl-4 space-y-3">
+                  <span
+                    aria-hidden="true"
+                    className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                  >
+                    &ldquo;
                   </span>
+                  <p>{r.text}</p>
+                </blockquote>
+                <figcaption className="flex items-center gap-3">
+                  <img
+                    src={r.avatar}
+                    alt=""
+                    className="tgwm-avatar object-cover"
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
                   <span>
                     <span className="tgwm-review__name block">{r.name}</span>
                     <span className="tgwm-review__meta block">Local member</span>
@@ -272,10 +311,14 @@ export function Banner() {
             Memberships from $25/mo, no contracts, and the doors are open from <GymHours format="full" /> every day.
           </p>
           <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
-            <ShaderPillButton href="contact-us.html">
+            <ShaderPillButton href="/memberships">
+              View Memberships
+              <ArrowRightIcon size={20} />
+            </ShaderPillButton>
+            <a href="contact-us.html" className="tgwm-btn tgwm-btn--outline-inverse">
               Send Us an Email
               <MailIcon size={20} className="tgwm-arrow" />
-            </ShaderPillButton>
+            </a>
             <a href="tel:9372393134" className="tgwm-btn tgwm-btn--outline-inverse md:hidden">
               <PhoneIcon size={20} />
               Call (937) 239-3134

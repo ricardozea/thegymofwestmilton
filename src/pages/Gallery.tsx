@@ -56,7 +56,7 @@ export default function Gallery() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {total === 0 ? (
             <p className="tgwm-lead gallery-empty">
-              New photos are on the way. Add images or videos to <code>src/assets/gallery/</code> to show them here.
+              New photos/videos are on the way. Add images or videos to <code>public/images/gallery/</code> to show them here.
             </p>
           ) : (
             <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">

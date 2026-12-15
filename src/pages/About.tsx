@@ -82,17 +82,29 @@ export default function About() {
             {owners.map((o, i) => (
               <Reveal as="li" key={o.id} delay={i * 100} className="h-full list-none">
                 <article className="tgwm-card flex h-full flex-col p-6 sm:p-8">
-                  <div
-                    role="img"
-                    aria-label={`Portrait placeholder for ${o.name}`}
-                    className="mx-auto grid aspect-square h-32 w-32 shrink-0 place-items-center rounded-full border-4 border-[var(--accent-primary)] bg-[var(--accent-soft)] text-4xl font-extrabold text-[var(--text-primary)]"
-                    style={display}
-                  >
-                    {o.initials}
+                  <div className="mx-auto aspect-square h-60 w-60 shrink-0 overflow-hidden rounded-full border-4 border-[var(--accent-primary)] bg-[var(--accent-soft)]">
+                    <img
+                      src={`/images/photo-${o.id}.avif`}
+                      alt={o.name}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <h3 className="tgwm-plan__name mt-5 text-center">{o.name}</h3>
                   <p className="tgwm-kicker mt-1 text-center">{o.role}</p>
-                  <p className="tgwm-card__text mt-5">{o.bio}</p>
+                  <blockquote className="relative mt-6 border-l-2 border-[var(--accent-primary)] pl-4 space-y-4">
+                    <span
+                      aria-hidden="true"
+                      className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                    >
+                      &ldquo;
+                    </span>
+                    {o.bio.map((paragraph, idx) => (
+                      <p key={idx} className="tgwm-card__text">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </blockquote>
 
                   <div className="mt-auto pt-6">
                     <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
@@ -134,16 +146,18 @@ export default function About() {
                     Attitude!
                   </h2>
                   <p className="tgwm-lead mt-4">
-                    Author, Charles Swindoll, has a great quote we&apos;ve always considered for everything we do for
+                    Author Charles Swindoll has a great quote we&apos;ve always considered for everything we do for
                     the GYM and in our lives:
                   </p>
-                  <blockquote className="m-0 mt-8 grid gap-5 text-lg leading-relaxed text-[var(--text-primary)] sm:text-xl">
+                  <blockquote className="relative m-0 mt-8 grid gap-5 border-l-2 border-[var(--accent-primary)] pl-4 text-lg leading-relaxed text-[var(--text-primary)] sm:text-xl">
+                    <span
+                      aria-hidden="true"
+                      className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                    >
+                      &ldquo;
+                    </span>
                     {quote.map((p, i) => (
-                      <p key={i}>
-                        {i === 0 && '\u201C'}
-                        {p}
-                        {i === quote.length - 1 && '\u201D'}
-                      </p>
+                      <p key={i}>{p}</p>
                     ))}
                     <footer className="text-lg font-bold text-[var(--text-accent)]" style={display}>
                       <strong>- Charles Swindoll</strong>
@@ -153,16 +167,15 @@ export default function About() {
 
                 <figure className="m-0 mx-auto w-full max-w-xs lg:max-w-none">
                   <div
-                    role="img"
-                    aria-label="Photo placeholder: Charles Swindoll portrait"
-                    className="flex aspect-[3/4] w-full flex-col items-center justify-center gap-2 border border-[var(--border-subtle)] bg-[var(--accent-soft)] p-4 text-center text-[var(--text-primary)]"
+                    className="aspect-[3/4] w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--accent-soft)]"
                     style={{ borderRadius: 'var(--radius-card)', outline: '1px solid var(--accent-primary)', outlineOffset: 6 }}
                   >
-                    <CameraIcon size={30} />
-                    <span className="font-bold uppercase tracking-wider" style={display}>
-                      Charles Swindoll
-                    </span>
-                    <span className="text-sm text-[var(--text-muted)]">Portrait placeholder &middot; 3:4</span>
+                    <img
+                      src="/images/phjoto-charles-swindoll.avif"
+                      alt="Charles Swindoll"
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <figcaption
                     className="mt-4 text-center text-sm font-bold uppercase tracking-[0.16em] text-[var(--text-accent)]"

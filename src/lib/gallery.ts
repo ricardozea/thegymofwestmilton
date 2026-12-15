@@ -1,7 +1,7 @@
 /**
  * Zero-maintenance gallery loader.
- * Drop images/videos directly into src/assets/gallery/ and they appear on /gallery.
- * Move a file into src/assets/gallery/unused/ to hide it without deleting it:
+ * Drop images/videos directly into public/images/gallery/ and they appear on /gallery.
+ * Move a file into public/images/gallery/unused/ to hide it without deleting it:
  * the glob below is intentionally non-recursive (`*`, never `**`).
  */
 export type GalleryKind = 'photo' | 'video'
@@ -20,11 +20,7 @@ export const MAX_GALLERY_ITEMS = 30
 /** Items shown in the page grid; the rest stay reachable in the lightbox */
 export const PAGE_GRID_COUNT = 12
 
-const modules = import.meta.glob('/src/assets/gallery/*.{jpg,jpeg,png,webp,mp4,webm}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>
+const modules = import.meta.glob('/public/images/gallery/*.{jpg,jpeg,png,webp,avif,mp4,webm}')
 
 const VIDEO_EXT = /\.(mp4|webm)$/i
 const BRAND = 'The GYM of West Milton'
@@ -61,10 +57,14 @@ export function describeMedia(path: string, position: number): Pick<GalleryItem,
 const naturalCompare = (a: string, b: string) =>
   a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })
 
-export const galleryItems: GalleryItem[] = Object.entries(modules)
-  .sort(([a], [b]) => naturalCompare(a.split('/').pop() ?? a, b.split('/').pop() ?? b))
+export const galleryItems: GalleryItem[] = Object.keys(modules)
+  .sort((a, b) => naturalCompare(a.split('/').pop() ?? a, b.split('/').pop() ?? b))
   .slice(0, MAX_GALLERY_ITEMS)
-  .map(([path, src], i) => ({ id: path, src, ...describeMedia(path, i) }))
+  .map((path, i) => ({
+    id: path,
+    src: path.replace(/^\/public/, ''),
+    ...describeMedia(path, i),
+  }))
 
 /** The curated showcase rendered on the page (files 01- through 12-). */
 export const featuredItems: GalleryItem[] = galleryItems.slice(0, PAGE_GRID_COUNT)

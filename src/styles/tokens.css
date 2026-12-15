@@ -15,7 +15,8 @@
   --text-primary: var(--heavy-metal-950);
   --text-secondary: var(--heavy-metal-900);
   --text-muted: var(--heavy-metal-700);
-  --text-inverse: var(--tgwm-950); /* dark ink on the green accent (6.6:1 on #6bb322) */
+  --text-inverse: var(--tgwm-950);
+  /* dark ink on the green accent (6.6:1 on #6bb322) */
   --text-on-inverse: var(--camouflage-green-50);
   --text-accent: var(--tgwm-800);
   --border-subtle: var(--camouflage-green-200);
@@ -56,7 +57,8 @@
   --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.22);
   --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.4);
   --shadow-button: 0 4px 10px -2px rgba(11, 11, 11, 0.28);
-  --btn-lift: -2px; /* shared hover/focus lift for .tgwm-btn and gallery browse button */
+  --btn-lift: -2px;
+  /* shared hover/focus lift for .tgwm-btn and gallery browse button */
   --shadow-button-hover: 0 8px 16px -4px rgba(11, 11, 11, 0.34);
 
   /* Status */
@@ -65,32 +67,120 @@
   --status-info: var(--cobalt-blue-600);
   --status-warning: var(--amber-gold-700);
 
-  /* WebGL hero shader: frosted capsule-tread glass (read by HeroShader.tsx) */
-  --shader-bg: #f7f9f5;
-  --shader-frost: #c3c8ce; /* neutral cool-gray tread faces */
-  --shader-shade: #24272c; /* charcoal bevel shadow */
+  /* ==========================================================================
+     WebGL Hero Shader Global Controls (read live by src/components/HeroShader.tsx)
+     Edit any value below and save to tweak the homepage hero shader in real time.
+     ========================================================================== */
+
+  /* 1. Capsule-tread pattern */
+  --shader-tread-opacity: 1;
+  /* master tread strength: 0 = hidden, 1 = default */
+  --shader-tread-length: 0.285;
+  /* capsule straight half-length in cell units (0.05..0.40) */
+  --shader-tread-radius: 0.085;
+  /* capsule thickness/radius in cell units (0.03..0.18) */
+  --shader-frost: #c3c8ce;
+  /* frosted tread face color */
+  --shader-shade: #24272c;
+  /* bevel & interstice shadow color */
   --shader-spec: #ffffff;
-  --shader-accent: #3a3f46; /* edge refraction (neutral) */
-  --shader-sub: #6bb322; /* translucent TGWM green aura */
+  /* bevel specular highlight color */
+  --shader-accent: #3a3f46;
+  /* resting edge refraction color */
   --shader-relief: 0.9;
+  /* 3D bevel depth (0 = flat, 0.9 = default) */
   --shader-bevel: 0.25;
+  /* bevel width/softness (0.08 = crisp, 0.25 = default, 0.6 = soft) */
   --shader-shine: 0.05;
-  --shader-sub-amt: 0.5;
-  --shader-face-tint: 0.3; /* keep light tread faces neutral */
+  /* resting specular highlight intensity */
   --shader-rim: 0.22;
-  --shader-additive: 0; /* light glass tints toward colours instead of adding light */
-  --shader-cursor: #14171a; /* inflated treads darken to near-black under the cursor */
-  --shader-cursor-mix: 0.8;
-  --shader-edge: #f5f7f9; /* soft off-white / cool-silver rim light */
-  --shader-edge-lit: 1;
-  --shader-rim-hover: 0.9;
-  --shader-pop: 12;
-  --shader-relief-pop: 2.6;
+  /* resting edge refraction intensity */
+  --shader-face-tint: 0.3;
+  /* how much aura color tints tread faces (0 = neutral) */
+
+  /* 2. Tread interstice / diamond cells */
+  --shader-cell-size: 60;
+  /* diamond cell size in CSS px (default 60) */
+  --shader-grid-angle: 45;
+  /* grid rotation in degrees (45 = diamond cells, 0 = square) */
+  --shader-cell-step: 1;
+  /* diamond-cell faceting on hover: 1 = stepped diamond cells, 0 = smooth radial */
+  --shader-cell-color: #24272c;
+  /* diamond-cell interstice & seam color on hover */
   --shader-pop-shadow: 0.3;
-  --shader-inflate: 0.75;
-  --shader-halo: 0.06;
+  /* intensity of --shader-cell-color in the interstice between hovered treads (0 = off) */
+  --shader-trail-strength: 0.85;
+  /* diamond-cell comet trail intensity behind cursor (0 = off, 0.85 = subtle, 1 = full) */
+  --shader-trail-fade-ms: 2200;
+  /* time in ms for trailing comet diamonds to shrink and fade out */
+  --shader-trail-radius: 200;
+  /* starting width/falloff radius of the comet tail in CSS px */
+  --shader-trail-taper: 0.25;
+  /* comet tail width taper toward the tip (1 = uniform tube, 0.25 = narrows to a point) */
+  --shader-trail-min-scale: 0.15;
+  /* smallest size trailing diamonds shrink down to at the comet tip (1 = no resize, 0.15 = mini-diamonds) */
+  --shader-trail-feather: 10;
+  /* edge feathering in CSS px on trailing diamonds (0.85 = crisp, 10 = soft feathered) */
+  --shader-cell-seam: 0;
+  /* resting diamond-cell grid line opacity (0 = hidden, 0.05..0.3 = visible) */
+  --shader-cell-seam-width: 1.25;
+  /* resting diamond-cell grid line width in CSS px */
+
+  /* 3. Fine glass grain */
+  --shader-grain: 0.45;
+  /* film grain intensity (0 = off, 0.45 = default, 1 = strong) */
+  --shader-grain-scale: 1;
+  /* grain particle size in device px (1 = fine, 2+ = coarser) */
+  --shader-grain-face: 0.6;
+  /* extra grain boost on frosted tread faces (0 = uniform) */
+
+  /* 4. Aura background */
+  --shader-bg: #f7f9f5;
+  /* base glass background color */
+  --shader-sub: var(--tgwm-700);
+  /* drifting subsurface aura color */
+  --shader-sub-amt: 0.5;
+  /* aura intensity/opacity (0 = off, 0.5 = default, 1 = vivid) */
   --shader-flow: 1;
-  --shader-grain: 0.45; /* film grain, 0-1 scale */
+  /* aura drift speed multiplier (0 = static, 1 = default) */
+  --shader-aura-scale: 520;
+  /* aura ribbon spatial scale in CSS px (smaller = tighter waves) */
+  --shader-left-calm: 0.6;
+  /* left-side calm multiplier behind hero copy (1 = uniform) */
+  --shader-additive: 0;
+  /* blend mode: 0 = tint mix (light glass), 1 = additive (dark glass) */
+
+  /* 5. Interactive cursor effect (tread hover & light falloff) */
+  --shader-cursor-enabled: 1;
+  /* master hover multiplier: 1 = enabled, 0 = disabled */
+  --shader-cursor-radius: 270;
+  /* light & inflation falloff radius in CSS px */
+  --shader-cursor-diamond: 0.35;
+  /* falloff shape: 0 = circle, 0.35 = rounded diamond, 1 = sharp diamond */
+  --shader-cursor-ripple: 0.14;
+  /* radial breathing wave amplitude inside cursor zone (0 = steady) */
+  --shader-cursor-follow: 10.04;
+  /* cursor smoothing factor per frame (0.05 = floaty, 0.16 = default, 1 = instant) */
+  --shader-cursor-idle-ms: 900;
+  /* ms before idle cursor effect settles back to rest */
+  --shader-inflate: 0.75;
+  /* tread inflation scale under cursor (0 = no swell) */
+  --shader-cursor: #14171a;
+  /* color inflated treads shift toward under cursor */
+  --shader-cursor-mix: 0.8;
+  /* strength of --shader-cursor color shift (0..1) */
+  --shader-edge: #f5f7f9;
+  /* hovered rim & bevel highlight color */
+  --shader-edge-lit: 1;
+  /* hovered bevel highlight intensity */
+  --shader-rim-hover: 0.9;
+  /* hovered rim refraction boost */
+  --shader-pop: 120;
+  /* hovered specular shine boost */
+  --shader-relief-pop: 2.6;
+  /* hovered 3D bevel relief boost */
+  --shader-halo: 0.06;
+  /* ambient subsurface halo glow under cursor */
 
   /* Live status */
   --status-open: var(--tgwm-600);
@@ -111,28 +201,39 @@
 
   /* Gallery lightbox: always dark so media reads the same in both themes */
   --lightbox-backdrop: rgba(11, 11, 11, 0.97);
-  --lightbox-text: #fdfdfd; /* 17:1 on backdrop */
-  --lightbox-text-subtle: #c5c5c5; /* 10:1 on backdrop */
+  --lightbox-text: #fdfdfd;
+  /* 17:1 on backdrop */
+  --lightbox-text-subtle: #c5c5c5;
+  /* 10:1 on backdrop */
   --lightbox-control-bg: #252525;
-  --lightbox-control-border: #909090; /* 6:1 on backdrop (non-text 3:1 needed) */
+  --lightbox-control-border: #909090;
+  /* 6:1 on backdrop (non-text 3:1 needed) */
   --lightbox-control-hover-bg: #8dda3e;
-  --lightbox-control-hover-text: #111e06; /* 10:1 on hover bg */
-  --lightbox-focus: #a6e369; /* 11:1 on backdrop */
+  --lightbox-control-hover-text: #111e06;
+  /* 10:1 on hover bg */
+  --lightbox-focus: #a6e369;
+  /* 11:1 on backdrop */
   --lightbox-badge-bg: rgba(11, 11, 11, 0.82);
 
   /* Header: permanently dark. Light mode = deeper, more saturated green-black */
-  --header-bg: var(--color-carbon-black-light-950); /* #0b0b0b, high contrast vs header-text */
-  --header-border: var(--color-carbon-black-light-800); /* #323232 */
+  --header-bg: var(--color-carbon-black-light-950);
+  /* #0b0b0b, high contrast vs header-text */
+  --header-border: var(--color-carbon-black-light-800);
+  /* #323232 */
   --header-text: #fdfdfd;
-  --header-text-muted: #c7c7c7; /* ~12:1 */
-  --header-link: #e1e1e1; /* ~15:1 */
+  --header-text-muted: #c7c7c7;
+  /* ~12:1 */
+  --header-link: #e1e1e1;
+  /* ~15:1 */
   --header-link-active: #ffffff;
-  --header-accent: #8dda3e; /* ~9:1 on bg */
+  --header-accent: #8dda3e;
+  /* ~9:1 on bg */
   --header-accent-text: #111e06;
   --header-mark-bg: #252525;
   --header-mark-fg: #fdfdfd;
   --header-control-bg: #1e1e1e;
-  --header-control-border: #909090; /* >3:1 non-text */
+  --header-control-border: #909090;
+  /* >3:1 non-text */
   --header-control-hover-bg: #323232;
   --header-menu-shadow: rgba(11, 11, 11, 0.7);
 }
@@ -141,8 +242,10 @@
   color-scheme: dark;
 
   /* Header: subtly lighter dark so it separates from the dark page */
-  --header-bg: var(--color-carbon-black-dark-100); /* #252525 */
-  --header-border: var(--color-carbon-black-dark-200); /* #393939 */
+  --header-bg: var(--color-carbon-black-dark-100);
+  /* #252525 */
+  --header-border: var(--color-carbon-black-dark-200);
+  /* #393939 */
   --header-text: #fdfdfd;
   --header-text-muted: #c7c7c7;
   --header-link: #e1e1e1;
@@ -173,7 +276,8 @@
   --text-secondary: var(--color-carbon-black-900);
   --text-muted: var(--color-carbon-black-700);
   --text-on-inverse: var(--color-carbon-black-50);
-  --gallery-caption-text: #fdfdfd; /* light footnote text on the dark caption surface */
+  --gallery-caption-text: #fdfdfd;
+  /* light footnote text on the dark caption surface */
   --border-subtle: var(--color-carbon-black-200);
   --border-card: var(--color-carbon-black-200);
   --border-input: var(--color-carbon-black-400);
@@ -201,32 +305,46 @@
   --status-info: var(--cobalt-blue-600);
   --status-warning: var(--amber-gold-500);
 
-  /* Carbon Black smoked glass */
-  --shader-bg: #121212;
+  /* WebGL Hero Shader Global Controls — Dark mode overrides
+     (Geometry, grain scale, and cursor falloff tokens inherit from :root unless overridden here) */
+
+  /* 1. Capsule-tread pattern */
   --shader-frost: #2b2d2a;
   --shader-shade: #040404;
   --shader-spec: #e6ebee;
   --shader-accent: #85d830;
-  --shader-sub: #85d830;
   --shader-relief: 0.5;
   --shader-bevel: 0.25;
   --shader-shine: 0.05;
-  --shader-sub-amt: 0.5;
   --shader-rim: 0.12;
+  --shader-face-tint: 1.5;
+
+  /* 2. Tread interstice / diamond cells */
+  --shader-cell-color: var(--tgwm-700);
+  /* light green (#b1e67c) so diamond cells stand out against dark glass */
+  --shader-pop-shadow: 0.35;
+
+  /* 3. Fine glass grain */
+  --shader-grain: 0.45;
+
+  /* 4. Aura background */
+  --shader-bg: #121212;
+  --shader-sub: #85d830;
+  --shader-sub-amt: 0.5;
+  --shader-flow: 1;
   --shader-additive: 1;
+
+  /* 5. Interactive cursor effect (tread hover & light falloff) */
+  --shader-inflate: 0.75;
   --shader-cursor: #85d830;
   --shader-cursor-mix: 0.28;
-  --shader-edge: #e9eef1; /* neutral cool-silver rim light */
+  --shader-edge: #e9eef1;
+  /* neutral cool-silver rim light */
   --shader-edge-lit: 1.2;
   --shader-rim-hover: 1;
   --shader-pop: 12;
   --shader-relief-pop: 2.6;
-  --shader-pop-shadow: 0.35;
-  --shader-face-tint: 1.5;
-  --shader-inflate: 0.75;
   --shader-halo: 0.09;
-  --shader-flow: 1;
-  --shader-grain: 0.45; /* film grain, 0-1 scale */
 
   --status-open: var(--tgwm-600);
   --status-open-ring: var(--emerald-600);

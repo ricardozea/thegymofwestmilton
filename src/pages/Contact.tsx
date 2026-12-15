@@ -39,20 +39,52 @@ export default function Contact() {
     return () => window.clearTimeout(id)
   }, [])
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [result, setResult] = useState<string | null>(null)
+  const [showBanner, setShowBanner] = useState(false)
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
     const found = validate(new FormData(form))
     setErrors(found)
     if (Object.keys(found).length) {
-      setSent(false)
+      setShowBanner(false)
+      setResult(null)
       const first = (['name', 'email', 'message'] as Field[]).find((k) => found[k])
       if (first) form.querySelector<HTMLElement>(`#${first}`)?.focus()
       return
     }
-    // Prototype: the markup posts the same name/email/phone/message fields as the live PHP handler.
-    setSent(true)
-    form.reset()
+
+    const formData = new FormData(form)
+    const object = Object.fromEntries(formData)
+    const json = JSON.stringify(object)
+    setResult('Please wait...')
+    setShowBanner(true)
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: json,
+      })
+      const data = await response.json()
+      if (response.status === 200) {
+        setResult("🙌🏽Thank you for contacting us! We'll get back to you within 24 hours.")
+      } else {
+        setResult(data.message || 'Something went wrong!')
+      }
+    } catch {
+      setResult('Something went wrong!')
+    } finally {
+      form.reset()
+      window.setTimeout(() => {
+        setShowBanner(false)
+        window.setTimeout(() => setResult(null), 300)
+      }, 10000)
+    }
   }
 
   const clear = (f: Field) => errors[f] && setErrors((prev) => ({ ...prev, [f]: undefined }))
@@ -138,18 +170,30 @@ export default function Contact() {
               </h2>
               <p className="contact-subcopy mt-2">We&apos;ll reply to you within 24 hours.</p>
 
-              <div className="contact-banner-slot" role="status" aria-live="polite">
-                {sent && (
-                  <p className="contact-banner">Thanks! Your message was sent. We&apos;ll reply within 24 hours.</p>
-                )}
+              <div
+                className={`contact-banner-slot grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  showBanner ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+                role="status"
+                aria-live="polite"
+              >
+                <div className="overflow-hidden">
+                  {result && <p className="contact-banner">{result}</p>}
+                </div>
               </div>
 
               <form
+                id="form"
+                method="POST"
                 className="mt-6 flex flex-col items-start gap-5"
                 onSubmit={onSubmit}
                 noValidate
                 aria-labelledby="form-title"
               >
+                {/* <input type="hidden" name="access_key" value="37dc37a5-ac0b-4c11-bbc0-360b89fdbdc8" /> */}
+                <input type="hidden" name="access_key" value="1f2886ec-513e-46af-b21f-d509210c29ab" />
+                <input type="hidden" name="subject" value="New message from The Gym of West Milton website" />
+                <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                 <div className="contact-field w-full">
                   <label htmlFor="name">Your Name:</label>
                   <input
