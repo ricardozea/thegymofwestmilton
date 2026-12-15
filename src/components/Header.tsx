@@ -4,6 +4,7 @@ import Lifter from './Lifter'
 import ThemeToggle from './ThemeToggle'
 import { CloseIcon, MailIcon, MenuIcon, PhoneIcon, SunIcon, MoonIcon } from './icons'
 import { useTheme } from '../lib/theme'
+import { currentRoutePath, withBase } from '../lib/url'
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -14,11 +15,11 @@ export const NAV_LINKS = [
   { label: 'Contact Us', href: '/contact' },
 ]
 
-const isCurrent = (href: string) => window.location.pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
+const isCurrent = (href: string) => currentRoutePath() === href.replace(/\/$/, '')
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <a href="/" className="tgwm-brand" aria-label="The GYM of West Milton - home">
+    <a href={withBase('/')} className="tgwm-brand" aria-label="The GYM of West Milton - home">
       <span className="tgwm-brand__mark">
         <Lifter size={28} />
       </span>
@@ -56,7 +57,7 @@ export default function Header() {
   return (
     <header ref={headerRef} className="tgwm-header">
       <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
-        <a href="/" className="tgwm-logo-link flex shrink-0 items-center" aria-label="The GYM of West Milton - home">
+        <a href={withBase('/')} className="tgwm-logo-link flex shrink-0 items-center" aria-label="The GYM of West Milton - home">
           <span className="tgwm-logo block h-14 aspect-[464/292] lg:h-[84px]" aria-hidden="true" />
         </a>
 
@@ -65,7 +66,7 @@ export default function Header() {
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={withBase(l.href)}
               className="tgwm-nav-link"
               aria-current={isCurrent(l.href) ? 'page' : undefined}
             >
@@ -77,7 +78,7 @@ export default function Header() {
         {/* Desktop actions */}
         <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
           <ThemeToggle theme={theme} onToggle={toggle} />
-          <ShaderPillButton href="/contact" small className="whitespace-nowrap">
+          <ShaderPillButton href={withBase('/contact')} small className="whitespace-nowrap">
             Join / Contact
           </ShaderPillButton>
         </div>
@@ -88,7 +89,7 @@ export default function Header() {
             Call
             <PhoneIcon size={18} />
           </ShaderPillButton>
-          <a href="/contact" className="tgwm-action tgwm-action--message">
+          <a href={withBase('/contact')} className="tgwm-action tgwm-action--message">
             Contact
             <MailIcon size={18} />
           </a>
@@ -113,7 +114,7 @@ export default function Header() {
             {NAV_LINKS.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={withBase(l.href)}
                 className="tgwm-menu__link"
                 aria-current={isCurrent(l.href) ? 'page' : undefined}
                 onClick={() => setOpen(false)}

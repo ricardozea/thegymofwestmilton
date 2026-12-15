@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/projects/tgwm/(.*)", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

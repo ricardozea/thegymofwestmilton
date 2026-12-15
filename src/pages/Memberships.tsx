@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import prices from '../data/prices.json'
 import StatusBar from '../components/StatusBar'
 import ShaderPillButton from '../components/ShaderPillButton'
+import { withBase } from '../lib/url'
 import { ArrowRightIcon } from '../components/icons'
 import MembershipPlans from '../components/MembershipPlans'
 
@@ -139,7 +140,7 @@ export default function Memberships() {
               <p className="tgwm-register__text text-xl font-bold">
                 Contact us to arrange your registration, we will get back to you within 24 hours.
               </p>
-              <ShaderPillButton href="/contact" className="shrink-0">
+              <ShaderPillButton href={withBase('/contact')} className="shrink-0">
                 Contact Us
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>

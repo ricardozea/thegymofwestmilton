@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal'
 import { Smartphone } from 'lucide-react'
 import { ArrowRightIcon, CameraIcon, MailIcon } from '../components/icons'
 import { milestones, owners, quote } from '../data/about'
+import { withBase } from '../lib/url'
 
 const display = { fontFamily: 'var(--font-display)' }
 
@@ -84,7 +85,7 @@ export default function About() {
                 <article className="tgwm-card flex h-full flex-col p-6 sm:p-8">
                   <div className="mx-auto aspect-square h-60 w-60 shrink-0 overflow-hidden rounded-full border-4 border-[var(--accent-primary)] bg-[var(--accent-soft)]">
                     <img
-                      src={`/images/photo-${o.id}.avif`}
+                      src={withBase(`/images/photo-${o.id}.avif`)}
                       alt={o.name}
                       className="h-full w-full object-cover"
                       loading="lazy"
@@ -171,7 +172,7 @@ export default function About() {
                     style={{ borderRadius: 'var(--radius-card)', outline: '1px solid var(--accent-primary)', outlineOffset: 6 }}
                   >
                     <img
-                      src="/images/phjoto-charles-swindoll.avif"
+                      src={withBase('/images/phjoto-charles-swindoll.avif')}
                       alt="Charles Swindoll"
                       className="h-full w-full object-cover"
                       loading="lazy"
@@ -201,11 +202,11 @@ export default function About() {
               </p>
             </div>
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-              <ShaderPillButton href="/memberships">
+              <ShaderPillButton href={withBase('/memberships')}>
                 View Memberships
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>
-              <a href="/contact" className="tgwm-link">
+              <a href={withBase('/contact')} className="tgwm-link">
                 Contact Us
                 <ArrowRightIcon size={20} />
               </a>

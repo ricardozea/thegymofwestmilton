@@ -1,5 +1,6 @@
 import GymHours from './GymHours'
 import { NAV_LINKS } from './Header'
+import { withBase } from '../lib/url'
 import { ClockIcon, FacebookIcon, MailIcon, MapPinIcon, PhoneIcon } from './icons'
 
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=176+Front+St+West+Milton+OH+45383'
@@ -9,7 +10,7 @@ export default function Footer() {
     <footer className="tgwm-footer">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.4fr] lg:px-8">
         <div className="flex flex-col items-start gap-5">
-          <a href="/" className="tgwm-brand tgwm-footer__logo-link inline-block" aria-label="The GYM of West Milton - home">
+          <a href={withBase('/')} className="tgwm-brand tgwm-footer__logo-link inline-block" aria-label="The GYM of West Milton - home">
             <span className="tgwm-footer__logo" aria-hidden="true" />
           </a>
           <p className="max-w-xs">
@@ -31,7 +32,7 @@ export default function Footer() {
           <ul className="mt-4 grid gap-2">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={withBase(l.href)}>{l.label}</a>
               </li>
             ))}
             <li>

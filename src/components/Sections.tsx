@@ -4,6 +4,7 @@ import CrossfadePhoto from './CrossfadePhoto'
 import ShaderPillButton from './ShaderPillButton'
 import Reveal from './Reveal'
 import MembershipPlans from './MembershipPlans'
+import { withBase } from '../lib/url'
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -26,11 +27,11 @@ const PERKS = [
     photo: 'Cardio floor: treadmills, rowers & ellipticals',
     photos: [
       {
-        src: '/images/gym-cardio-floor-1.avif',
+        src: withBase('/images/gym-cardio-floor-1.avif'),
         alt: 'Cardio & conditioning floor — treadmills and ellipticals',
       },
       {
-        src: '/images/gym-cardio-floor-2.avif',
+        src: withBase('/images/gym-cardio-floor-2.avif'),
         alt: 'Cardio & conditioning floor — rowing machines and bikes',
       },
     ],
@@ -44,11 +45,11 @@ const PERKS = [
     photo: 'Plate-loaded machines & free-weight area',
     photos: [
       {
-        src: '/images/gym-strength-and-plates-1.avif',
+        src: withBase('/images/gym-strength-and-plates-1.avif'),
         alt: 'Strength & plate-loaded machines',
       },
       {
-        src: '/images/gym-main-weight-cardio-floor.avif',
+        src: withBase('/images/gym-main-weight-cardio-floor.avif'),
         alt: 'Main weight & free-weight floor',
       },
     ],
@@ -62,11 +63,11 @@ const PERKS = [
     photo: 'Key fob entry, showers & security cameras',
     photos: [
       {
-        src: '/images/gallery/18 24-7 Gym Access Key Fob.avif',
+        src: withBase('/images/gallery/18 24-7 Gym Access Key Fob.avif'),
         alt: '24/7 gym access key fob',
       },
       {
-        src: '/images/gallery/19 Member Key Fob.avif',
+        src: withBase('/images/gallery/19 Member Key Fob.avif'),
         alt: 'Member key fob for gym access',
       },
     ],
@@ -80,7 +81,7 @@ const PERKS = [
     photo: 'Tim & Todd Hoover coaching a member',
     photos: [
       {
-        src: '/images/gym-tim-training-a-gym-member.avif',
+        src: withBase('/images/gym-tim-training-a-gym-member.avif'),
         alt: 'Tim Hoover training a gym member',
       },
     ],
@@ -158,7 +159,7 @@ export function Memberships() {
         </div>
 
         <Reveal className="mt-12 flex justify-center">
-          <ShaderPillButton href="/memberships">
+          <ShaderPillButton href={withBase('/memberships')}>
             Compare All Plans &amp; Family Rates
             <ArrowRightIcon size={20} />
           </ShaderPillButton>
@@ -193,7 +194,7 @@ export function Legacy() {
               <p>Built on family, discipline, and community.</p>
             </div>
           </div>
-          <a href="/about" className="tgwm-link mt-10">
+          <a href={withBase('/about')} className="tgwm-link mt-10">
             Meet Tim, Todd &amp; Gaye
             <ArrowRightIcon size={20} />
           </a>
@@ -204,7 +205,7 @@ export function Legacy() {
             <Photo
               ratio="4x3"
               tone="light"
-              src="/images/tim-gaye-todd-in-office.avif"
+              src={withBase('/images/tim-gaye-todd-in-office.avif')}
               alt="Tim, Gaye, and Todd Hoover in the office at The GYM of West Milton"
               label="Tim, Gaye, and Todd Hoover"
               caption="The Hoover family, owners since 2012"
@@ -229,17 +230,17 @@ export function Legacy() {
 const REVIEWS = [
   {
     name: 'Stephen Smiley',
-    avatar: '/images/tn-review-stephen-smiley.avif',
+    avatar: withBase('/images/tn-review-stephen-smiley.avif'),
     text: "They said it couldn't be done. For years I heard \u201CA gym will never make it in West Milton.\u201D Well they were wrong. The Hoover brothers have proved all the naysayers wrong... One no longer has to drive 15-20 miles to train with top rate trainers and equipment.",
   },
   {
     name: 'Lloyd Banks',
-    avatar: '/images/tn-review-lloyd-banks.avif',
+    avatar: withBase('/images/tn-review-lloyd-banks.avif'),
     text: 'Friendly, clean and local. I live in West Milton and this place is excellent for being a small town. The gym has 4 treadmills, 2 row machines, a couple bikes, 2 elliptical. All the machines are plate loaded except for a handful of changeable resistance ones. If you live nearby and drive into Tipp or Troy to exercise, you are a dang fool :)',
   },
   {
     name: 'Christine Eric',
-    avatar: '/images/tn-review-christine-eric.avif',
+    avatar: withBase('/images/tn-review-christine-eric.avif'),
     text: 'Great ownership, rates, and motivating environment! Clean equipment, showers and key fob to come at the time that fits your schedule. Security cameras give you comfort of safety on those late night/early morning workouts. Guaranteed results... if you listen to your trainer!',
   },
 ]
@@ -311,11 +312,11 @@ export function Banner() {
             Memberships from $25/mo, no contracts, and the doors are open from <GymHours format="full" /> every day.
           </p>
           <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
-            <ShaderPillButton href="/memberships">
+            <ShaderPillButton href={withBase('/memberships')}>
               View Memberships
               <ArrowRightIcon size={20} />
             </ShaderPillButton>
-            <a href="contact-us.html" className="tgwm-btn tgwm-btn--outline-inverse">
+            <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--outline-inverse">
               Send Us an Email
               <MailIcon size={20} className="tgwm-arrow" />
             </a>

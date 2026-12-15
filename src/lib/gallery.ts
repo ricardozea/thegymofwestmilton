@@ -1,3 +1,5 @@
+import { withBase } from './url'
+
 /**
  * Zero-maintenance gallery loader.
  * Drop images/videos directly into public/images/gallery/ and they appear on /gallery.
@@ -62,7 +64,7 @@ export const galleryItems: GalleryItem[] = Object.keys(modules)
   .slice(0, MAX_GALLERY_ITEMS)
   .map((path, i) => ({
     id: path,
-    src: path.replace(/^\/public/, ''),
+    src: withBase(path.replace(/^\/public/, '')),
     ...describeMedia(path, i),
   }))
 

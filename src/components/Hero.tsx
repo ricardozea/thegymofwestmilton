@@ -6,6 +6,7 @@ import ShaderPillButton from './ShaderPillButton'
 import Reveal from './Reveal'
 import StatusBar from './StatusBar'
 import { ArrowRightIcon, MailIcon } from './icons'
+import { withBase } from '../lib/url'
 
 const STATS = [
   { value: formatHours('range'), label: 'Daily Hours' },
@@ -106,11 +107,11 @@ export default function Hero() {
             </Reveal>
 
             <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ShaderPillButton href="/memberships">
+              <ShaderPillButton href={withBase('/memberships')}>
                 View Memberships
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>
-              <a href="contact-us.html" className="tgwm-btn tgwm-btn--secondary">
+              <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--secondary">
                 Send Us an Email
                 <MailIcon size={20} className="tgwm-arrow" />
               </a>
@@ -125,7 +126,7 @@ export default function Hero() {
               <Photo
                 ratio="4x3"
                 tone="dark"
-                src="/images/gym-main-weight-cardio-floor.avif"
+                src={withBase('/images/gym-main-weight-cardio-floor.avif')}
                 alt="Main weight floor at The Gym of West Milton"
                 label="Main weight floor"
                 caption={'Main Weight Floor'}

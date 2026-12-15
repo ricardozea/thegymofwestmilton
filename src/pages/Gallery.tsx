@@ -2,6 +2,7 @@ import ImageFootnote from '../components/ImageFootnote'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import StatusBar from '../components/StatusBar'
 import ShaderPillButton from '../components/ShaderPillButton'
+import { withBase } from '../lib/url'
 import Reveal from '../components/Reveal'
 import GalleryLightbox from '../components/GalleryLightbox'
 import { ArrowRightIcon, CameraIcon, FacebookIcon, MailIcon, PlayIcon } from '../components/icons'
@@ -175,7 +176,7 @@ export default function Gallery() {
                 everyone.
               </p>
             </div>
-            <ShaderPillButton href="/memberships">
+            <ShaderPillButton href={withBase('/memberships')}>
               View Memberships
               <ArrowRightIcon size={20} />
             </ShaderPillButton>

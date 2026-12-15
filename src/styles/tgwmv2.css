@@ -1435,8 +1435,8 @@
   /* ---------- Footer ---------- */
   .tgwm-logo {
     background-color: var(--accent-primary);
-    -webkit-mask: url('/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
-    mask: url('/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
+    -webkit-mask: url('/projects/tgwm/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
+    mask: url('/projects/tgwm/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
   }
 
   .tgwm-footer {
@@ -1455,8 +1455,8 @@
     width: 10rem;
     height: 6.25rem;
     background-color: var(--text-primary);
-    -webkit-mask: url('/images/logo-tgwm-monochrome.svg') no-repeat left center / contain;
-    mask: url('/images/logo-tgwm-monochrome.svg') no-repeat left center / contain;
+    -webkit-mask: url('/projects/tgwm/images/logo-tgwm-monochrome.svg') no-repeat left center / contain;
+    mask: url('/projects/tgwm/images/logo-tgwm-monochrome.svg') no-repeat left center / contain;
   }
 
   [data-theme='dark'] .tgwm-footer__logo {

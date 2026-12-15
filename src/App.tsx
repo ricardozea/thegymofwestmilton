@@ -41,7 +41,9 @@ export default function App() {
     return () => window.clearTimeout(id)
   }, [intro])
 
-  const path = window.location.pathname.replace(/\/$/, '')
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  const rawPath = window.location.pathname.replace(/\/$/, '')
+  const path = base && rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath
 
   return (
     <>

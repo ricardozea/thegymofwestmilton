@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import hours from '../data/hours.json'
 import { formatHours } from './GymHours'
+import { currentRoutePath, withBase } from '../lib/url'
 
 const ADDRESS = '176 Front St., West Milton, Ohio'
 const MAIL_HASH = '#mailing-address'
@@ -8,13 +9,13 @@ const MAIL_HASH = '#mailing-address'
 // The site uses plain path routing, so a link to another page is a normal navigation.
 // When already on /contact, scroll to the card in place instead of reloading.
 function onAddressClick(e: MouseEvent<HTMLAnchorElement>) {
-  if (window.location.pathname.replace(/\/$/, '') !== '/contact') return
+  if (currentRoutePath() !== '/contact') return
   const el = document.getElementById('mailing-address')
   if (!el) return
   e.preventDefault()
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
-  history.pushState(null, '', `/contact${MAIL_HASH}`)
+  history.pushState(null, '', withBase(`/contact${MAIL_HASH}`))
 }
 
 // West Milton, OH observes US Eastern time regardless of where the visitor is.
@@ -64,7 +65,7 @@ export default function StatusBar() {
           {effectiveOpen && (
             <>
               {' \u2022 '}
-              <a href={`/contact${MAIL_HASH}`} className="tgwm-status__addr" onClick={onAddressClick}>
+              <a href={withBase(`/contact${MAIL_HASH}`)} className="tgwm-status__addr" onClick={onAddressClick}>
                 {ADDRESS}
               </a>
             </>

@@ -3,11 +3,12 @@ import StatusBar from '../components/StatusBar'
 import GymHours from '../components/GymHours'
 import ShaderPillButton from '../components/ShaderPillButton'
 import { ArrowRightIcon, MailIcon } from '../components/icons'
+import { withBase } from '../lib/url'
 
 const EMAIL = 'thegym22@thegymofwestmilton.com'
 
 const link = (href: string, text: string) => (
-  <a href={href} className="faq-inline-link">
+  <a href={withBase(href)} className="faq-inline-link">
     {text}
     <ArrowRightIcon size={18} className="faq-inline-link__icon" />
   </a>
@@ -142,7 +143,7 @@ export default function Faq() {
               <a href={`mailto:${EMAIL}`} className="faq-inline-link faq-email">
                 {EMAIL}
               </a>
-              <a href="/contact" className="faq-inline-link">
+              <a href={withBase('/contact')} className="faq-inline-link">
                 Use our Contact Form
                 <ArrowRightIcon size={18} className="faq-inline-link__icon" />
               </a>
@@ -156,11 +157,11 @@ export default function Faq() {
           <div className="faq-cta flex flex-col items-center gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <p className="faq-cta__text text-center min-[901px]:text-left">Ready to join? Check out our membership rates and get started today.</p>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <ShaderPillButton href="/memberships">
+              <ShaderPillButton href={withBase('/memberships')}>
                 View Memberships
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>
-              <a href="contact-us.html" className="tgwm-btn tgwm-btn--secondary">
+              <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--secondary">
                 Send Us an Email
                 <MailIcon size={20} className="tgwm-arrow" />
               </a>
