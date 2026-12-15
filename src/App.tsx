@@ -18,9 +18,9 @@ const LIFT_MS = 1700
 function initialIntro(): Intro {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-    if (sessionStorage.getItem(INTRO_KEY)) return 'done'
+    if (localStorage.getItem(INTRO_KEY) || sessionStorage.getItem(INTRO_KEY)) return 'done'
   } catch {
-    /* storage blocked: still play the intro once per page load */
+    /* storage blocked */
   }
   return 'loading'
 }
@@ -30,12 +30,13 @@ export default function App() {
 
   useEffect(() => {
     if (intro !== 'loading') return
+    try {
+      localStorage.setItem(INTRO_KEY, '1')
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      /* ignore */
+    }
     const id = window.setTimeout(() => {
-      try {
-        sessionStorage.setItem(INTRO_KEY, '1')
-      } catch {
-        /* ignore */
-      }
       setIntro('revealing')
     }, LIFT_MS)
     return () => window.clearTimeout(id)
@@ -70,7 +71,7 @@ export default function App() {
             <ContactPage />
           ) : (
             <>
-              <Hero />
+              <Hero onReplayLoader={() => setIntro('loading')} />
               <Facility />
               <Memberships />
               <Legacy />

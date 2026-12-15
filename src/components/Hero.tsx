@@ -15,7 +15,7 @@ const STATS = [
   { value: 'Since 2012', label: 'Family-Owned' },
 ]
 
-export default function Hero() {
+export default function Hero({ onReplayLoader }: { onReplayLoader?: () => void }) {
   const [panX, setPanX] = useState(50)
   const [isDragging, setIsDragging] = useState(false)
   const [edgeFlash, setEdgeFlash] = useState<'left' | 'right' | null>(null)
@@ -116,6 +116,18 @@ export default function Hero() {
                 <MailIcon size={20} className="tgwm-arrow" />
               </a>
             </Reveal>
+
+            {onReplayLoader && (
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={onReplayLoader}
+                  className="cursor-pointer text-xs font-medium underline opacity-65 hover:opacity-100"
+                >
+                  Preview Barbell Loader
+                </button>
+              </div>
+            )}
           </div>
 
           <Reveal delay={200}>
