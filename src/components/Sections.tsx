@@ -59,7 +59,7 @@ const PERKS = [
     icon: KeyIcon,
     title: 'Safe, Flexible Key Fob Access',
     text: `Open ${formatHours('full')} every day with automated key fob entry, clean showers, and full security camera coverage.`,
-    chips: [formatHours('short'), 'Showers', 'Cameras'],
+    chips: [formatHours('short'), 'Showers', 'Security Cameras'],
     photo: 'Key fob entry, showers & security cameras',
     photos: [
       {
