@@ -1,6 +1,28 @@
 {
   "rewrites": [
-    { "source": "/projects/tgwm/(.*)", "destination": "/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/projects/tgwm/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/projects/tgwm/images/(.*)",
+      "destination": "/images/$1"
+    },
+    {
+      "source": "/projects/tgwm/(.*\\..*)",
+      "destination": "/$1"
+    },
+    {
+      "source": "/projects/tgwm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/tgwm/(.*)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
