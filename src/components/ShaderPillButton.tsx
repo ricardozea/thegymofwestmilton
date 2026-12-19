@@ -4,7 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`
 
 const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 uniform float u_time;
 uniform vec2 u_resolution;
 uniform float u_hover;
@@ -159,7 +163,7 @@ export default function ShaderPillButton({
     let w = 1
     let h = 1
     const resize = () => {
-      const dpr = window.devicePixelRatio || 1
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const r = canvas.getBoundingClientRect()
       w = Math.max(1, Math.round(r.width * dpr))
       h = Math.max(1, Math.round(r.height * dpr))
@@ -183,8 +187,8 @@ export default function ShaderPillButton({
     const start = performance.now()
     const frame = () => {
       raf = requestAnimationFrame(frame)
-      if (!visible || document.hidden) return
-      const dprNow = window.devicePixelRatio || 1
+      if (!visible || document.hidden || w <= 1 || h <= 1) return
+      const dprNow = Math.min(window.devicePixelRatio || 1, 2)
       const tx = pointer.current.x * dprNow
       const ty = h - pointer.current.y * dprNow
       const now = performance.now()
@@ -210,7 +214,7 @@ export default function ShaderPillButton({
       gl.uniform2f(uRes, w, h)
       gl.uniform1f(uHover, hover)
       gl.uniform2f(uMouse, mx, my)
-      gl.uniform1f(uDpr, window.devicePixelRatio || 1)
+      gl.uniform1f(uDpr, dprNow)
       gl.uniform3f(uColor, c[0], c[1], c[2])
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
@@ -240,7 +244,16 @@ export default function ShaderPillButton({
       snap.current = true
       set(true)
     },
+    onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+      track(e)
+      snap.current = true
+      set(true)
+    },
     onPointerMove: track,
+    onPointerUp: (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== 'mouse') set(false)
+    },
+    onPointerCancel: () => set(false),
     onPointerLeave: () => set(false),
     onFocus: (e: React.FocusEvent<HTMLElement>) => {
       const r = e.currentTarget.getBoundingClientRect()

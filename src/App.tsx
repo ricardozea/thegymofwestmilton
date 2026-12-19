@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import Layout from './components/Layout'
 import MembershipsPage from './pages/Memberships'
 import AboutPage from './pages/About'
@@ -27,6 +29,33 @@ function initialIntro(): Intro {
 
 export default function App() {
   const [intro, setIntro] = useState<Intro>(initialIntro)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let lenis: Lenis | null = null
+
+    const init = () => {
+      if (mq.matches) {
+        lenis?.destroy()
+        lenis = null
+        return
+      }
+      if (!lenis) {
+        lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.15,
+          smoothWheel: true,
+        })
+      }
+    }
+
+    init()
+    mq.addEventListener('change', init)
+    return () => {
+      mq.removeEventListener('change', init)
+      lenis?.destroy()
+    }
+  }, [])
 
   useEffect(() => {
     if (intro !== 'loading') return

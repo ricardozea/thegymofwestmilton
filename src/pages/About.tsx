@@ -1,6 +1,7 @@
 import StatusBar from '../components/StatusBar'
 import ShaderPillButton from '../components/ShaderPillButton'
 import Reveal from '../components/Reveal'
+import Photo from '../components/Photo'
 import { Smartphone } from 'lucide-react'
 import { ArrowRightIcon, CameraIcon, MailIcon } from '../components/icons'
 import { milestones, owners, quote } from '../data/about'
@@ -56,7 +57,14 @@ export default function About() {
                     className="w-24 shrink-0 text-2xl font-extrabold uppercase leading-none text-[var(--text-accent)] sm:w-28 sm:text-3xl"
                     style={display}
                   >
-                    {m.when}
+                    {m.when.endsWith('s') ? (
+                      <>
+                        {m.when.slice(0, -1)}
+                        <span className="lowercase">s</span>
+                      </>
+                    ) : (
+                      m.when
+                    )}
                   </p>
                   <div>
                     <h3 className="tgwm-card__title !text-2xl">{m.title}</h3>
@@ -82,50 +90,51 @@ export default function About() {
           <ul className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-7">
             {owners.map((o, i) => (
               <Reveal as="li" key={o.id} delay={i * 100} className="h-full list-none">
-                <article className="tgwm-card flex h-full flex-col p-6 sm:p-8">
-                  <div className="mx-auto aspect-square h-60 w-60 shrink-0 overflow-hidden rounded-full border-4 border-[var(--accent-primary)] bg-[var(--accent-soft)]">
-                    <img
-                      src={withBase(`/images/photo-${o.id}.avif`)}
-                      alt={o.name}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="tgwm-plan__name mt-5 text-center">{o.name}</h3>
-                  <p className="tgwm-kicker mt-1 text-center">{o.role}</p>
-                  <blockquote className="relative mt-6 border-l-2 border-[var(--accent-primary)] pl-4 space-y-4">
-                    <span
-                      aria-hidden="true"
-                      className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
-                    >
-                      &ldquo;
-                    </span>
-                    {o.bio.map((paragraph, idx) => (
-                      <p key={idx} className="tgwm-card__text">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </blockquote>
+                <article className="tgwm-card flex h-full flex-col overflow-hidden">
+                  <Photo
+                    ratio="4x3"
+                    tone="light"
+                    src={withBase(`/images/photo-${o.id}.avif`)}
+                    alt={o.name}
+                    label={o.name}
+                  />
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <h3 className="tgwm-plan__name text-center">{o.name}</h3>
+                    <p className="tgwm-kicker mt-1 text-center">{o.role}</p>
+                    <blockquote className="relative mt-6 border-l-2 border-[var(--accent-primary)] pl-4 space-y-4">
+                      <span
+                        aria-hidden="true"
+                        className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                      >
+                        &ldquo;
+                      </span>
+                      {o.bio.map((paragraph, idx) => (
+                        <p key={idx} className="tgwm-card__text">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </blockquote>
 
-                  <div className="mt-auto pt-6">
-                    <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-                      <p className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]" style={display}>
-                        Contact {o.first}
-                      </p>
-                      <ul className="mt-3 grid gap-2">
-                        <li>
-                          <a href={o.tel} className="tgwm-link tel-link !text-base">
-                            <Smartphone size={18} aria-hidden="true" />
-                            {o.phone}
-                          </a>
-                        </li>
-                        <li>
-                          <a href={o.mailto} className="tgwm-link !text-base">
-                            <MailIcon size={18} />
-                            Email
-                          </a>
-                        </li>
-                      </ul>
+                    <div className="mt-auto pt-6">
+                      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                        <p className="text-sm font-bold uppercase tracking-wider text-[var(--text-muted)]" style={display}>
+                          Contact {o.first}
+                        </p>
+                        <ul className="mt-3 grid gap-2">
+                          <li>
+                            <a href={o.tel} className="tgwm-link tel-link !text-base">
+                              <Smartphone size={18} aria-hidden="true" />
+                              {o.phone}
+                            </a>
+                          </li>
+                          <li>
+                            <a href={o.mailto} className="tgwm-link !text-base">
+                              <MailIcon size={18} />
+                              Email
+                            </a>
+                          </li>
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </article>

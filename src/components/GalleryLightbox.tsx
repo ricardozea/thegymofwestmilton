@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, PlayIcon } from './icons'
 import type { GalleryItem } from '../lib/gallery'
@@ -6,6 +6,8 @@ import type { GalleryItem } from '../lib/gallery'
 const FOCUSABLE = 'button:not([disabled]), video[controls], a[href], [tabindex]:not([tabindex="-1"])'
 /** Must match the fade-out duration of .gallery-lightbox in tgwmv2.css */
 const FADE_OUT_MS = 500
+const SLIDE_MS = 280
+const SWIPE_THRESHOLD_PX = 50
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -19,6 +21,10 @@ type Props = {
 
 export default function GalleryLightbox({ items, startIndex, onClose }: Props) {
   const [index, setIndex] = useState(startIndex)
+  const [trackShift, setTrackShift] = useState(0) // -1 = sliding to prev, 0 = resting at center, 1 = sliding to next
+  const [animateTrack, setAnimateTrack] = useState(false)
+  const [dragX, setDragX] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
   const [closing, setClosing] = useState(false)
   const [announcement, setAnnouncement] = useState('')
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -26,17 +32,90 @@ export default function GalleryLightbox({ items, startIndex, onClose }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([])
   const closingRef = useRef(false)
+  const slideTimerRef = useRef<number | null>(null)
+  const swipeRef = useRef<{ pointerId: number; startX: number; startY: number; locked: 'x' | 'y' | null } | null>(null)
 
   const total = items.length
   const item = items[index]
+  const prevItem = items[(index - 1 + total) % total]
+  const nextItem = items[(index + 1) % total]
+
+  useEffect(() => {
+    return () => {
+      if (slideTimerRef.current) window.clearTimeout(slideTimerRef.current)
+    }
+  }, [])
 
   const go = useCallback(
     (delta: number) => {
+      if (total <= 1) return
       videoRef.current?.pause()
-      setIndex((i) => (i + delta + total) % total)
+      if (slideTimerRef.current) {
+        window.clearTimeout(slideTimerRef.current)
+        slideTimerRef.current = null
+      }
+      if (prefersReducedMotion()) {
+        setAnimateTrack(false)
+        setDragX(0)
+        setTrackShift(0)
+        setIndex((i) => (i + delta + total) % total)
+        return
+      }
+      const dir = delta > 0 ? 1 : -1
+      setAnimateTrack(true)
+      setDragX(0)
+      setTrackShift(dir)
+      slideTimerRef.current = window.setTimeout(() => {
+        slideTimerRef.current = null
+        setAnimateTrack(false)
+        setIndex((i) => (i + dir + total) % total)
+        setTrackShift(0)
+      }, SLIDE_MS)
     },
     [total],
   )
+
+  const onStagePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (total <= 1 || item.kind === 'video') return
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (slideTimerRef.current) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    swipeRef.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, locked: null }
+    setAnimateTrack(false)
+    setIsDragging(true)
+    setDragX(0)
+  }
+
+  const onStagePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const s = swipeRef.current
+    if (!s || s.pointerId !== e.pointerId) return
+    const dx = e.clientX - s.startX
+    const dy = e.clientY - s.startY
+    if (!s.locked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      s.locked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'
+    }
+    if (s.locked === 'x') {
+      setDragX(dx)
+    }
+  }
+
+  const finishSwipe = (e: PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const s = swipeRef.current
+    if (!s || s.pointerId !== e.pointerId) return
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
+    }
+    const dx = e.clientX - s.startX
+    const wasHorizontal = s.locked === 'x'
+    swipeRef.current = null
+    setIsDragging(false)
+    if (!cancelled && wasHorizontal && Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+      go(dx < 0 ? 1 : -1)
+    } else {
+      setAnimateTrack(true)
+      setDragX(0)
+    }
+  }
 
   const close = useCallback(() => {
     if (closingRef.current) return
@@ -128,6 +207,7 @@ export default function GalleryLightbox({ items, startIndex, onClose }: Props) {
       aria-label="Gallery media viewer"
       data-closing={closing}
       className="gallery-lightbox fixed inset-0 z-[300] flex flex-col overflow-y-auto"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.backdrop) close()
       }}
@@ -157,31 +237,73 @@ export default function GalleryLightbox({ items, startIndex, onClose }: Props) {
           <ChevronLeftIcon size={26} />
         </button>
 
-        <figure className="m-0 flex min-w-0 flex-1 flex-col items-center justify-center gap-3">
-          <p className="gallery-lightbox-counter" aria-hidden="true">
-            <span className="gallery-lightbox-counter__current">Photo {index + 1}</span>{' '}
-            <span className="gallery-lightbox-counter__total">of {total}</span>
-          </p>
-          {item.kind === 'video' ? (
-            <video
-              key={item.id}
-              ref={videoRef}
-              src={item.src}
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={item.alt}
-              className="gallery-lightbox-media max-h-[55vh] max-w-full object-contain sm:max-h-[60vh]"
-            />
-          ) : (
-            <img
-              key={item.id}
-              src={item.src}
-              alt={item.alt}
-              className="gallery-lightbox-media max-h-[55vh] max-w-full object-contain sm:max-h-[60vh]"
-            />
-          )}
-          <figcaption className="gallery-lightbox-caption text-center">{item.title}</figcaption>
+        <figure className="m-0 flex min-w-0 flex-1 flex-col items-center justify-center">
+          <div className="flex w-full max-w-5xl flex-col items-start gap-2">
+            <div className="flex w-full flex-col items-start px-6 text-left sm:px-10">
+              <p className="gallery-lightbox-counter" aria-hidden="true">
+                Photo {index + 1} of {total}
+              </p>
+              <figcaption className="gallery-lightbox-caption text-left">{item.title}</figcaption>
+            </div>
+
+            <div
+              className="gallery-lightbox-stage w-full overflow-hidden"
+              onPointerDown={onStagePointerDown}
+              onPointerMove={onStagePointerMove}
+              onPointerUp={(e) => finishSwipe(e, false)}
+              onPointerCancel={(e) => finishSwipe(e, true)}
+              style={{
+                touchAction: 'pan-y',
+                cursor: total > 1 && item.kind === 'photo' ? (isDragging ? 'grabbing' : 'grab') : undefined,
+              }}
+            >
+              <div
+                className="flex w-full items-center"
+                style={{
+                  transform: `translate3d(calc(${-(1 + trackShift) * 100}% + ${dragX}px), 0, 0)`,
+                  transition: !animateTrack || isDragging
+                    ? 'none'
+                    : `transform ${SLIDE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                }}
+              >
+                {[
+                  { media: prevItem, slot: 'prev' as const },
+                  { media: item, slot: 'current' as const },
+                  { media: nextItem, slot: 'next' as const },
+                ].map(({ media, slot }) => {
+                  const isCurrent = slot === 'current'
+                  return (
+                    <div
+                      key={`${slot}-${media.id}`}
+                      className="flex w-full shrink-0 items-center justify-center px-6 sm:px-10"
+                      aria-hidden={!isCurrent || undefined}
+                    >
+                      {media.kind === 'video' ? (
+                        <video
+                          ref={isCurrent ? videoRef : undefined}
+                          src={media.src}
+                          controls={isCurrent}
+                          muted={!isCurrent}
+                          playsInline
+                          preload="metadata"
+                          tabIndex={isCurrent ? undefined : -1}
+                          aria-label={isCurrent ? media.alt : undefined}
+                          className="gallery-lightbox-media max-h-[55vh] max-w-full object-contain sm:max-h-[60vh]"
+                        />
+                      ) : (
+                        <img
+                          src={media.src}
+                          alt={isCurrent ? media.alt : ''}
+                          draggable={false}
+                          className="gallery-lightbox-media max-h-[55vh] max-w-full select-none object-contain sm:max-h-[60vh]"
+                        />
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
         </figure>
 
         <button
@@ -211,7 +333,13 @@ export default function GalleryLightbox({ items, startIndex, onClose }: Props) {
                 aria-current={i === index ? 'true' : undefined}
                 onClick={() => {
                   if (i === index) return
+                  if (slideTimerRef.current) {
+                    window.clearTimeout(slideTimerRef.current)
+                    slideTimerRef.current = null
+                  }
                   videoRef.current?.pause()
+                  setDragX(0)
+                  setTrackShift(0)
                   setIndex(i)
                 }}
               >
