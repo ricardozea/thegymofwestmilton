@@ -14,7 +14,7 @@ const link = (href: string, text: string) => (
   </a>
 )
 
-const faqs: { q: string; a: ReactNode; link?: ReactNode }[] = [
+const faqs: { q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
   {
     q: 'What are the hours of the GYM?',
     a: (
@@ -41,9 +41,10 @@ const faqs: { q: string; a: ReactNode; link?: ReactNode }[] = [
   },
   {
     q: 'Do you have contracts for membership?',
+    block: true,
     a: (
       <>
-        All payments are made in person at the gym office. We do not have an automated payment system or online billing.
+        <p>All payments are made in person at the gym office. We do not have an automated payment system or online billing.</p>
         <ul className="faq-answer-list mt-3">
           <li><strong>Month-to-Month:</strong> No contract; paid in person at the gym office by cash, check, or credit card ($5.00 credit card convenience fee).</li>
           <li><strong>Pay-In-Full Year:</strong> Paid once upfront in person at the gym office by cash, check, or credit card (3% credit card convenience fee).</li>
@@ -55,20 +56,20 @@ const faqs: { q: string; a: ReactNode; link?: ReactNode }[] = [
   },
   {
     q: 'What payment methods do you accept?',
+    block: true,
     a: (
-      <>
-        <ul className="faq-answer-list mt-3">
-          <li><strong>Cash or Check:</strong> Accepted with no convenience fee.</li>
-          <li><strong>Credit Card:</strong> Accepted with a $5.00 convenience fee on Month-to-Month payments or a 3% convenience fee on Pay-In-Full Year payments. Credit Card not accepted for the 1-Year Plan Paid Monthly.</li>
-        </ul>
-      </>
+      <ul className="faq-answer-list">
+        <li><strong>Cash or Check:</strong> Accepted with no convenience fee.</li>
+        <li><strong>Credit Card:</strong> Accepted with a $5.00 convenience fee on Month-to-Month payments or a 3% convenience fee on Pay-In-Full Year payments. Credit Card not accepted for the 1-Year Plan Paid Monthly.</li>
+      </ul>
     ),
   },
   {
     q: 'Do you offer personal training?',
+    block: true,
     a: (
       <>
-        Yes! We offer flexible, no-contract personal fitness training and custom plans built around your goals:
+        <p>Yes! We offer flexible, no-contract personal fitness training and custom plans built around your goals:</p>
         <ul className="faq-answer-list mt-3">
           <li><strong>1 Session:</strong> $40.</li>
           <li><strong>10-Session Package:</strong> $30 / session.</li>
@@ -124,7 +125,7 @@ export default function Faq() {
                     </span>
                     <h2 className="faq-question">{f.q}</h2>
                   </div>
-                  {f.a && <div className="faq-answer">{f.a}</div>}
+                  {f.a && (f.block ? <div className="faq-answer">{f.a}</div> : <p className="faq-answer">{f.a}</p>)}
                   {f.link && <p className="faq-answer">{f.link}</p>}
                 </article>
               </li>

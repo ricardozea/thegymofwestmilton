@@ -3,9 +3,19 @@
 
 /* The GYM of West Milton - component styles. Colors come only from semantic tokens. */
 
+/* Typescale */
 :root {
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.55rem + 2vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 3vw, 3.875rem);
+  --text-5xl: clamp(2.5rem, 1.7rem + 4vw, 5rem);
   --radius-card: 1rem;
   --radius-pill: 999px;
   --header-h: 4.5rem;
@@ -26,7 +36,7 @@
     background: var(--bg-page);
     color: var(--text-primary);
     font-family: var(--font-body);
-    font-size: 1.0625rem;
+    font-size: var(--text-base);
     line-height: 1.6;
   }
 
@@ -965,7 +975,7 @@
   }
 
   .tgwm-hero__title {
-    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-size: var(--text-5xl);
     font-weight: 800;
     text-transform: uppercase;
     line-height: 0.95;
@@ -978,7 +988,7 @@
   }
 
   .tgwm-hero__lead {
-    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    font-size: var(--text-lg);
     line-height: 1.6;
     color: var(--text-primary);
   }
@@ -996,7 +1006,7 @@
     display: block;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.625rem;
+    font-size: var(--text-xl);
     line-height: 1.05;
     color: var(--text-primary);
   }
@@ -1018,14 +1028,14 @@
   .tgwm-kicker {
     display: inline-block;
     font-weight: 700;
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--text-accent);
   }
 
   .tgwm-h2 {
-    font-size: clamp(2.25rem, 5vw, 3.875rem);
+    font-size: var(--text-4xl);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -1033,7 +1043,7 @@
 
   .tgwm-lead {
     color: var(--text-secondary);
-    font-size: 1.1875rem;
+    font-size: var(--text-lg);
   }
 
   .tgwm-card {
@@ -1065,7 +1075,7 @@
   }
 
   .tgwm-card__title {
-    font-size: 1.75rem;
+    font-size: var(--text-xl);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -1073,7 +1083,7 @@
 
   .tgwm-card__text {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: var(--text-base);
     line-height: 1.6;
   }
 
@@ -1086,7 +1096,7 @@
     color: var(--text-primary);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.9375rem;
+    font-size: var(--text-sm);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -1135,7 +1145,7 @@
   }
 
   .tgwm-fromcall__price {
-    font-size: 2.75rem;
+    font-size: var(--text-3xl);
     letter-spacing: 0.02em;
     text-transform: none;
   }
@@ -1144,14 +1154,14 @@
   .tgwm-plate.tgwm-plate--subpage {
     gap: 0.5rem;
     padding: 0.45rem 0.9rem;
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     line-height: 1;
     border-radius: 0;
     box-shadow: none;
   }
 
   .tgwm-plate--subpage .tgwm-plate__display {
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     line-height: 1;
   }
 
@@ -1175,7 +1185,7 @@
   }
 
   .tgwm-plan__name {
-    font-size: 1.875rem;
+    font-size: var(--text-2xl);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -1185,7 +1195,7 @@
     border-top: 1px solid var(--border-subtle);
     list-style-type: disc;
     padding-left: 1.25rem;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--text-muted);
   }
 
@@ -1207,7 +1217,7 @@
   .tgwm-price {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 3rem;
+    font-size: var(--text-3xl);
     line-height: 1;
     color: var(--text-primary);
   }
@@ -1256,7 +1266,7 @@
     position: relative;
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(2rem, 5.5vw, 3rem);
+    font-size: var(--text-3xl);
     line-height: 0.98;
     text-transform: uppercase;
     color: var(--accent-on-inverse);
@@ -1265,7 +1275,7 @@
   .tgwm-legacy-card__quote {
     position: relative;
     color: var(--text-on-inverse);
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     line-height: 1.65;
   }
 
@@ -1274,7 +1284,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--accent-on-inverse);
   }
 
@@ -1295,7 +1305,7 @@
   .tgwm-milestone strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: var(--text-xl);
     font-weight: 800;
     line-height: 1.05;
     color: var(--text-primary);
@@ -1303,7 +1313,7 @@
 
   .tgwm-milestone span {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   .tgwm-link {
@@ -1341,7 +1351,7 @@
   .tgwm-review__quote-mark {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 4.5rem;
+    font-size: var(--text-5xl);
     line-height: 0.6;
     color: var(--accent-primary);
   }
@@ -1349,7 +1359,7 @@
   .tgwm-review__text {
     flex: 1;
     color: var(--text-secondary);
-    font-size: 1.0625rem;
+    font-size: var(--text-base);
     line-height: 1.65;
   }
 
@@ -1380,7 +1390,7 @@
   }
 
   .tgwm-review__meta {
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--text-muted);
   }
 
@@ -1420,7 +1430,7 @@
 
   .tgwm-banner__title {
     position: relative;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: var(--text-5xl);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--text-on-inverse);
@@ -1428,7 +1438,7 @@
 
   .tgwm-banner__text {
     position: relative;
-    font-size: 1.1875rem;
+    font-size: var(--text-lg);
     color: var(--text-on-inverse);
     opacity: 0.88;
   }
@@ -1616,7 +1626,7 @@
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.88);
-      font-size: 0.75rem;
+      font-size: var(--text-xs);
       line-height: 1.2;
       pointer-events: none;
       user-select: none;
@@ -1704,7 +1714,7 @@
 
   .tgwm-photo__hint {
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     letter-spacing: 0.06em;
     opacity: 0.8;
   }
@@ -1721,7 +1731,7 @@
     background: color-mix(in srgb, var(--bg-inverse) 90%, transparent);
     color: var(--gallery-caption-text, #fdfdfd);
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     line-height: 1.35;
     text-align: left;
   }
@@ -2019,14 +2029,14 @@
 
   .gallery-lightbox-counter__current {
     font-weight: 800;
-    font-size: 2rem;
+    font-size: var(--text-2xl);
     letter-spacing: 0.06em;
     line-height: 1;
   }
 
   .gallery-lightbox-counter__total {
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--text-base);
     letter-spacing: 0.1em;
     color: var(--lightbox-text-subtle);
   }
@@ -2034,7 +2044,7 @@
   .gallery-lightbox-caption {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--lightbox-text);
@@ -2355,7 +2365,7 @@
   }
 
   .faq-callout-title {
-    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    font-size: var(--text-2xl);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -2385,7 +2395,7 @@
   }
 
   .contact-heading {
-    font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+    font-size: var(--text-2xl);
     font-weight: 800;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -2393,7 +2403,7 @@
 
   .contact-subcopy {
     color: var(--text-secondary);
-    font-size: 1.125rem;
+    font-size: var(--text-lg);
   }
 
   /* Same design as the About Us owner contact boxes */
@@ -2405,7 +2415,7 @@
 
   .contact-person-card__label {
     font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;

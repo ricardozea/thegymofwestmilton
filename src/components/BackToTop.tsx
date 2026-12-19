@@ -132,7 +132,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       aria-describedby="back-to-top-tip"
       tabIndex={visible ? 0 : -1}
-      aria-hidden={!visible}
+      aria-hidden={visible ? undefined : true}
       data-side={side}
       data-visible={visible}
       data-dragging={dragging}

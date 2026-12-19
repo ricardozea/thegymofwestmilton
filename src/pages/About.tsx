@@ -150,7 +150,7 @@ export default function About() {
                     Author Charles Swindoll has a great quote we&apos;ve always considered for everything we do for
                     the GYM and in our lives:
                   </p>
-                  <blockquote className="relative m-0 mt-8 grid gap-5 border-l-2 border-[var(--accent-primary)] pl-4 text-lg leading-relaxed text-[var(--text-primary)] sm:text-xl">
+                  <blockquote className="relative m-0 mt-8 grid gap-5 border-l-2 border-[var(--accent-primary)] pl-4 text-base leading-relaxed text-[var(--text-primary)] sm:text-lg">
                     <span
                       aria-hidden="true"
                       className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
