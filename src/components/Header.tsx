@@ -85,12 +85,12 @@ export default function Header() {
 
         {/* Mobile permanent action bar */}
         <div className="flex items-center gap-1.5 lg:hidden">
-          <ShaderPillButton href="tel:9372393134" small aria-label="Call The GYM">
-            Call
+          <ShaderPillButton href="sms:9372393134" small aria-label="Text The GYM">
+            Text Us
             <PhoneIcon size={18} />
           </ShaderPillButton>
           <a href={withBase('/contact')} className="tgwm-action tgwm-action--message">
-            Contact
+            Email Us
             <MailIcon size={18} />
           </a>
           <button
@@ -110,28 +110,28 @@ export default function Header() {
       {(
         <div id="tgwm-mobile-menu" className="tgwm-menu lg:hidden" data-open={open} aria-hidden={!open}>
           <div className="tgwm-menu__panel">
-          <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={withBase(l.href)}
-                className="tgwm-menu__link"
-                aria-current={isCurrent(l.href) ? 'page' : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            ))}
-            <button type="button" className="tgwm-menu__theme" onClick={() => {
+            <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={withBase(l.href)}
+                  className="tgwm-menu__link"
+                  aria-current={isCurrent(l.href) ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                </a>
+              ))}
+              <button type="button" className="tgwm-menu__theme" onClick={() => {
                 toggle()
                 setOpen(false)
               }} aria-pressed={theme === 'dark'}>
-              <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
-              <span className="tgwm-icon-btn" aria-hidden="true">
-                {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
-              </span>
-            </button>
-          </nav>
+                <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
+                <span className="tgwm-icon-btn" aria-hidden="true">
+                  {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+                </span>
+              </button>
+            </nav>
           </div>
         </div>
       )}

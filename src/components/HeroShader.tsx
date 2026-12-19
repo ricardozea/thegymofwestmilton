@@ -248,6 +248,7 @@ function readNumber(rootStyle: CSSStyleDeclaration, cssVar: string, fallback: nu
 export default function HeroShader() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [ready, setReady] = useState(false)
+  const [canvasKey, setCanvasKey] = useState(0)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -255,6 +256,10 @@ export default function HeroShader() {
     const opts: WebGLContextAttributes = { antialias: false, alpha: false, powerPreference: 'low-power' }
     const gl = (canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)) as WebGLRenderingContext | null
     if (!gl) return // CSS gradient fallback stays visible
+    if (gl.isContextLost()) {
+      if (canvasKey < 3) setCanvasKey((k) => k + 1)
+      return
+    }
 
     let program: WebGLProgram
     let vs: WebGLShader
@@ -640,9 +645,8 @@ export default function HeroShader() {
       gl.deleteProgram(program)
       gl.deleteShader(vs)
       gl.deleteShader(fs)
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
     }
-  }, [])
+  }, [canvasKey])
 
-  return <canvas ref={canvasRef} className={`tgwm-hero__canvas${ready ? ' is-ready' : ''}`} aria-hidden="true" />
+  return <canvas key={canvasKey} ref={canvasRef} className={`tgwm-hero__canvas${ready ? ' is-ready' : ''}`} aria-hidden="true" />
 }

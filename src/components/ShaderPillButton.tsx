@@ -118,6 +118,7 @@ export default function ShaderPillButton({
   const releaseTimer = useRef<number | null>(null)
   const [lit, setLit] = useState(false)
   const [fallback, setFallback] = useState(() => reducedMotion())
+  const [canvasKey, setCanvasKey] = useState(0)
 
   const set = (v: boolean) => {
     if (releaseTimer.current) {
@@ -167,6 +168,11 @@ export default function ShaderPillButton({
       gl = (canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)) as WebGLRenderingContext | null
       if (!gl) {
         setFallback(true)
+        return false
+      }
+      if (gl.isContextLost()) {
+        if (canvasKey < 3) setCanvasKey((k) => k + 1)
+        else setFallback(true)
         return false
       }
       const compile = (shaderType: number, src: string) => {
@@ -290,10 +296,9 @@ export default function ShaderPillButton({
         if (prog) gl.deleteProgram(prog)
         if (vs) gl.deleteShader(vs)
         if (fs) gl.deleteShader(fs)
-        gl.getExtension('WEBGL_lose_context')?.loseContext()
       }
     }
-  }, [fallback])
+  }, [fallback, canvasKey])
 
   const track = (e: React.PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -334,6 +339,7 @@ export default function ShaderPillButton({
     <>
       {!fallback && (
         <canvas
+          key={canvasKey}
           ref={canvasRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full rounded-full"
