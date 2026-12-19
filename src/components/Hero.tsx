@@ -107,13 +107,13 @@ export default function Hero({ onReplayLoader }: { onReplayLoader?: () => void }
             </Reveal>
 
             <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ShaderPillButton href={withBase('/memberships')}>
+              <ShaderPillButton href={withBase('/contact')}>
+                Join/Contact
+                <MailIcon size={20} className="tgwm-arrow" />
+              </ShaderPillButton>
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--secondary">
                 View Memberships
                 <ArrowRightIcon size={20} />
-              </ShaderPillButton>
-              <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--secondary">
-                Send Us an Email
-                <MailIcon size={20} className="tgwm-arrow" />
               </a>
             </Reveal>
 

@@ -3,8 +3,25 @@ import prices from '../data/prices.json'
 import StatusBar from '../components/StatusBar'
 import ShaderPillButton from '../components/ShaderPillButton'
 import { withBase } from '../lib/url'
+import { Cap, GraduationCap, HeartHandshake, Medal, Shield, User, Users } from 'lucide-react'
 import { ArrowRightIcon } from '../components/icons'
+import IconTile from '../components/IconTile'
 import MembershipPlans from '../components/MembershipPlans'
+
+const PROFILE_BUTTON_ICON_SIZE = 24
+const PROFILE_HEADING_ICON_SIZE = 26
+
+const PROFILE_ICONS: Record<string, typeof User> = {
+  adult: User,
+  'high-school': Cap,
+  highschool: Cap,
+  college: GraduationCap,
+  family: Users,
+  senior: HeartHandshake,
+  veteran: Medal,
+  'law-enforcement': Shield,
+  law: Shield,
+}
 
 type Mode = 'choose' | 'single' | 'all'
 const KEY = 'tgwm-memberships-view'
@@ -36,23 +53,24 @@ export default function Memberships() {
   const linkCls = 'tgwm-text-btn'
 
   const buttons = (
-    <div role="group" aria-label="Choose your profile" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+    <div role="group" aria-label="Choose your profile" className="flex flex-wrap gap-2">
       {profiles.map((p) => {
         const active = state.mode === 'single' && state.profile === p.id
+        const Icon = PROFILE_ICONS[p.id] ?? User
         return (
           <button
             key={p.id}
             type="button"
             aria-pressed={active}
             onClick={() => setState({ mode: 'single', profile: p.id })}
-            className={`border-2 px-2 py-3 text-center text-sm font-bold uppercase leading-tight tracking-wider transition-colors ${
-              active
-                ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--text-inverse)]'
-                : 'border-[var(--text-primary)] bg-transparent text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]'
-            }`}
+            className={`flex-auto inline-flex items-center justify-center whitespace-nowrap border-2 gap-1.5 px-2 py-3 text-center text-sm font-bold uppercase leading-tight tracking-wider transition-colors ${active
+              ? 'border-[color-mix(in_srgb,var(--accent-primary)_45%,#0b0b0b)] bg-[var(--accent-primary)] text-[var(--text-inverse)]'
+              : 'border-[var(--text-primary)] bg-transparent text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]'
+              }`}
             style={{ borderRadius: 2, fontFamily: 'var(--font-display)' }}
           >
-            {p.label}
+            <Icon size={PROFILE_BUTTON_ICON_SIZE} strokeWidth={2} className="shrink-0" aria-hidden="true" />
+            <span>{p.label}</span>
           </button>
         )
       })}
@@ -115,20 +133,26 @@ export default function Memberships() {
               </div>
             )}
 
-            {state.mode === 'single' && profile && (
-              <div className="mt-10">
-                <h2 className="mb-8 text-2xl font-bold uppercase text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>
-                  {profile.label}
-                  {'detail' in profile && profile.detail ? ` (${profile.detail})` : ''}
-                </h2>
-                <MembershipPlans rateKey={profile.rate as RateKey} single />
-                {'addOn' in rates[profile.rate as RateKey] && (
-                  <p className="mt-6 font-semibold text-[var(--text-secondary)]">
-                    {(rates[profile.rate as RateKey] as { addOn?: string }).addOn}
-                  </p>
-                )}
-              </div>
-            )}
+            {state.mode === 'single' && profile && (() => {
+              const ActiveIcon = PROFILE_ICONS[profile.id] ?? User
+              return (
+                <div className="mt-10">
+                  <h2 className="mb-8 flex items-center gap-3 text-2xl font-bold uppercase text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>
+                    <IconTile icon={ActiveIcon} size={PROFILE_HEADING_ICON_SIZE} />
+                    <span>
+                      {profile.label}
+                      {'detail' in profile && profile.detail ? ` (${profile.detail})` : ''}
+                    </span>
+                  </h2>
+                  <MembershipPlans rateKey={profile.rate as RateKey} single />
+                  {'addOn' in rates[profile.rate as RateKey] && (
+                    <p className="mt-6 font-semibold text-[var(--text-secondary)]">
+                      {(rates[profile.rate as RateKey] as { addOn?: string }).addOn}
+                    </p>
+                  )}
+                </div>
+              )
+            })()}
 
             {state.mode === 'all' && (
               <div className="mt-4">
@@ -141,7 +165,7 @@ export default function Memberships() {
                 Contact us to arrange your registration, we will get back to you within 24 hours.
               </p>
               <ShaderPillButton href={withBase('/contact')} className="shrink-0">
-                Contact Us
+                Join/Contact
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>
             </div>

@@ -52,7 +52,7 @@
   --icon-default: var(--color-carbon-black-900);
   --icon-muted: var(--color-carbon-black-700);
   --icon-interactive: var(--tgwm-700);
-  --icon-accent: #6bb322;
+  --icon-accent: var(--tgwm-600);
   --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.08);
   --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.22);
   --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.4);

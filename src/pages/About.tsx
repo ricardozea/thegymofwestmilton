@@ -202,12 +202,12 @@ export default function About() {
               </p>
             </div>
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-              <ShaderPillButton href={withBase('/memberships')}>
-                View Memberships
-                <ArrowRightIcon size={20} />
+              <ShaderPillButton href={withBase('/contact')}>
+                Join/Contact
+                <MailIcon size={20} className="tgwm-arrow" />
               </ShaderPillButton>
-              <a href={withBase('/contact')} className="tgwm-link">
-                Contact Us
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--secondary">
+                View Memberships
                 <ArrowRightIcon size={20} />
               </a>
             </div>

@@ -147,9 +147,12 @@ export default function Contact() {
                       </a>
                     </li>
                     <li>
-                      <a href={`mailto:${p.email}`} className="contact-link">
+                      <a
+                        href={`mailto:thegym22@thegymofwestmilton.com?subject=Message%20for%20${p.first}`}
+                        className="contact-link"
+                      >
                         <Mail className="contact-icon" aria-hidden="true" />
-                        {p.email}
+                        Email
                       </a>
                     </li>
                   </ul>
@@ -240,9 +243,9 @@ export default function Contact() {
                   />
                   {error('message')}
                 </div>
-                <ShaderPillButton type="submit" className="contact-submit">
+                <button type="submit" className="tgwm-btn tgwm-btn--secondary contact-submit">
                   Send message!
-                </ShaderPillButton>
+                </button>
               </form>
             </div>
           </div>

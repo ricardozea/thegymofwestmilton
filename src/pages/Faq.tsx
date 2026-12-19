@@ -157,13 +157,13 @@ export default function Faq() {
           <div className="faq-cta flex flex-col items-center gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
             <p className="faq-cta__text text-center min-[901px]:text-left">Ready to join? Check out our membership rates and get started today.</p>
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <ShaderPillButton href={withBase('/memberships')}>
+              <ShaderPillButton href={withBase('/contact')}>
+                Join/Contact
+                <MailIcon size={20} className="tgwm-arrow" />
+              </ShaderPillButton>
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--secondary">
                 View Memberships
                 <ArrowRightIcon size={20} />
-              </ShaderPillButton>
-              <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--secondary">
-                Send Us an Email
-                <MailIcon size={20} className="tgwm-arrow" />
               </a>
             </div>
           </div>

@@ -1,6 +1,9 @@
 import GymHours, { formatHours } from './GymHours'
 import Photo from './Photo'
 import CrossfadePhoto from './CrossfadePhoto'
+import IconTile from './IconTile'
+
+const FACILITY_ICON_SIZE = 26
 import ShaderPillButton from './ShaderPillButton'
 import Reveal from './Reveal'
 import MembershipPlans from './MembershipPlans'
@@ -113,9 +116,7 @@ export function Facility() {
                   <Photo ratio="16x9" tone={tone} label={photo} hint={title} />
                 )}
                 <div className="flex flex-1 flex-col gap-4 p-6">
-                  <span className="tgwm-tile">
-                    <Icon size={26} />
-                  </span>
+                  <IconTile icon={Icon} size={FACILITY_ICON_SIZE} />
                   <h3 className="tgwm-card__title">{title}</h3>
                   <p className="tgwm-card__text flex-1">{text}</p>
                   <ul className="flex flex-wrap gap-2" aria-label={`${title} highlights`}>
@@ -160,7 +161,7 @@ export function Memberships() {
 
         <Reveal className="mt-12 flex justify-center">
           <ShaderPillButton href={withBase('/memberships')}>
-            Compare All Plans &amp; Family Rates
+            Compare All Plans
             <ArrowRightIcon size={20} />
           </ShaderPillButton>
         </Reveal>
@@ -312,13 +313,13 @@ export function Banner() {
             Memberships from $25/mo, no contracts, and the doors are open from <GymHours format="full" /> every day.
           </p>
           <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
-            <ShaderPillButton href={withBase('/memberships')}>
+            <ShaderPillButton href={withBase('/contact')}>
+              Join/Contact
+              <MailIcon size={20} className="tgwm-arrow" />
+            </ShaderPillButton>
+            <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">
               View Memberships
               <ArrowRightIcon size={20} />
-            </ShaderPillButton>
-            <a href={withBase('/contact')} className="tgwm-btn tgwm-btn--outline-inverse">
-              Send Us an Email
-              <MailIcon size={20} className="tgwm-arrow" />
             </a>
             <a href="tel:9372393134" className="tgwm-btn tgwm-btn--outline-inverse md:hidden">
               <PhoneIcon size={20} />

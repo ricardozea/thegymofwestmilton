@@ -1060,6 +1060,7 @@
     height: 3.25rem;
     border-radius: 0.875rem;
     background: var(--accent-soft);
+    border: 1px solid var(--border-subtle);
     color: var(--text-primary);
   }
 
@@ -2445,6 +2446,12 @@
     height: 1.125rem;
     stroke: var(--text-accent);
     stroke-width: 2;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover .contact-icon,
+  .contact-link:focus-visible .contact-icon {
+    transform: translateX(4px);
   }
 
   .contact-link__arrow {
