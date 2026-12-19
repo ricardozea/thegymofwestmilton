@@ -29,12 +29,13 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({})
   const [sent, setSent] = useState(false)
 
-  // Arriving from another page with #mailing-address: the content renders client-side, so scroll once mounted
+  // Arriving from another page with #mailing-address or #contact-form: scroll once mounted
   useEffect(() => {
-    if (window.location.hash !== '#mailing-address') return
+    const hash = window.location.hash
+    if (hash !== '#mailing-address' && hash !== '#contact-form') return
     const id = window.setTimeout(() => {
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      document.getElementById('mailing-address')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
     }, 350)
     return () => window.clearTimeout(id)
   }, [])
@@ -167,7 +168,7 @@ export default function Contact() {
       <section className="tgwm-section py-12 sm:py-16" aria-label="Send a message and find us">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="contact-form-card h-full p-6 sm:p-8">
+            <div id="contact-form" className="contact-form-card h-full p-6 sm:p-8">
               <h2 id="form-title" className="contact-heading">
                 Send Us an Email
               </h2>

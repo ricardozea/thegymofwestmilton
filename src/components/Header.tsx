@@ -89,7 +89,19 @@ export default function Header() {
             Text Us
             <PhoneIcon size={18} />
           </ShaderPillButton>
-          <a href={withBase('/contact')} className="tgwm-action tgwm-action--message">
+          <a
+            href={withBase('/contact#contact-form')}
+            className="tgwm-action tgwm-action--message"
+            onClick={(e) => {
+              if (currentRoutePath() !== '/contact') return
+              const el = document.getElementById('contact-form')
+              if (!el) return
+              e.preventDefault()
+              const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+              history.pushState(null, '', withBase('/contact#contact-form'))
+            }}
+          >
             Email Us
             <MailIcon size={18} />
           </a>
