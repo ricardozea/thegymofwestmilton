@@ -101,6 +101,7 @@ export default function ShaderPillButton({
   children,
   small = false,
   className = '',
+  'aria-label': ariaLabel,
 }: {
   /** Renders a link when provided; otherwise a native <button>. */
   href?: string
@@ -108,86 +109,102 @@ export default function ShaderPillButton({
   children: ReactNode
   small?: boolean
   className?: string
+  'aria-label'?: string
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const target = useRef(0)
   const pointer = useRef({ x: 0, y: 0 })
   const snap = useRef(true) // jump the light to the entry point instead of flying in from the old spot
+  const releaseTimer = useRef<number | null>(null)
   const [lit, setLit] = useState(false)
   const [fallback, setFallback] = useState(() => reducedMotion())
 
   const set = (v: boolean) => {
+    if (releaseTimer.current) {
+      window.clearTimeout(releaseTimer.current)
+      releaseTimer.current = null
+    }
     target.current = v ? 1 : 0
     setLit(v)
   }
 
   useEffect(() => {
+    return () => {
+      if (releaseTimer.current) window.clearTimeout(releaseTimer.current)
+    }
+  }, [])
+
+  useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas || fallback) return
-    const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true })
-    if (!gl) {
-      setFallback(true)
-      return
-    }
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!
-      gl.shaderSource(s, src)
-      gl.compileShader(s)
-      return s
-    }
-    const vs = compile(gl.VERTEX_SHADER, VERT)
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG)
-    const prog = gl.createProgram()!
-    gl.attachShader(prog, vs)
-    gl.attachShader(prog, fs)
-    gl.linkProgram(prog)
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.warn('ShaderPillButton: shader failed to build', gl.getShaderInfoLog(fs))
-      setFallback(true)
-      return
-    }
-    gl.useProgram(prog)
-    const buf = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(prog, 'p')
-    gl.enableVertexAttribArray(loc)
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-    const uTime = gl.getUniformLocation(prog, 'u_time')
-    const uRes = gl.getUniformLocation(prog, 'u_resolution')
-    const uHover = gl.getUniformLocation(prog, 'u_hover')
-    const uColor = gl.getUniformLocation(prog, 'u_color')
-    const uDpr = gl.getUniformLocation(prog, 'u_dpr')
-    const uMouse = gl.getUniformLocation(prog, 'u_mouse')
 
-    let w = 1
-    let h = 1
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const r = canvas.getBoundingClientRect()
-      w = Math.max(1, Math.round(r.width * dpr))
-      h = Math.max(1, Math.round(r.height * dpr))
-      canvas.width = w
-      canvas.height = h
-      gl.viewport(0, 0, w, h)
-    }
-    const ro = new ResizeObserver(resize)
-    ro.observe(canvas)
-    resize()
+    let disposed = false
+    let gl: WebGLRenderingContext | null = null
+    let prog: WebGLProgram | null = null
+    let vs: WebGLShader | null = null
+    let fs: WebGLShader | null = null
+    let buf: WebGLBuffer | null = null
+    let uTime: WebGLUniformLocation | null = null
+    let uRes: WebGLUniformLocation | null = null
+    let uHover: WebGLUniformLocation | null = null
+    let uColor: WebGLUniformLocation | null = null
+    let uDpr: WebGLUniformLocation | null = null
+    let uMouse: WebGLUniformLocation | null = null
 
+    let w = 0
+    let h = 0
     let visible = true
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
-    io.observe(canvas)
-
     let hover = 0
     let mx = 0
     let my = 0
     let last = performance.now()
     let raf = 0
     const start = performance.now()
+
+    const initGl = () => {
+      if (gl || disposed) return true
+      const opts: WebGLContextAttributes = { alpha: true, premultipliedAlpha: true, antialias: true }
+      gl = (canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)) as WebGLRenderingContext | null
+      if (!gl) {
+        setFallback(true)
+        return false
+      }
+      const compile = (shaderType: number, src: string) => {
+        const s = gl!.createShader(shaderType)!
+        gl!.shaderSource(s, src)
+        gl!.compileShader(s)
+        return s
+      }
+      vs = compile(gl.VERTEX_SHADER, VERT)
+      fs = compile(gl.FRAGMENT_SHADER, FRAG)
+      prog = gl.createProgram()!
+      gl.attachShader(prog, vs)
+      gl.attachShader(prog, fs)
+      gl.linkProgram(prog)
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        console.warn('ShaderPillButton: shader failed to build', gl.getShaderInfoLog(fs))
+        setFallback(true)
+        return false
+      }
+      gl.useProgram(prog)
+      buf = gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+      const loc = gl.getAttribLocation(prog, 'p')
+      gl.enableVertexAttribArray(loc)
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+      uTime = gl.getUniformLocation(prog, 'u_time')
+      uRes = gl.getUniformLocation(prog, 'u_resolution')
+      uHover = gl.getUniformLocation(prog, 'u_hover')
+      uColor = gl.getUniformLocation(prog, 'u_color')
+      uDpr = gl.getUniformLocation(prog, 'u_dpr')
+      uMouse = gl.getUniformLocation(prog, 'u_mouse')
+      return true
+    }
+
     const frame = () => {
-      raf = requestAnimationFrame(frame)
-      if (!visible || document.hidden || w <= 1 || h <= 1) return
+      raf = 0
+      if (disposed || !gl || !visible || document.hidden || w <= 1 || h <= 1) return
       const dprNow = Math.min(window.devicePixelRatio || 1, 2)
       const tx = pointer.current.x * dprNow
       const ty = h - pointer.current.y * dprNow
@@ -210,24 +227,71 @@ export default function ShaderPillButton({
       const c = dark ? DARK : LIGHT
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform1f(uTime, (performance.now() - start) / 1000)
+      gl.uniform1f(uTime, (now - start) / 1000)
       gl.uniform2f(uRes, w, h)
       gl.uniform1f(uHover, hover)
       gl.uniform2f(uMouse, mx, my)
       gl.uniform1f(uDpr, dprNow)
       gl.uniform3f(uColor, c[0], c[1], c[2])
       gl.drawArrays(gl.TRIANGLES, 0, 3)
+      raf = requestAnimationFrame(frame)
     }
-    raf = requestAnimationFrame(frame)
+
+    const kick = () => {
+      if (!raf && !disposed && gl && visible && !document.hidden && w > 1 && h > 1) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      }
+    }
+
+    const resize = () => {
+      const r = canvas.getBoundingClientRect()
+      // Skip allocating a WebGL context for hidden responsive buttons (e.g. hidden lg:flex on mobile)
+      if (r.width < 2 || r.height < 2) {
+        w = 0
+        h = 0
+        return
+      }
+      if (!initGl() || !gl) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      w = Math.round(r.width * dpr)
+      h = Math.round(r.height * dpr)
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w
+        canvas.height = h
+      }
+      gl.viewport(0, 0, w, h)
+      kick()
+    }
+
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+    resize()
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (visible) kick()
+    })
+    io.observe(canvas)
+
+    const onVis = () => {
+      if (!document.hidden) kick()
+    }
+    document.addEventListener('visibilitychange', onVis)
 
     return () => {
-      cancelAnimationFrame(raf)
+      disposed = true
+      if (raf) cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
-      gl.deleteBuffer(buf)
-      gl.deleteProgram(prog)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
+      document.removeEventListener('visibilitychange', onVis)
+      if (gl) {
+        if (buf) gl.deleteBuffer(buf)
+        if (prog) gl.deleteProgram(prog)
+        if (vs) gl.deleteShader(vs)
+        if (fs) gl.deleteShader(fs)
+        gl.getExtension('WEBGL_lose_context')?.loseContext()
+      }
     }
   }, [fallback])
 
@@ -238,6 +302,7 @@ export default function ShaderPillButton({
 
   const shared = {
     className: `tgwm-btn tgwm-shaderbtn${small ? ' tgwm-btn--sm' : ''}${fallback ? ' tgwm-shaderbtn--static' : ''} ${className}`,
+    'aria-label': ariaLabel,
     'data-lit': lit,
     onPointerEnter: (e: React.PointerEvent<HTMLElement>) => {
       track(e)
@@ -251,7 +316,9 @@ export default function ShaderPillButton({
     },
     onPointerMove: track,
     onPointerUp: (e: React.PointerEvent<HTMLElement>) => {
-      if (e.pointerType !== 'mouse') set(false)
+      if (e.pointerType !== 'mouse') {
+        releaseTimer.current = window.setTimeout(() => set(false), 280)
+      }
     },
     onPointerCancel: () => set(false),
     onPointerLeave: () => set(false),
