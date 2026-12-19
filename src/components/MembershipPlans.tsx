@@ -8,14 +8,16 @@ const money = (n: number) => `$${n}`
 function Card({
   plan,
   featured,
+  featuredFirstOnMobile,
   children,
 }: {
   plan: (typeof plans)[keyof typeof plans]
   featured?: boolean
+  featuredFirstOnMobile?: boolean
   children: React.ReactNode
 }) {
   return (
-    <li className="h-full">
+    <li className={`h-full${featured && featuredFirstOnMobile ? ' order-first lg:order-none' : ''}`}>
       <article className={`tgwm-card tgwm-plan h-full p-6 sm:p-8${featured ? ' tgwm-plan--featured' : ''}`}>
         {featured && <span className="tgwm-plate tgwm-plan__flag">Best Value</span>}
         <h3 className="tgwm-plan__name">{plan.name}</h3>
@@ -42,7 +44,15 @@ function Extra({ k, f }: { k: RateKey; f: 'monthly' | 'yearly' | 'plan' }) {
   return <span className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">({extras[f]})</span>
 }
 
-export default function MembershipPlans({ rateKey = 'adult', single = false }: { rateKey?: RateKey; single?: boolean }) {
+export default function MembershipPlans({
+  rateKey = 'adult',
+  single = false,
+  featuredFirstOnMobile = false,
+}: {
+  rateKey?: RateKey
+  single?: boolean
+  featuredFirstOnMobile?: boolean
+}) {
   const keys = single ? [rateKey] : (prices.rateOrder as RateKey[])
   return (
     <ul className="grid gap-8 lg:grid-cols-3 lg:gap-7">
@@ -58,7 +68,7 @@ export default function MembershipPlans({ rateKey = 'adult', single = false }: {
           </div>
         ))}
       </Card>
-      <Card plan={plans.payInFull} featured>
+      <Card plan={plans.payInFull} featured featuredFirstOnMobile={featuredFirstOnMobile}>
         {keys.map((k) => (
           <div key={k} className={`flex flex-col${single ? '' : ' tgwm-price-row'}`}>
             <span className="tgwm-price">

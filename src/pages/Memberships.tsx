@@ -144,7 +144,7 @@ export default function Memberships() {
                       {'detail' in profile && profile.detail ? ` (${profile.detail})` : ''}
                     </span>
                   </h2>
-                  <MembershipPlans rateKey={profile.rate as RateKey} single />
+                  <MembershipPlans rateKey={profile.rate as RateKey} single featuredFirstOnMobile />
                   {'addOn' in rates[profile.rate as RateKey] && (
                     <p className="mt-6 font-semibold text-[var(--text-secondary)]">
                       {(rates[profile.rate as RateKey] as { addOn?: string }).addOn}
@@ -156,7 +156,7 @@ export default function Memberships() {
 
             {state.mode === 'all' && (
               <div className="mt-4">
-                <MembershipPlans />
+                <MembershipPlans featuredFirstOnMobile />
               </div>
             )}
 
