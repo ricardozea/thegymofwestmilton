@@ -1,35 +1,17 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import Layout from './components/Layout'
-import MembershipsPage from './pages/Memberships'
-import AboutPage from './pages/About'
-import FaqPage from './pages/Faq'
-import GalleryPage from './pages/Gallery'
-import ContactPage from './pages/Contact'
 import Hero from './components/Hero'
-import Preloader from './components/Preloader'
 import { Banner, Facility, Legacy, Memberships, Reviews } from './components/Sections'
 
-type Intro = 'loading' | 'revealing' | 'done'
-
-const INTRO_KEY = 'tgwm-intro-seen'
-// Barbell loader runs ~1.7s, then the iris reveal starts immediately
-const LIFT_MS = 1700
-
-function initialIntro(): Intro {
-  try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
-    if (localStorage.getItem(INTRO_KEY) || sessionStorage.getItem(INTRO_KEY)) return 'done'
-  } catch {
-    /* storage blocked */
-  }
-  return 'loading'
-}
+const MembershipsPage = lazy(() => import('./pages/Memberships'))
+const AboutPage = lazy(() => import('./pages/About'))
+const FaqPage = lazy(() => import('./pages/Faq'))
+const GalleryPage = lazy(() => import('./pages/Gallery'))
+const ContactPage = lazy(() => import('./pages/Contact'))
 
 export default function App() {
-  const [intro, setIntro] = useState<Intro>(initialIntro)
-
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     let lenis: Lenis | null = null
@@ -57,57 +39,42 @@ export default function App() {
     }
   }, [])
 
-  useEffect(() => {
-    if (intro !== 'loading') return
-    try {
-      localStorage.setItem(INTRO_KEY, '1')
-      sessionStorage.setItem(INTRO_KEY, '1')
-    } catch {
-      /* ignore */
-    }
-    const id = window.setTimeout(() => {
-      setIntro('revealing')
-    }, LIFT_MS)
-    return () => window.clearTimeout(id)
-  }, [intro])
-
   const path = window.location.pathname.replace(/\/$/, '')
 
   return (
-    <>
-      {intro !== 'done' && <Preloader />}
-
-      <div
-        className="tgwm-app"
-        data-intro={intro}
-        aria-hidden={intro === 'loading' ? true : undefined}
-        onAnimationEnd={(e) => {
-          if (e.target === e.currentTarget && intro === 'revealing') setIntro('done')
-        }}
-      >
-        <Layout>
-          {path === '/memberships' ? (
+    <div className="tgwm-app">
+      <Layout>
+        {path === '/memberships' ? (
+          <Suspense fallback={null}>
             <MembershipsPage />
-          ) : path === '/about' ? (
+          </Suspense>
+        ) : path === '/about' ? (
+          <Suspense fallback={null}>
             <AboutPage />
-          ) : path === '/faq' ? (
+          </Suspense>
+        ) : path === '/faq' ? (
+          <Suspense fallback={null}>
             <FaqPage />
-          ) : path === '/gallery' ? (
+          </Suspense>
+        ) : path === '/gallery' ? (
+          <Suspense fallback={null}>
             <GalleryPage />
-          ) : path === '/contact' ? (
+          </Suspense>
+        ) : path === '/contact' ? (
+          <Suspense fallback={null}>
             <ContactPage />
-          ) : (
-            <>
-              <Hero onReplayLoader={() => setIntro('loading')} />
-              <Facility />
-              <Memberships />
-              <Legacy />
-              <Reviews />
-              <Banner />
-            </>
-          )}
-        </Layout>
-      </div>
-    </>
+          </Suspense>
+        ) : (
+          <>
+            <Hero />
+            <Facility />
+            <Memberships />
+            <Legacy />
+            <Reviews />
+            <Banner />
+          </>
+        )}
+      </Layout>
+    </div>
   )
 }
