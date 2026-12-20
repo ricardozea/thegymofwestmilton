@@ -26,7 +26,8 @@ export default function CrossfadePhoto({
           src={img.src}
           alt={img.alt}
           className="tgwm-photo__img"
-          loading={i === 0 ? 'eager' : 'lazy'}
+          loading="lazy"
+          decoding="async"
           style={{
             opacity: i === activeIndex ? 1 : 0,
           }}

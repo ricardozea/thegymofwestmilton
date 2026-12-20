@@ -21,11 +21,6 @@ export default function Reveal({
       el.dataset.reveal = 'in'
       return
     }
-    // Already on screen at mount (e.g. above the fold): show immediately
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
-      el.dataset.reveal = 'in'
-      return
-    }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {

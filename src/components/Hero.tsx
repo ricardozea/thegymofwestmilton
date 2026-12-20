@@ -93,11 +93,9 @@ export default function Hero({ onReplayLoader }: { onReplayLoader?: () => void }
               <StatusBar />
             </Reveal>
 
-            <Reveal delay={80}>
-              <h1 id="hero-title" className="tgwm-hero__title mt-4 md:mt-6">
-                Serious Equipment. <br /><em>{'Small\u2011Town Roots.'}</em><br /> Right Here, <br />in West Milton.
-              </h1>
-            </Reveal>
+            <h1 id="hero-title" className="tgwm-hero__title mt-4 md:mt-6">
+              Serious Equipment. <br /><em>{'Small\u2011Town Roots.'}</em><br /> Right Here, <br />in West Milton.
+            </h1>
 
             <Reveal delay={160}>
               <p className="tgwm-hero__lead mt-6 max-w-2xl">
@@ -142,6 +140,7 @@ export default function Hero({ onReplayLoader }: { onReplayLoader?: () => void }
                 alt="Main weight floor at The Gym of West Milton"
                 label="Main weight floor"
                 caption={'Main Weight Floor'}
+                priority
                 className={`tgwm-photo--hero ${isDragging ? 'is-dragging' : ''}`}
               >
                 <span className="tgwm-photo__pan-hint" aria-hidden="true">

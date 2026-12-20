@@ -14,6 +14,7 @@ export default function Photo({
   tone = 'light',
   src,
   alt = '',
+  priority = false,
   className = '',
   children,
 }: {
@@ -24,13 +25,21 @@ export default function Photo({
   tone?: 'light' | 'dark'
   src?: string
   alt?: string
+  priority?: boolean
   className?: string
   children?: ReactNode
 }) {
   return (
     <figure className={`tgwm-photo tgwm-photo--${ratio} tgwm-photo--${tone} ${className}`}>
       {src ? (
-        <img src={src} alt={alt} className="tgwm-photo__img" loading="lazy" />
+        <img
+          src={src}
+          alt={alt}
+          className="tgwm-photo__img"
+          loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : undefined}
+        />
       ) : (
         <div className="tgwm-photo__placeholder" role="img" aria-label={`Photo placeholder: ${label}`}>
           <CameraIcon size={30} />

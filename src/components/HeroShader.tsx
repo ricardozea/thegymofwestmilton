@@ -253,66 +253,74 @@ export default function HeroShader() {
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const opts: WebGLContextAttributes = { antialias: false, alpha: false, powerPreference: 'low-power' }
-    const gl = (canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)) as WebGLRenderingContext | null
-    if (!gl) return // CSS gradient fallback stays visible
-    if (gl.isContextLost()) {
-      if (canvasKey < 3) setCanvasKey((k) => k + 1)
-      return
-    }
 
-    let program: WebGLProgram
-    let vs: WebGLShader
-    let fs: WebGLShader
-    try {
-      program = gl.createProgram()!
-      vs = compile(gl, gl.VERTEX_SHADER, VERT)
-      fs = compile(gl, gl.FRAGMENT_SHADER, FRAG)
-      gl.attachShader(program, vs)
-      gl.attachShader(program, fs)
-      gl.linkProgram(program)
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(gl.getProgramInfoLog(program) || 'link')
+    let cancelled = false
+    let cleanup: (() => void) | null = null
+
+    const boot = () => {
+      if (cancelled) return
+      const opts: WebGLContextAttributes = { antialias: false, alpha: false, powerPreference: 'low-power' }
+      const gl = (canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts)) as WebGLRenderingContext | null
+      if (!gl) return // CSS gradient fallback stays visible
+      if (gl.isContextLost()) {
+        if (canvasKey < 3) setCanvasKey((k) => k + 1)
+        return
       }
-    } catch (err) {
-      console.warn('HeroShader: WebGL program failed to build', err)
-      return
-    }
-    gl.useProgram(program)
 
-    const buf = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-    const loc = gl.getAttribLocation(program, 'p')
-    gl.enableVertexAttribArray(loc)
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
+      let program: WebGLProgram
+      let vs: WebGLShader
+      let fs: WebGLShader
+      try {
+        program = gl.createProgram()!
+        vs = compile(gl, gl.VERTEX_SHADER, VERT)
+        fs = compile(gl, gl.FRAGMENT_SHADER, FRAG)
+        gl.attachShader(program, vs)
+        gl.attachShader(program, fs)
+        gl.linkProgram(program)
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(program) || 'link')
+        }
+      } catch (err) {
+        console.warn('HeroShader: WebGL program failed to build', err)
+        return
+      }
+      gl.useProgram(program)
 
-    const u = (n: string) => gl.getUniformLocation(program, n)
-    const uRes = u('uRes'), uMouse = u('uMouse'), uRotCS = u('uRotCS'), uFrame = u('uFrame')
-    const uTread1 = u('uTread1'), uTread2 = u('uTread2')
-    const uFrost = u('uFrost'), uShade = u('uShade'), uSpec = u('uSpec'), uAccent = u('uAccent')
-    const uCell1 = u('uCell1'), uCell2 = u('uCell2'), uCell3 = u('uCell3'), uCellColor = u('uCellColor')
-    const uTrail = u('uTrail') ?? u('uTrail[0]')
-    const uGrainP = u('uGrainP')
-    const uBg = u('uBg'), uSub = u('uSub'), uAuraP = u('uAuraP')
-    const uCursor1 = u('uCursor1'), uCursor2 = u('uCursor2'), uCursor3 = u('uCursor3')
-    const uCursor = u('uCursor'), uEdge = u('uEdge')
+      const buf = gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+      const loc = gl.getAttribLocation(program, 'p')
+      gl.enableVertexAttribArray(loc)
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
 
-    const probe = document.createElement('span')
-    probe.style.display = 'none'
-    canvas.parentElement?.appendChild(probe)
+      const u = (n: string) => gl.getUniformLocation(program, n)
+      const uRes = u('uRes'), uMouse = u('uMouse'), uRotCS = u('uRotCS'), uFrame = u('uFrame')
+      const uTread1 = u('uTread1'), uTread2 = u('uTread2')
+      const uFrost = u('uFrost'), uShade = u('uShade'), uSpec = u('uSpec'), uAccent = u('uAccent')
+      const uCell1 = u('uCell1'), uCell2 = u('uCell2'), uCell3 = u('uCell3'), uCellColor = u('uCellColor')
+      const uTrail = u('uTrail') ?? u('uTrail[0]')
+      const uGrainP = u('uGrainP')
+      const uBg = u('uBg'), uSub = u('uSub'), uAuraP = u('uAuraP')
+      const uCursor1 = u('uCursor1'), uCursor2 = u('uCursor2'), uCursor3 = u('uCursor3')
+      const uCursor = u('uCursor'), uEdge = u('uEdge')
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const touchOnly = window.matchMedia('(hover: none)')
-    let raf = 0
-    let themeRaf = 0
-    let visible = true
-    let disposed = false
-    let dpr = 1
-    let cssW = 1
-    let cssH = 1
-    let additive = 1
-    const t0 = performance.now()
+      const probe = document.createElement('span')
+      probe.style.display = 'none'
+      canvas.parentElement?.appendChild(probe)
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+      const touchOnly = window.matchMedia('(hover: none)')
+      const coarseOrMobile = window.matchMedia('(pointer: coarse), (hover: none), (max-width: 767px)')
+      let raf = 0
+      let themeRaf = 0
+      let visible = true
+      let disposed = false
+      let dpr = 1
+      let cssW = 1
+      let cssH = 1
+      let additive = 1
+      let lastDraw = 0
+      const t0 = performance.now()
 
     // pointer state in css px relative to the canvas, y up; smoothed toward the target each frame
     const TRAIL_COUNT = 16
@@ -443,7 +451,7 @@ export default function HeroShader() {
     }
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = coarseOrMobile.matches ? 1 : Math.min(window.devicePixelRatio || 1, 2)
       cssW = Math.max(1, canvas.clientWidth)
       cssH = Math.max(1, canvas.clientHeight)
       const w = Math.max(1, Math.round(cssW * dpr))
@@ -479,6 +487,11 @@ export default function HeroShader() {
       raf = 0
       if (disposed || !visible || reduced.matches || document.hidden) return
       const now = performance.now()
+      if (coarseOrMobile.matches && now - lastDraw < 32) {
+        raf = requestAnimationFrame(frame)
+        return
+      }
+      lastDraw = now
       const elapsedSec = (now - t0) / 1000
       const userActive = cfg.cursorEnabled > 0 && target.inside && now - target.last < cfg.cursorIdleMs
       const isTouch = touchOnly.matches
@@ -624,27 +637,51 @@ export default function HeroShader() {
     reduced.addEventListener('change', onMotion)
     canvas.addEventListener('webglcontextlost', onLost)
 
+      cleanup = () => {
+        disposed = true
+        stop()
+        if (themeRaf) cancelAnimationFrame(themeRaf)
+        io.disconnect()
+        ro.disconnect()
+        mo.disconnect()
+        headMo.disconnect()
+        window.removeEventListener('pointermove', onPointer)
+        window.removeEventListener('mousemove', onMouse)
+        window.removeEventListener('touchstart', onTouch)
+        window.removeEventListener('touchmove', onTouch)
+        document.documentElement.removeEventListener('mouseleave', onLeaveDoc)
+        document.removeEventListener('visibilitychange', onVis)
+        reduced.removeEventListener('change', onMotion)
+        canvas.removeEventListener('webglcontextlost', onLost)
+        probe.remove()
+        gl.deleteBuffer(buf)
+        gl.deleteProgram(program)
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+      }
+    }
+
+    let idleId: number | null = null
+    let timerId: number | null = null
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(() => {
+        idleId = null
+        boot()
+      }, { timeout: 200 })
+    } else {
+      timerId = window.setTimeout(() => {
+        timerId = null
+        boot()
+      }, 200)
+    }
+
     return () => {
-      disposed = true
-      stop()
-      if (themeRaf) cancelAnimationFrame(themeRaf)
-      io.disconnect()
-      ro.disconnect()
-      mo.disconnect()
-      headMo.disconnect()
-      window.removeEventListener('pointermove', onPointer)
-      window.removeEventListener('mousemove', onMouse)
-      window.removeEventListener('touchstart', onTouch)
-      window.removeEventListener('touchmove', onTouch)
-      document.documentElement.removeEventListener('mouseleave', onLeaveDoc)
-      document.removeEventListener('visibilitychange', onVis)
-      reduced.removeEventListener('change', onMotion)
-      canvas.removeEventListener('webglcontextlost', onLost)
-      probe.remove()
-      gl.deleteBuffer(buf)
-      gl.deleteProgram(program)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
+      cancelled = true
+      if (idleId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId)
+      }
+      if (timerId !== null) window.clearTimeout(timerId)
+      cleanup?.()
     }
   }, [canvasKey])
 
