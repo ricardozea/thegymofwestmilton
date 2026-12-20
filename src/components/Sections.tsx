@@ -48,7 +48,7 @@ const PERKS = [
     photo: 'Plate-loaded machines & free-weight area',
     photos: [
       {
-        src: withBase('/images/gym-strength-and-plates-1.avif'),
+        src: withBase('/images/gym-strength-and-plates.avif'),
         alt: 'Strength & plate-loaded machines',
       },
       {
@@ -66,11 +66,11 @@ const PERKS = [
     photo: 'Key fob entry, showers & security cameras',
     photos: [
       {
-        src: withBase('/images/gallery/18 24-7 Gym Access Key Fob.avif'),
+        src: withBase('/images/key-fob-on-hand.avif'),
         alt: '24/7 gym access key fob',
       },
       {
-        src: withBase('/images/gallery/19 Member Key Fob.avif'),
+        src: withBase('/images/key-fob-on-key-chain.avif'),
         alt: 'Member key fob for gym access',
       },
     ],

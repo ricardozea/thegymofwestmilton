@@ -181,7 +181,7 @@ export default function About() {
                     style={{ borderRadius: 'var(--radius-card)', outline: '1px solid var(--accent-primary)', outlineOffset: 6 }}
                   >
                     <img
-                      src={withBase('/images/phjoto-charles-swindoll.avif')}
+                      src={withBase('/images/photo-charles-swindoll.avif')}
                       alt="Charles Swindoll"
                       className="h-full w-full object-cover"
                       loading="lazy"
