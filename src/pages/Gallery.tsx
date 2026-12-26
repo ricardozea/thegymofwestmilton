@@ -37,7 +37,7 @@ export default function Gallery() {
           <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-4xl">
               <span className="tgwm-kicker">Gallery</span>
-              <h1 className="tgwm-h2 mt-3">Inside the GYM</h1>
+              <h1 id="gallery-title" className="tgwm-h2 mt-3">Inside the GYM</h1>
               <p className="tgwm-lead mt-4 max-w-2xl">
                 Check out some of the photos and clips we&apos;ve gathered throughout the years!
               </p>
@@ -131,7 +131,7 @@ export default function Gallery() {
               <span className="tgwm-tile" aria-hidden="true">
                 <CameraIcon size={24} />
               </span>
-              <h2 className="gallery-callout-title">Get featured</h2>
+              <h2 id="gallery-get-featured" className="gallery-callout-title">Get featured</h2>
               <p className="tgwm-card__text">
                 Want your photo featured? Just send it to us at{' '}
                 <a href={`mailto:${EMAIL}`} className="gallery-callout-link break-all">
@@ -148,7 +148,7 @@ export default function Gallery() {
               <span className="tgwm-tile" aria-hidden="true">
                 <FacebookIcon size={24} />
               </span>
-              <h2 className="gallery-callout-title">Follow along</h2>
+              <h2 id="gallery-follow-along" className="gallery-callout-title">Follow along</h2>
               <p className="tgwm-card__text">See more updates and photos on our Facebook page!</p>
               <a
                 href={FACEBOOK_URL}
@@ -170,7 +170,7 @@ export default function Gallery() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="tgwm-card flex flex-col items-start gap-6 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <h2 className="tgwm-h2">Like what you see?</h2>
+              <h2 id="gallery-cta-title" className="tgwm-h2">Like what you see?</h2>
               <p className="tgwm-lead mt-3">
                 If you like the gym floor, come see what membership costs. Rates are simple and there are options for
                 everyone.

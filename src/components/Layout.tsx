@@ -10,7 +10,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" className="tgwm-main">
+        {children}
+      </main>
       <Footer />
       <BackToTop />
     </>

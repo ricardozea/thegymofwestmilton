@@ -111,7 +111,7 @@ export default function Contact() {
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-3xl">
               <span className="tgwm-kicker">Contact Us</span>
-              <h1 className="tgwm-h2 mt-3">Get in Touch</h1>
+              <h1 id="contact-title" className="tgwm-h2 mt-3">Get in Touch</h1>
               <p className="tgwm-lead mt-4">
                 Reach out to schedule your registration, ask a question, or stop by the gym in West Milton.
               </p>
@@ -139,7 +139,7 @@ export default function Contact() {
             {people.map((p) => (
               <li key={p.first} className="h-full">
                 <article className="contact-person-card h-full p-4">
-                  <h3 className="contact-person-card__label">Contact {p.first}</h3>
+                  <h3 id={`contact-${p.first.toLowerCase()}`} className="contact-person-card__label">Contact {p.first}</h3>
                   <ul className="mt-3 grid gap-2">
                     <li>
                       <a href={`tel:${p.tel}`} className="contact-link tel-link">
@@ -253,7 +253,7 @@ export default function Contact() {
 
           <div className="lg:col-span-5">
             <div id="mailing-address" className="contact-map-card flex h-full flex-col items-start gap-5 p-6 sm:p-8">
-              <h2 className="contact-heading">Mailing Address</h2>
+              <h2 id="mailing-address-title" className="contact-heading">Mailing Address</h2>
               <address className="contact-address">
                 <strong>The GYM of West Milton</strong>
                 <span>176 Front St.</span>

@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="tgwm-footer__heading">Explore</h2>
+          <h2 id="footer-explore" className="tgwm-footer__heading">Explore</h2>
           <ul className="mt-4 grid gap-2">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
@@ -42,7 +42,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h2 className="tgwm-footer__heading">Visit &amp; Contact</h2>
+          <h2 id="footer-visit-contact" className="tgwm-footer__heading">Visit &amp; Contact</h2>
           <ul className="mt-4 grid gap-4">
             <li className="flex items-start gap-3">
               <MapPinIcon className="mt-1 shrink-0" />

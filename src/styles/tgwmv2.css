@@ -19,11 +19,12 @@
   --radius-card: 1rem;
   --radius-pill: 999px;
   --header-h: 4.5rem;
+  --header-offset: calc(var(--header-h) + 1px + env(safe-area-inset-top, 0px));
 }
 
 @layer base {
   html {
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-top: calc(var(--header-offset) + 1rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -48,6 +49,15 @@
     line-height: 1.02;
     letter-spacing: 0.005em;
     text-wrap: balance;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: calc(var(--header-offset) + 1rem);
   }
 
   *,
@@ -102,7 +112,7 @@
   }
 
   .tgwm-skip:focus {
-    top: 1rem;
+    top: calc(1rem + env(safe-area-inset-top, 0px));
   }
 
   .tgwm-app {
@@ -599,8 +609,10 @@
 
   /* ---------- Header ---------- */
   .tgwm-header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 50;
     padding-top: env(safe-area-inset-top, 0px);
     padding-left: env(safe-area-inset-left, 0px);
@@ -609,6 +621,10 @@
     border-bottom: 1px solid var(--header-border);
     /* drop-shadow follows the real silhouette, including the curved logo cradle */
     filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  }
+
+  .tgwm-main {
+    padding-top: var(--header-offset);
   }
 
   [data-theme='dark'] .tgwm-header {
@@ -1548,12 +1564,103 @@
 
   .tgwm-photo--hero .tgwm-photo__img {
     object-position: var(--hero-pan-x, 50%) 50%;
-    user-select: none;
-    -webkit-user-drag: none;
   }
 
-  .tgwm-photo__pan-hint {
-    display: none;
+  .tgwm-pan-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .tgwm-pan-control__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-secondary);
+  }
+
+  .tgwm-pan-slider {
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: grab;
+  }
+
+  .tgwm-pan-slider:active {
+    cursor: grabbing;
+  }
+
+  .tgwm-pan-slider:focus-visible {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  .tgwm-pan-slider::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--text-primary) 16%, var(--bg-surface-elevated));
+    border: 1px solid var(--border-input);
+  }
+
+  .tgwm-pan-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -0.9375rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent url('/images/weight-plate.avif') center / contain no-repeat;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    transition: transform 0.15s, filter 0.2s;
+  }
+
+  .tgwm-pan-slider:hover::-webkit-slider-thumb {
+    cursor: grab;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    transform: scale(1.08);
+  }
+
+  .tgwm-pan-slider:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    transform: scale(1.02);
+  }
+
+  .tgwm-pan-slider::-moz-range-track {
+    height: 0.5rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--text-primary) 16%, var(--bg-surface-elevated));
+    border: 1px solid var(--border-input);
+  }
+
+  .tgwm-pan-slider::-moz-range-thumb {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent url('/images/weight-plate.avif') center / contain no-repeat;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    transition: transform 0.15s, filter 0.2s;
+  }
+
+  .tgwm-pan-slider:hover::-moz-range-thumb {
+    cursor: grab;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    transform: scale(1.08);
+  }
+
+  .tgwm-pan-slider:active::-moz-range-thumb {
+    cursor: grabbing;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    transform: scale(1.02);
   }
 
   .tgwm-photo__counter {
@@ -1600,69 +1707,6 @@
 
     &:hover {
       top: 0;
-    }
-  }
-
-  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    .tgwm-photo--hero .tgwm-photo__img {
-      cursor: grab;
-    }
-
-    .tgwm-photo--hero.is-dragging .tgwm-photo__img {
-      cursor: grabbing;
-    }
-
-    .tgwm-photo__pan-hint {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      display: flex;
-      align-items: center;
-      vertical-align: center;
-      gap: 0.375rem;
-      padding: 0.2rem 0.5rem 0.3rem;
-      border-radius: 9999px;
-      background: rgba(12, 14, 12, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.88);
-      font-size: var(--text-xs);
-      line-height: 1.2;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .tgwm-photo__edge-flash {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      background: var(--bg-inverse);
-      box-shadow: 0 0 12px 2px var(--bg-inverse);
-      pointer-events: none;
-      animation: tgwm-edge-flash 2000ms ease-out forwards;
-    }
-
-    .tgwm-photo__edge-flash--left {
-      left: 0;
-    }
-
-    .tgwm-photo__edge-flash--right {
-      right: 0;
-    }
-
-    @keyframes tgwm-edge-flash {
-      0% {
-        opacity: 0;
-      }
-
-      25% {
-        opacity: 1;
-      }
-
-      100% {
-        opacity: 0;
-      }
     }
   }
 
@@ -1771,7 +1815,9 @@
   [data-reveal],
   .tgwm-btn,
   .tgwm-card,
-  .tgwm-hero__canvas {
+  .tgwm-hero__canvas,
+  .tgwm-pan-slider::-webkit-slider-thumb,
+  .tgwm-pan-slider::-moz-range-thumb {
     transition: none !important;
   }
 
@@ -2492,7 +2538,7 @@
   /* Form */
   .contact-form-card,
   #mailing-address {
-    scroll-margin-top: 110px;
+    scroll-margin-top: calc(var(--header-offset) + 1rem);
   }
 
   /* Same pattern as the EXPLORE/footer links: 1px resting underline + green sliding bar */

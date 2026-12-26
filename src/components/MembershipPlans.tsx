@@ -6,11 +6,13 @@ type RateKey = keyof typeof rates
 const money = (n: number) => `$${n}`
 
 function Card({
+  id,
   plan,
   featured,
   featuredFirstOnMobile,
   children,
 }: {
+  id?: string
   plan: (typeof plans)[keyof typeof plans]
   featured?: boolean
   featuredFirstOnMobile?: boolean
@@ -20,7 +22,7 @@ function Card({
     <li className={`h-full${featured && featuredFirstOnMobile ? ' order-first lg:order-none' : ''}`}>
       <article className={`tgwm-card tgwm-plan h-full p-6 sm:p-8${featured ? ' tgwm-plan--featured' : ''}`}>
         {featured && <span className="tgwm-plate tgwm-plan__flag">Best Value</span>}
-        <h3 className="tgwm-plan__name">{plan.name}</h3>
+        <h3 id={id} className="tgwm-plan__name">{plan.name}</h3>
         <p className="mt-2 text-[var(--text-secondary)]">{plan.description}</p>
         <div className="mt-6 flex flex-1 flex-col">{children}</div>
         <ul className="tgwm-plan__notes mt-6 pt-4">
@@ -48,15 +50,17 @@ export default function MembershipPlans({
   rateKey = 'adult',
   single = false,
   featuredFirstOnMobile = false,
+  idPrefix = 'plan',
 }: {
   rateKey?: RateKey
   single?: boolean
   featuredFirstOnMobile?: boolean
+  idPrefix?: string
 }) {
   const keys = single ? [rateKey] : (prices.rateOrder as RateKey[])
   return (
     <ul className="grid gap-8 lg:grid-cols-3 lg:gap-7">
-      <Card plan={plans.monthToMonth}>
+      <Card id={`${idPrefix}-month-to-month`} plan={plans.monthToMonth}>
         {keys.map((k) => (
           <div key={k} className={single ? '' : 'tgwm-price-row'}>
             <span className="tgwm-price">
@@ -68,7 +72,7 @@ export default function MembershipPlans({
           </div>
         ))}
       </Card>
-      <Card plan={plans.payInFull} featured featuredFirstOnMobile={featuredFirstOnMobile}>
+      <Card id={`${idPrefix}-pay-in-full`} plan={plans.payInFull} featured featuredFirstOnMobile={featuredFirstOnMobile}>
         {keys.map((k) => (
           <div key={k} className={`flex flex-col${single ? '' : ' tgwm-price-row'}`}>
             <span className="tgwm-price">
@@ -81,7 +85,7 @@ export default function MembershipPlans({
           </div>
         ))}
       </Card>
-      <Card plan={plans.yearPlan}>
+      <Card id={`${idPrefix}-year-plan`} plan={plans.yearPlan}>
         {keys.map((k) => (
           <div key={k} className={`flex flex-col${single ? '' : ' tgwm-price-row'}`}>
             <span className="tgwm-price">

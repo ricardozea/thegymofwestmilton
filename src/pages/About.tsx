@@ -18,7 +18,7 @@ export default function About() {
           <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-4xl">
               <span className="tgwm-kicker">About Us</span>
-              <h1 className="tgwm-h2 mt-3">Built by family. Rooted in West Milton.</h1>
+              <h1 id="about-title" className="tgwm-h2 mt-3">Built by family. Rooted in West Milton.</h1>
               <p className="tgwm-lead mt-4 max-w-2xl">
                 A family-owned, all-purpose gym built to honor a legacy and help our neighbors stay strong.
               </p>
@@ -67,7 +67,7 @@ export default function About() {
                     )}
                   </p>
                   <div>
-                    <h3 className="tgwm-card__title !text-2xl">{m.title}</h3>
+                    <h3 id={m.id} className="tgwm-card__title !text-2xl">{m.title}</h3>
                     <p className="tgwm-card__text mt-2">{m.text}</p>
                   </div>
                 </article>
@@ -99,7 +99,7 @@ export default function About() {
                     label={o.name}
                   />
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <h3 className="tgwm-plan__name text-center">{o.name}</h3>
+                    <h3 id={`owner-${o.id}`} className="tgwm-plan__name text-center">{o.name}</h3>
                     <p className="tgwm-kicker mt-1 text-center">{o.role}</p>
                     <blockquote className="relative mt-6 border-l-2 border-[var(--accent-primary)] pl-4 space-y-4">
                       <span
@@ -205,7 +205,7 @@ export default function About() {
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="tgwm-card flex flex-col items-start gap-6 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <h2 className="tgwm-h2">Come train with family</h2>
+              <h2 id="about-cta-title" className="tgwm-h2">Come train with family</h2>
               <p className="tgwm-lead mt-3">
                 Explore our membership options, or reach out directly. We will get back to you within 24 hours.
               </p>

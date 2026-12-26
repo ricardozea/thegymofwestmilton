@@ -14,8 +14,9 @@ const link = (href: string, text: string) => (
   </a>
 )
 
-const faqs: { q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
+const faqs: { id: string; q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
   {
+    id: 'faq-hours',
     q: 'What are the hours of the GYM?',
     a: (
       <>
@@ -23,23 +24,27 @@ const faqs: { q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
       </>
     ),
   },
-  { q: 'How do I get in?', a: 'Members are given an automated key fob.' },
+  { id: 'faq-key-fob-entry', q: 'How do I get in?', a: 'Members are given an automated key fob.' },
   {
+    id: 'faq-sign-up',
     q: 'How do I sign up and get my key fob?',
     a: 'Since doors are key fob-controlled, reach out through our Contact form, email, or phone to schedule your registration. We will get back to you within 24 hours to get you signed up and set up your automated key fob.',
     link: link('/contact', 'Contact us to get started'),
   },
   {
+    id: 'faq-membership-types',
     q: 'What types of membership are there?',
     a: 'We offer monthly and yearly memberships.',
     link: link('/memberships', 'See all our membership plans here'),
   },
   {
+    id: 'faq-membership-cost',
     q: 'What is the cost of a monthly membership?',
     a: "We have multiple plans to fit your needs and budget - whether you prefer month-to-month flexibility or annual savings. We're here to help you find the right fit. Yes, pun intended 😆.",
     link: link('/memberships', 'See all our membership plans here'),
   },
   {
+    id: 'faq-contracts',
     q: 'Do you have contracts for membership?',
     block: true,
     a: (
@@ -55,6 +60,7 @@ const faqs: { q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
     link: link('/memberships', 'See all our membership plans here'),
   },
   {
+    id: 'faq-payment-methods',
     q: 'What payment methods do you accept?',
     block: true,
     a: (
@@ -65,6 +71,7 @@ const faqs: { q: string; a: ReactNode; block?: boolean; link?: ReactNode }[] = [
     ),
   },
   {
+    id: 'faq-personal-training',
     q: 'Do you offer personal training?',
     block: true,
     a: (
@@ -94,7 +101,7 @@ export default function Faq() {
           <div className="flex items-start justify-between gap-6">
             <div className="max-w-3xl">
               <span className="tgwm-kicker">FAQ</span>
-              <h1 className="tgwm-h2 mt-3">Frequently Asked Questions</h1>
+              <h1 id="faq-title" className="tgwm-h2 mt-3">Frequently Asked Questions</h1>
               <p className="tgwm-lead mt-4">
                 Here&apos;s a list of the most common questions about hours, key fob access, memberships, and getting
                 started.
@@ -123,7 +130,7 @@ export default function Faq() {
                     <span className="faq-number-badge" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <h2 className="faq-question">{f.q}</h2>
+                    <h2 id={f.id} className="faq-question">{f.q}</h2>
                   </div>
                   {f.a && (f.block ? <div className="faq-answer">{f.a}</div> : <p className="faq-answer">{f.a}</p>)}
                   {f.link && <p className="faq-answer">{f.link}</p>}
@@ -134,7 +141,7 @@ export default function Faq() {
 
           <div className="faq-callout-card mt-10 grid grid-cols-1 items-center gap-6 p-6 sm:p-8 md:grid-cols-2 md:gap-10">
             <div>
-              <h2 className="faq-callout-title">Don&apos;t see your question here?</h2>
+              <h2 id="faq-more-questions" className="faq-callout-title">Don&apos;t see your question here?</h2>
               <p className="faq-answer mt-3">
                 Send us an email or reach out through our contact form - we&apos;ll gladly give you the answers you
                 need and add your question to this list.

@@ -84,7 +84,7 @@ export default function Memberships() {
           <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <span className="tgwm-kicker">Memberships</span>
-              <h1 className="tgwm-h2 mt-3">Simple, Transparent Memberships</h1>
+              <h1 id="memberships-title" className="tgwm-h2 mt-3">Simple, Transparent Memberships</h1>
               <p className="tgwm-lead mt-4">
                 Pick who is joining to see your exact rates, or view all plans side by side.
               </p>
@@ -125,7 +125,7 @@ export default function Memberships() {
 
             {state.mode === 'choose' && (
               <div>
-                <h2 className="tgwm-plan__name">Help Me Choose a Plan</h2>
+                <h2 id="help-choose-plan" className="tgwm-plan__name">Help Me Choose a Plan</h2>
                 <p className="tgwm-lead mt-3 max-w-2xl">
                   Not sure which price applies to you? Tap your profile below to see your 3 payment options.
                 </p>
@@ -137,7 +137,7 @@ export default function Memberships() {
               const ActiveIcon = PROFILE_ICONS[profile.id] ?? User
               return (
                 <div className="mt-10">
-                  <h2 className="mb-8 flex items-center gap-3 text-2xl font-bold uppercase text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>
+                  <h2 id={`profile-${profile.id}`} className="mb-8 flex items-center gap-3 text-2xl font-bold uppercase text-[var(--text-primary)]" style={{ fontFamily: 'var(--font-display)' }}>
                     <IconTile icon={ActiveIcon} size={PROFILE_HEADING_ICON_SIZE} />
                     <span>
                       {profile.label}

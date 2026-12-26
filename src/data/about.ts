@@ -1,15 +1,18 @@
 export const milestones = [
   {
+    id: 'milestone-basement-roots',
     when: '1980s',
     title: 'Basement Roots',
     text: "Tim and Todd started lifting weights in their parents' basement, sparking a lifelong dream of opening a local gym.",
   },
   {
+    id: 'milestone-honoring-ted-hoover',
     when: '2011',
     title: 'Honoring Ted Hoover',
     text: "Inspired by their father's active life and decades competing in the West Milton Triathlon.",
   },
   {
+    id: 'milestone-doors-open',
     when: 'June 2012',
     title: 'Doors Open',
     text: 'Opened at 176 Front St. in West Milton as an honest, all-purpose community gym.',

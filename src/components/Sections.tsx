@@ -23,6 +23,7 @@ import {
 /* ---------- Section 2: Facility ---------- */
 const PERKS = [
   {
+    id: 'facility-cardio-conditioning',
     icon: HeartPulseIcon,
     title: 'Cardio & Conditioning',
     text: '4 treadmills, 2 rowing machines, stationary bikes, and 2 ellipticals to build your engine.',
@@ -41,6 +42,7 @@ const PERKS = [
     tone: 'light' as const,
   },
   {
+    id: 'facility-strength-plate-loaded',
     icon: DumbbellIcon,
     title: 'Strength & Plate-Loaded',
     text: 'A full lineup of plate-loaded machines, selectorized resistance equipment, and free weights.',
@@ -59,6 +61,7 @@ const PERKS = [
     tone: 'dark' as const,
   },
   {
+    id: 'facility-key-fob-access',
     icon: KeyIcon,
     title: 'Safe, Flexible Key Fob Access',
     text: `Open ${formatHours('full')} every day with automated key fob entry, clean showers, and full security camera coverage.`,
@@ -77,6 +80,7 @@ const PERKS = [
     tone: 'dark' as const,
   },
   {
+    id: 'facility-coaching-nutrition',
     icon: CoachIcon,
     title: '1-on-1 Coaching & Nutrition',
     text: 'Experienced local trainers (Tim & Todd Hoover) offering personalized workout and diet plans with zero long-term training contracts.',
@@ -107,7 +111,7 @@ export function Facility() {
         </Reveal>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {PERKS.map(({ icon: Icon, title, text, chips, photo, photos, tone }, i) => (
+          {PERKS.map(({ id, icon: Icon, title, text, chips, photo, photos, tone }, i) => (
             <Reveal as="li" key={title} delay={i * 80}>
               <article className="tgwm-card tgwm-card--hover flex h-full flex-col overflow-hidden">
                 {photos ? (
@@ -117,7 +121,7 @@ export function Facility() {
                 )}
                 <div className="flex flex-1 flex-col gap-4 p-6">
                   <IconTile icon={Icon} size={FACILITY_ICON_SIZE} />
-                  <h3 className="tgwm-card__title">{title}</h3>
+                  <h3 id={id} className="tgwm-card__title">{title}</h3>
                   <p className="tgwm-card__text flex-1">{text}</p>
                   <ul className="flex flex-wrap gap-2" aria-label={`${title} highlights`}>
                     {chips.map((c) => (
