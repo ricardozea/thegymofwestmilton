@@ -24,6 +24,7 @@
   /* 10% - accent */
   --accent-primary: var(--tgwm-600);
   --accent-primary-hover: var(--tgwm-700);
+  --accent-graphic: var(--tgwm-700);
   --accent-soft: var(--tgwm-100);
   --accent-on-inverse: var(--tgwm-500);
   --accent-on-inverse-hover: var(--tgwm-400);
@@ -52,7 +53,7 @@
   --icon-default: var(--color-carbon-black-900);
   --icon-muted: var(--color-carbon-black-700);
   --icon-interactive: var(--tgwm-700);
-  --icon-accent: var(--tgwm-600);
+  --icon-accent: var(--tgwm-700);
   --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.08);
   --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.22);
   --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.4);
@@ -183,7 +184,7 @@
   /* ambient subsurface halo glow under cursor */
 
   /* Live status */
-  --status-open: var(--tgwm-600);
+  --status-open: var(--tgwm-700);
   --status-open-ring: var(--emerald-600);
   --status-closed: var(--crimson-red-600);
 
@@ -194,7 +195,7 @@
   --plate-metal-b: #0b0b0b;
   --plate-bevel: rgba(255, 255, 255, 0.22);
   --plate-shadow: rgba(11, 11, 11, 0.24);
-  --plate-border: var(--tgwm-600);
+  --plate-border: var(--tgwm-700);
   --plate-text: #ffffff;
   --plate-text-silver: #e2e8de;
   --plate-text-shadow: rgba(0, 0, 0, 0.7);
@@ -286,7 +287,7 @@
   --icon-default: var(--color-carbon-black-900);
   --icon-muted: var(--color-carbon-black-700);
   --icon-interactive: #85d830;
-  --icon-accent: #85d830;
+  --icon-accent: var(--tgwm-600);
   --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.5);
   --shadow-md: 0 8px 22px -10px rgba(11, 11, 11, 0.7);
   --shadow-lg: 0 24px 44px -26px rgba(11, 11, 11, 0.85);
@@ -295,6 +296,7 @@
 
   --accent-primary: var(--tgwm-500);
   --accent-primary-hover: var(--tgwm-600);
+  --accent-graphic: var(--tgwm-600);
   --accent-soft: var(--tgwm-200);
   --accent-on-inverse: var(--tgwm-500);
   --accent-on-inverse-hover: var(--tgwm-600);

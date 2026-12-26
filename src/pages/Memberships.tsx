@@ -65,7 +65,7 @@ export default function Memberships() {
             onClick={() => setState({ mode: 'single', profile: p.id })}
             className={`flex-auto inline-flex items-center justify-center whitespace-nowrap border-2 gap-1.5 px-2 py-3 text-center text-sm font-bold uppercase leading-tight tracking-wider transition-colors ${active
               ? 'border-[color-mix(in_srgb,var(--accent-primary)_45%,#0b0b0b)] bg-[var(--accent-primary)] text-[var(--text-inverse)]'
-              : 'border-[var(--text-primary)] bg-transparent text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-soft)]'
+              : 'border-[var(--text-primary)] bg-transparent text-[var(--text-primary)] hover:border-[var(--accent-graphic)] hover:bg-[var(--accent-soft)]'
               }`}
             style={{ borderRadius: 2, fontFamily: 'var(--font-display)' }}
           >

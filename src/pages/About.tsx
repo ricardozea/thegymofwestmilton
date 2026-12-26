@@ -52,7 +52,7 @@ export default function About() {
           <ol className="grid gap-5">
             {milestones.map((m, i) => (
               <Reveal as="li" key={m.when} delay={i * 100} className="list-none">
-                <article className="tgwm-card flex gap-5 border-l-4 border-l-[var(--accent-primary)] p-5 sm:p-6">
+                <article className="tgwm-card flex gap-5 border-l-4 border-l-[var(--accent-graphic)] p-5 sm:p-6">
                   <p
                     className="w-24 shrink-0 text-2xl font-extrabold uppercase leading-none text-[var(--text-accent)] sm:w-28 sm:text-3xl"
                     style={display}
@@ -101,10 +101,10 @@ export default function About() {
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <h3 id={`owner-${o.id}`} className="tgwm-plan__name text-center">{o.name}</h3>
                     <p className="tgwm-kicker mt-1 text-center">{o.role}</p>
-                    <blockquote className="relative mt-6 border-l-2 border-[var(--accent-primary)] pl-4 space-y-4">
+                    <blockquote className="relative mt-6 border-l-2 border-[var(--accent-graphic)] pl-4 space-y-4">
                       <span
                         aria-hidden="true"
-                        className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                        className="block font-serif text-5xl leading-none text-[var(--accent-graphic)] select-none -mb-3"
                       >
                         &ldquo;
                       </span>
@@ -148,7 +148,7 @@ export default function About() {
       <section className="tgwm-section tgwm-section--surface py-14 sm:py-20" aria-labelledby="attitude-title">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="tgwm-card border-l-4 border-l-[var(--accent-primary)] p-6 sm:p-10 lg:p-12">
+            <div className="tgwm-card border-l-4 border-l-[var(--accent-graphic)] p-6 sm:p-10 lg:p-12">
               <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-12">
                 <div>
                   <span className="tgwm-kicker">Our Philosophy</span>
@@ -159,10 +159,10 @@ export default function About() {
                     Author Charles Swindoll has a great quote we&apos;ve always considered for everything we do for
                     the GYM and in our lives:
                   </p>
-                  <blockquote className="relative m-0 mt-8 grid gap-5 border-l-2 border-[var(--accent-primary)] pl-4 text-base leading-relaxed text-[var(--text-primary)] sm:text-lg">
+                  <blockquote className="relative m-0 mt-8 grid gap-5 border-l-2 border-[var(--accent-graphic)] pl-4 text-base leading-relaxed text-[var(--text-primary)] sm:text-lg">
                     <span
                       aria-hidden="true"
-                      className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                      className="block font-serif text-5xl leading-none text-[var(--accent-graphic)] select-none -mb-3"
                     >
                       &ldquo;
                     </span>
@@ -178,7 +178,7 @@ export default function About() {
                 <figure className="m-0 mx-auto w-full max-w-xs lg:max-w-none">
                   <div
                     className="aspect-[3/4] w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--accent-soft)]"
-                    style={{ borderRadius: 'var(--radius-card)', outline: '1px solid var(--accent-primary)', outlineOffset: 6 }}
+                    style={{ borderRadius: 'var(--radius-card)', outline: '1px solid var(--accent-graphic)', outlineOffset: 6 }}
                   >
                     <img
                       src={withBase('/images/photo-charles-swindoll.avif')}

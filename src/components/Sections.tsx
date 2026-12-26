@@ -273,10 +273,10 @@ export function Reviews() {
                     ))}
                   </span>
                 </div>
-                <blockquote className="tgwm-review__text relative m-0 border-l-2 border-[var(--accent-primary)] pl-4 space-y-3">
+                <blockquote className="tgwm-review__text relative m-0 border-l-2 border-[var(--accent-graphic)] pl-4 space-y-3">
                   <span
                     aria-hidden="true"
-                    className="block font-serif text-5xl leading-none text-[var(--accent-primary)] select-none -mb-3"
+                    className="block font-serif text-5xl leading-none text-[var(--accent-graphic)] select-none -mb-3"
                   >
                     &ldquo;
                   </span>
