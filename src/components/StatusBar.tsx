@@ -54,7 +54,7 @@ export default function StatusBar() {
           {effectiveOpen ? (
             <>
               <strong>Gym is Open!</strong>
-              <span> - (Get your butt in here! {'\u{1F601}'})</span>
+              <span> (Get your butt in here! {'\u{1F601}'})</span>
             </>
           ) : (
             <strong>Gym currently closed.</strong>
