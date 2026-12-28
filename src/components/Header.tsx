@@ -85,7 +85,7 @@ export default function Header() {
 
         {/* Mobile permanent action bar */}
         <div className="flex items-center gap-1.5 lg:hidden">
-          <ShaderPillButton href="sms:9372393134" small aria-label="Text The GYM">
+          <ShaderPillButton href="sms:9375640424" small aria-label="Text The GYM">
             Text Us
             <PhoneIcon size={18} />
           </ShaderPillButton>
