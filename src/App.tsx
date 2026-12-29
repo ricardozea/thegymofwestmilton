@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import Layout from './components/Layout'
@@ -80,6 +81,7 @@ export default function App() {
           </>
         )}
       </Layout>
+      <Analytics />
     </div>
   )
 }
