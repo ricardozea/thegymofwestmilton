@@ -5,7 +5,7 @@ import ShaderPillButton from '../components/ShaderPillButton'
 import { withBase } from '../lib/url'
 import Reveal from '../components/Reveal'
 import GalleryLightbox from '../components/GalleryLightbox'
-import { ArrowRightIcon, CameraIcon, FacebookIcon, InstagramIcon, PlayIcon } from '../components/icons'
+import { ArrowRightIcon, CameraIcon, FacebookIcon, InstagramIcon, MailIcon, PlayIcon } from '../components/icons'
 import { featuredItems, galleryItems, PAGE_GRID_COUNT } from '../lib/gallery'
 
 const EMAIL = 'thegym22@thegymofwestmilton.com'
@@ -180,20 +180,26 @@ export default function Gallery() {
       </section>
 
       {/* 4. Conversion callout */}
-      <section className="py-14 sm:py-20" aria-label="Get started">
+      <section className="py-14 sm:py-20" aria-labelledby="gallery-cta-title">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="tgwm-card flex flex-col items-start gap-6 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 id="gallery-cta-title" className="tgwm-h2">Like what you see?</h2>
-              <p className="tgwm-lead mt-3">
+          <Reveal className="tgwm-banner flex flex-col items-start gap-6 px-6 py-10 sm:px-12 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+            <div className="relative max-w-2xl">
+              <h2 id="gallery-cta-title" className="tgwm-banner__title text-[length:var(--text-4xl)]">Like what you see?</h2>
+              <p className="tgwm-banner__text mt-3">
                 If you like the gym floor, come see what membership costs. Rates are simple and there are options for
                 everyone.
               </p>
             </div>
-            <ShaderPillButton href={withBase('/memberships')}>
-              View Memberships
-              <ArrowRightIcon size={20} />
-            </ShaderPillButton>
+            <div className="relative flex flex-col gap-3 sm:flex-row shrink-0">
+              <ShaderPillButton href={withBase('/contact')}>
+                Join/Contact
+                <MailIcon size={20} className="tgwm-arrow" />
+              </ShaderPillButton>
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">
+                View Memberships
+                <ArrowRightIcon size={20} />
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
