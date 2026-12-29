@@ -108,7 +108,7 @@ function animateScrollToElement(el: HTMLElement): () => void {
 
 function scrollProfileIntoView(profileId: string): () => void {
   const isDesktop = window.matchMedia('(min-width: 1024px)').matches
-  const targetId = isDesktop ? `profile-${profileId}` : `accordion-item-${profileId}`
+  const targetId = isDesktop ? 'profile-tabs' : `accordion-item-${profileId}`
   const el = document.getElementById(targetId)
   if (!el) return () => {}
   return animateScrollToElement(el)
@@ -226,7 +226,7 @@ export default function Memberships() {
   const linkCls = 'tgwm-text-btn'
 
   const desktopTabs = (
-    <div role="group" aria-label="Choose your profile" className="hidden flex-wrap gap-2 lg:flex">
+    <div id="profile-tabs" role="group" aria-label="Choose your profile" className="hidden flex-wrap gap-2 lg:flex">
       {profiles.map((p) => {
         const active = state.mode === 'single' && state.profile === p.id
         const Icon = PROFILE_ICONS[p.id] ?? User
