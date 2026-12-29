@@ -643,8 +643,75 @@
   }
 
   .tgwm-logo {
+    color: var(--accent-primary);
+    overflow: visible;
     image-rendering: auto;
     transform: translateY(2px);
+    transition: color 0.3s ease;
+  }
+
+  .tgwm-logo-link:hover .tgwm-logo {
+    color: var(--tgwm-500);
+  }
+
+  [data-theme='dark'] .tgwm-logo-link:hover .tgwm-logo {
+    color: var(--tgwm-700);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tgwm-logo-plates-left,
+    .tgwm-logo-plates-right {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .tgwm-logo-link[data-shake='in'] .tgwm-logo-plates-left {
+      animation: tgwm-logo-rattle-l-in 380ms ease-out;
+    }
+
+    .tgwm-logo-link[data-shake='out'] .tgwm-logo-plates-left {
+      animation: tgwm-logo-rattle-l-out 380ms ease-out;
+    }
+
+    .tgwm-logo-link[data-shake='in'] .tgwm-logo-plates-right {
+      animation: tgwm-logo-rattle-r-in 380ms ease-out 30ms;
+    }
+
+    .tgwm-logo-link[data-shake='out'] .tgwm-logo-plates-right {
+      animation: tgwm-logo-rattle-r-out 380ms ease-out 30ms;
+    }
+
+    @keyframes tgwm-logo-rattle-l-in {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      18% { transform: translate(-2px, -1.5px) rotate(-7.5deg); }
+      38% { transform: translate(2px, 1px) rotate(6deg); }
+      58% { transform: translate(-1.5px, -1px) rotate(-4deg); }
+      78% { transform: translate(1px, 0.5px) rotate(2deg); }
+    }
+
+    @keyframes tgwm-logo-rattle-l-out {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      18% { transform: translate(-2px, -1.5px) rotate(-7.5deg); }
+      38% { transform: translate(2px, 1px) rotate(6deg); }
+      58% { transform: translate(-1.5px, -1px) rotate(-4deg); }
+      78% { transform: translate(1px, 0.5px) rotate(2deg); }
+    }
+
+    @keyframes tgwm-logo-rattle-r-in {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      18% { transform: translate(2px, -1.5px) rotate(7.5deg); }
+      38% { transform: translate(-2px, 1px) rotate(-6deg); }
+      58% { transform: translate(1.5px, -1px) rotate(4deg); }
+      78% { transform: translate(-1px, 0.5px) rotate(-2deg); }
+    }
+
+    @keyframes tgwm-logo-rattle-r-out {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      18% { transform: translate(2px, -1.5px) rotate(7.5deg); }
+      38% { transform: translate(-2px, 1px) rotate(-6deg); }
+      58% { transform: translate(1.5px, -1px) rotate(4deg); }
+      78% { transform: translate(-1px, 0.5px) rotate(-2deg); }
+    }
   }
 
   @media (min-width: 1024px) {
@@ -1659,12 +1726,6 @@
   }
 
   /* ---------- Footer ---------- */
-  .tgwm-logo {
-    background-color: var(--accent-primary);
-    -webkit-mask: url('/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
-    mask: url('/images/logo-tgwm-monochrome.svg') no-repeat center / contain;
-  }
-
   .tgwm-footer {
     background: var(--bg-surface);
     border-top: 1px solid var(--border-subtle);

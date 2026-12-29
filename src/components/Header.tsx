@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ShaderPillButton from './ShaderPillButton'
 import Lifter from './Lifter'
 import ThemeToggle from './ThemeToggle'
+import TgwmLogo from './TgwmLogo'
 import { MailIcon, PhoneIcon, SunIcon, MoonIcon } from './icons'
 import { useTheme } from '../lib/theme'
 import { currentRoutePath, withBase } from '../lib/url'
@@ -34,6 +35,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
 export default function Header() {
   const { theme, toggle } = useTheme()
   const [open, setOpen] = useState(false)
+  const [logoShake, setLogoShake] = useState<'idle' | 'in' | 'out'>('idle')
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -57,8 +59,20 @@ export default function Header() {
   return (
     <header ref={headerRef} className="tgwm-header">
       <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
-        <a href={withBase('/')} className="tgwm-logo-link flex shrink-0 items-center" aria-label="The GYM of West Milton - home">
-          <span className="tgwm-logo block h-14 aspect-[464/292] lg:h-[84px]" aria-hidden="true" />
+        <a
+          href={withBase('/')}
+          className="tgwm-logo-link flex shrink-0 items-center"
+          aria-label="The GYM of West Milton - home"
+          data-shake={logoShake}
+          onMouseEnter={() => setLogoShake('in')}
+          onMouseLeave={() => setLogoShake('out')}
+          onAnimationEnd={(e) => {
+            if ((e.target as Element).classList.contains('tgwm-logo-plates-right')) {
+              setLogoShake('idle')
+            }
+          }}
+        >
+          <TgwmLogo className="block h-14 aspect-[464/292] lg:h-[84px]" />
         </a>
 
         {/* Desktop navigation */}

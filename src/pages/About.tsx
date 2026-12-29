@@ -18,7 +18,10 @@ export default function About() {
           <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-4xl">
               <span className="tgwm-kicker">About Us</span>
-              <h1 id="about-title" className="tgwm-h2 mt-3">Built by family. Rooted in West Milton.</h1>
+              <h1 id="about-title" className="tgwm-h2 mt-3">
+                Built by family. <br />
+                <em className="not-italic text-[var(--text-accent)]">Rooted in West Milton.</em>
+              </h1>
               <p className="tgwm-lead mt-4 max-w-2xl">
                 A family-owned, all-purpose gym built to honor a legacy and help our neighbors stay strong.
               </p>
