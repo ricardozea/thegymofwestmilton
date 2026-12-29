@@ -1,7 +1,7 @@
 import GymHours from './GymHours'
 import { NAV_LINKS } from './Header'
 import { withBase } from '../lib/url'
-import { ClockIcon, FacebookIcon, MailIcon, MapPinIcon, PhoneIcon } from './icons'
+import { ClockIcon, FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon } from './icons'
 
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=176+Front+St+West+Milton+OH+45383'
 
@@ -16,15 +16,28 @@ export default function Footer() {
           <p className="max-w-xs">
             Family-owned fitness in the heart of West Milton, Ohio. Serious equipment, small-town roots.
           </p>
-          <a
-            className="tgwm-social"
-            href="https://www.facebook.com/The-Gym-of-West-Milton-456965084327083/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FacebookIcon size={20} />
-            Follow on Facebook
-          </a>
+          <div className="flex flex-col items-start gap-2.5">
+            <a
+              className="tgwm-social"
+              href="https://www.instagram.com/thegymofwestmilton/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Link opens in a new tab"
+            >
+              <InstagramIcon size={20} />
+              Follow on Instagram
+            </a>
+            <a
+              className="tgwm-social"
+              href="https://www.facebook.com/The-Gym-of-West-Milton-456965084327083/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Link opens in a new tab"
+            >
+              <FacebookIcon size={20} />
+              Follow on Facebook
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Footer">
@@ -36,7 +49,7 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href={withBase('/privacy-policy')}>Privacy Policy</a>
             </li>
           </ul>
         </nav>

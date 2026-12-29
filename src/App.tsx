@@ -10,6 +10,7 @@ const AboutPage = lazy(() => import('./pages/About'))
 const FaqPage = lazy(() => import('./pages/Faq'))
 const GalleryPage = lazy(() => import('./pages/Gallery'))
 const ContactPage = lazy(() => import('./pages/Contact'))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicy'))
 
 export default function App() {
   useEffect(() => {
@@ -63,6 +64,10 @@ export default function App() {
         ) : path === '/contact' ? (
           <Suspense fallback={null}>
             <ContactPage />
+          </Suspense>
+        ) : path === '/privacy-policy' ? (
+          <Suspense fallback={null}>
+            <PrivacyPolicyPage />
           </Suspense>
         ) : (
           <>

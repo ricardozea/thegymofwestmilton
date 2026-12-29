@@ -260,7 +260,7 @@
   --header-control-hover-bg: #4e4e4e;
   --header-menu-shadow: rgba(0, 0, 0, 0.7);
 
-  --bg-inverse: var(--tgwm-100);
+  --bg-inverse: var(--tgwm-50);
   --text-inverse: var(--tgwm-50);
   --text-accent: var(--tgwm-500);
 

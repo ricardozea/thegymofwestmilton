@@ -5,10 +5,11 @@ import ShaderPillButton from '../components/ShaderPillButton'
 import { withBase } from '../lib/url'
 import Reveal from '../components/Reveal'
 import GalleryLightbox from '../components/GalleryLightbox'
-import { ArrowRightIcon, CameraIcon, FacebookIcon, MailIcon, PlayIcon } from '../components/icons'
+import { ArrowRightIcon, CameraIcon, FacebookIcon, InstagramIcon, PlayIcon } from '../components/icons'
 import { featuredItems, galleryItems, PAGE_GRID_COUNT } from '../lib/gallery'
 
 const EMAIL = 'thegym22@thegymofwestmilton.com'
+const INSTAGRAM_URL = 'https://www.instagram.com/thegymofwestmilton/'
 const FACEBOOK_URL = 'https://www.facebook.com/thegymofwestmilton'
 
 export default function Gallery() {
@@ -125,7 +126,7 @@ export default function Gallery() {
             </div>
           )}
 
-          {/* 3. Member submissions + Facebook */}
+          {/* 3. Member submissions + Social */}
           <Reveal className="gallery-callout-card mt-12 grid sm:mt-16 lg:grid-cols-2">
             <div className="gallery-callout-col flex flex-col items-start gap-4 p-6 sm:p-10">
               <span className="tgwm-tile" aria-hidden="true">
@@ -139,27 +140,40 @@ export default function Gallery() {
                 </a>
                 .
               </p>
-              <a href={`mailto:${EMAIL}`} className="tgwm-link !text-base">
-                <MailIcon size={18} />
-                Email your photo
-              </a>
             </div>
             <div className="gallery-callout-col gallery-callout-col--divided flex flex-col items-start gap-4 p-6 sm:p-10">
-              <span className="tgwm-tile" aria-hidden="true">
-                <FacebookIcon size={24} />
-              </span>
+              <div className="flex items-center gap-2.5" aria-hidden="true">
+                <span className="tgwm-tile">
+                  <InstagramIcon size={24} />
+                </span>
+                <span className="tgwm-tile">
+                  <FacebookIcon size={24} />
+                </span>
+              </div>
               <h2 id="gallery-follow-along" className="gallery-callout-title">Follow along</h2>
-              <p className="tgwm-card__text">See more updates and photos on our Facebook page!</p>
-              <a
-                href={FACEBOOK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="tgwm-link !text-base"
-                aria-label="Visit The GYM of West Milton on Facebook (opens in a new tab)"
-              >
-                <FacebookIcon size={18} />
-                Visit our Facebook page
-              </a>
+              <p className="tgwm-card__text">See more updates and photos on our Instagram and Facebook pages!</p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tgwm-link !text-base"
+                  aria-label="Follow The GYM of West Milton on Instagram (opens in a new tab)"
+                >
+                  <InstagramIcon size={18} />
+                  Follow on Instagram
+                </a>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tgwm-link !text-base"
+                  aria-label="Follow The GYM of West Milton on Facebook (opens in a new tab)"
+                >
+                  <FacebookIcon size={18} />
+                  Follow on Facebook
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>

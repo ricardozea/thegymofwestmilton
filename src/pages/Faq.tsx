@@ -162,14 +162,14 @@ export default function Faq() {
 
       <section className="py-12 sm:py-16" aria-label="Join">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="faq-cta flex flex-col items-center gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
-            <p className="faq-cta__text text-center min-[901px]:text-left">Ready to join? Check out our membership rates and get started today.</p>
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="tgwm-banner flex flex-col items-center gap-5 px-6 py-10 sm:px-10 md:flex-row md:items-center md:justify-between">
+            <p className="tgwm-banner__text text-center text-xl font-bold min-[901px]:text-left">Ready to join? Check out our membership rates and get started today.</p>
+            <div className="relative flex flex-col gap-3 sm:flex-row shrink-0">
               <ShaderPillButton href={withBase('/contact')}>
                 Join/Contact
                 <MailIcon size={20} className="tgwm-arrow" />
               </ShaderPillButton>
-              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--secondary">
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">
                 View Memberships
                 <ArrowRightIcon size={20} />
               </a>

@@ -52,7 +52,7 @@ export default function About() {
           <ol className="grid gap-5">
             {milestones.map((m, i) => (
               <Reveal as="li" key={m.when} delay={i * 100} className="list-none">
-                <article className="tgwm-card flex gap-5 border-l-4 border-l-[var(--accent-graphic)] p-5 sm:p-6">
+                <article className="tgwm-card flex gap-5 p-5 sm:p-6">
                   <p
                     className="w-24 shrink-0 text-2xl font-extrabold uppercase leading-none text-[var(--text-accent)] sm:w-28 sm:text-3xl"
                     style={display}
@@ -148,7 +148,7 @@ export default function About() {
       <section className="tgwm-section tgwm-section--surface py-14 sm:py-20" aria-labelledby="attitude-title">
         <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="tgwm-card border-l-4 border-l-[var(--accent-graphic)] p-6 sm:p-10 lg:p-12">
+            <div className="tgwm-card p-6 sm:p-10 lg:p-12">
               <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:items-start lg:gap-12">
                 <div>
                   <span className="tgwm-kicker">Our Philosophy</span>
@@ -201,21 +201,21 @@ export default function About() {
       </section>
 
       {/* 5. Conversion callout */}
-      <section className="py-14 sm:py-20" aria-label="Get started">
+      <section className="py-14 sm:py-20" aria-labelledby="about-cta-title">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="tgwm-card flex flex-col items-start gap-6 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 id="about-cta-title" className="tgwm-h2">Come train with family</h2>
-              <p className="tgwm-lead mt-3">
+          <Reveal className="tgwm-banner flex flex-col items-start gap-6 px-6 py-10 sm:px-12 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+            <div className="relative max-w-2xl">
+              <h2 id="about-cta-title" className="tgwm-banner__title text-[length:var(--text-4xl)]">Come train with family</h2>
+              <p className="tgwm-banner__text mt-3">
                 Explore our membership options, or reach out directly. We will get back to you within 24 hours.
               </p>
             </div>
-            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="relative flex flex-col gap-3 sm:flex-row shrink-0">
               <ShaderPillButton href={withBase('/contact')}>
                 Join/Contact
                 <MailIcon size={20} className="tgwm-arrow" />
               </ShaderPillButton>
-              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--secondary">
+              <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">
                 View Memberships
                 <ArrowRightIcon size={20} />
               </a>
