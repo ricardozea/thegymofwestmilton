@@ -12,7 +12,14 @@ export default function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggl
       aria-label={toDark ? 'Switch to dark mode' : 'Switch to light mode'}
       title={toDark ? 'Dark mode' : 'Light mode'}
     >
-      {toDark ? <MoonIcon /> : <SunIcon />}
+      <span className="tgwm-theme-icons" aria-hidden="true">
+        <span className="tgwm-theme-icon tgwm-theme-icon--moon" data-active={toDark}>
+          <MoonIcon />
+        </span>
+        <span className="tgwm-theme-icon tgwm-theme-icon--sun" data-active={!toDark}>
+          <SunIcon />
+        </span>
+      </span>
     </button>
   )
 }

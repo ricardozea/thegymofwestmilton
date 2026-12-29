@@ -3,7 +3,7 @@ import prices from '../data/prices.json'
 const { plans, rates } = prices
 type RateKey = keyof typeof rates
 
-const money = (n: number) => `$${n}`
+const money = (n: number) => `$${n.toLocaleString('en-US')}`
 
 function Card({
   id,
@@ -43,7 +43,7 @@ function Save({ n }: { n: number }) {
 function Extra({ k, f }: { k: RateKey; f: 'monthly' | 'yearly' | 'plan' }) {
   const extras = (rates[k] as { extras?: Record<string, string> }).extras
   if (!extras) return null
-  return <span className="mt-1 text-sm font-semibold text-[var(--text-secondary)]">({extras[f]})</span>
+  return <span className="mt-1 block text-sm font-semibold text-[var(--text-secondary)]">({extras[f]})</span>
 }
 
 export default function MembershipPlans({

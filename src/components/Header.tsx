@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import ShaderPillButton from './ShaderPillButton'
 import Lifter from './Lifter'
 import ThemeToggle from './ThemeToggle'
-import { CloseIcon, MailIcon, MenuIcon, PhoneIcon, SunIcon, MoonIcon } from './icons'
+import { MailIcon, PhoneIcon, SunIcon, MoonIcon } from './icons'
 import { useTheme } from '../lib/theme'
 import { currentRoutePath, withBase } from '../lib/url'
 
@@ -113,7 +113,11 @@ export default function Header() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <CloseIcon /> : <MenuIcon />}
+            <span className="tgwm-hamburger" aria-hidden="true">
+              <span className="tgwm-hamburger__bar" />
+              <span className="tgwm-hamburger__bar" />
+              <span className="tgwm-hamburger__bar" />
+            </span>
           </button>
         </div>
       </div>
@@ -140,7 +144,14 @@ export default function Header() {
               }} aria-pressed={theme === 'dark'}>
                 <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
                 <span className="tgwm-icon-btn" aria-hidden="true">
-                  {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+                  <span className="tgwm-theme-icons">
+                    <span className="tgwm-theme-icon tgwm-theme-icon--moon" data-active={theme === 'dark'}>
+                      <MoonIcon />
+                    </span>
+                    <span className="tgwm-theme-icon tgwm-theme-icon--sun" data-active={theme === 'light'}>
+                      <SunIcon />
+                    </span>
+                  </span>
                 </span>
               </button>
             </nav>

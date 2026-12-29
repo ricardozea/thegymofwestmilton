@@ -40,7 +40,7 @@
     },
     {
       "id": "family",
-      "label": "Family (2 to 4)",
+      "label": "Family (3 to 4)",
       "rate": "family"
     },
     {
@@ -94,20 +94,20 @@
       }
     },
     "family": {
-      "label": "Family (2 to 4)",
+      "label": "Family (3 to 4)",
       "monthly": 125,
       "yearly": 800,
       "yearlySave": 700,
       "plan": {
-        "monthly": 80,
-        "total": 960,
-        "save": 540
+        "monthly": 95,
+        "total": 1140,
+        "save": 360
       },
-      "addOn": "Each additional member is +$10/mo on monthly plans or +$75/yr on Pay-In-Full.",
+      "addOn": "Each additional member is +$20/mo on monthly plans or +$100/yr on Pay-In-Full.",
       "extras": {
-        "monthly": "up to 4; $10/mo each additional",
-        "yearly": "up to 4; $75/yr each additional",
-        "plan": "up to 4; $10/mo each additional - $960/yr"
+        "monthly": "3 to 4; $20/mo each additional",
+        "yearly": "3 to 4; $100/yr each additional",
+        "plan": "3 to 4; $20/mo each additional"
       }
     }
   },
