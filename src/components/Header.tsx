@@ -99,40 +99,40 @@ export default function Header() {
 
         {/* Mobile permanent action bar */}
         <div className="flex items-center gap-1.5 lg:hidden">
-          <ShaderPillButton href="sms:9375640424" small aria-label="Text The GYM">
-            Text Us
-            <PhoneIcon size={18} />
-          </ShaderPillButton>
-          <a
-            href={withBase('/contact#contact-form')}
-            className="tgwm-action tgwm-action--message"
-            onClick={(e) => {
-              if (currentRoutePath() !== '/contact') return
-              const el = document.getElementById('contact-form')
-              if (!el) return
-              e.preventDefault()
-              const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
-              history.pushState(null, '', withBase('/contact#contact-form'))
-            }}
-          >
-            Email Us
-            <MailIcon size={18} />
-          </a>
-          <button
-            type="button"
-            className="tgwm-icon-btn"
-            aria-expanded={open}
-            aria-controls="tgwm-mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="tgwm-hamburger" aria-hidden="true">
-              <span className="tgwm-hamburger__bar" />
-              <span className="tgwm-hamburger__bar" />
-              <span className="tgwm-hamburger__bar" />
-            </span>
-          </button>
+            <ShaderPillButton href="sms:9372393134" small aria-label="Text The GYM">
+              Text Us
+              <PhoneIcon size={18} />
+            </ShaderPillButton>
+            <a
+              href={withBase('/contact#contact-form')}
+              className="tgwm-action tgwm-action--message"
+              onClick={(e) => {
+                if (currentRoutePath() !== '/contact') return
+                const el = document.getElementById('contact-form')
+                if (!el) return
+                e.preventDefault()
+                const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+                history.pushState(null, '', withBase('/contact#contact-form'))
+              }}
+            >
+              Email Us
+              <MailIcon size={18} />
+            </a>
+            <button
+              type="button"
+              className="tgwm-icon-btn"
+              aria-expanded={open}
+              aria-controls="tgwm-mobile-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="tgwm-hamburger" aria-hidden="true">
+                <span className="tgwm-hamburger__bar" />
+                <span className="tgwm-hamburger__bar" />
+                <span className="tgwm-hamburger__bar" />
+              </span>
+            </button>
         </div>
       </div>
 
