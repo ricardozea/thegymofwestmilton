@@ -318,7 +318,7 @@ export function Banner() {
           </p>
           <div className="relative mt-9 flex flex-col gap-3 sm:flex-row">
             <ShaderPillButton href={withBase('/contact')}>
-              Join/Contact
+              Join / Contact
               <MailIcon size={20} className="tgwm-arrow" />
             </ShaderPillButton>
             <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">

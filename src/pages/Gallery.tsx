@@ -192,7 +192,7 @@ export default function Gallery() {
             </div>
             <div className="relative flex flex-col gap-3 sm:flex-row shrink-0">
               <ShaderPillButton href={withBase('/contact')}>
-                Join/Contact
+                Join / Contact
                 <MailIcon size={20} className="tgwm-arrow" />
               </ShaderPillButton>
               <a href={withBase('/memberships')} className="tgwm-btn tgwm-btn--outline-inverse">

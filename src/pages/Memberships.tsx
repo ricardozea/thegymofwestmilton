@@ -465,7 +465,7 @@ export default function Memberships() {
                 Contact us to arrange your registration, we will get back to you within 24 hours.
               </p>
               <ShaderPillButton href={withBase('/contact')} className="shrink-0">
-                Join/Contact
+                Join / Contact
                 <ArrowRightIcon size={20} />
               </ShaderPillButton>
             </div>
