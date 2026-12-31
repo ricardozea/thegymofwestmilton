@@ -10,6 +10,53 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/memberships.php",
+      "destination": "/memberships",
+      "statusCode": 301
+    },
+    {
+      "source": "/hours.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us.php",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery.php",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq.php",
+      "destination": "/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us.php",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
