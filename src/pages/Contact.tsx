@@ -175,9 +175,8 @@ export default function Contact() {
               <p className="contact-subcopy mt-2">We&apos;ll reply to you within 24 hours.</p>
 
               <div
-                className={`contact-banner-slot grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                  showBanner ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                }`}
+                className={`contact-banner-slot grid transition-[grid-template-rows,opacity] duration-300 ease-out ${showBanner ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
                 role="status"
                 aria-live="polite"
               >
@@ -194,9 +193,9 @@ export default function Contact() {
                 noValidate
                 aria-labelledby="form-title"
               >
-                {/* <input type="hidden" name="access_key" value="37dc37a5-ac0b-4c11-bbc0-360b89fdbdc8" /> */}
-                <input type="hidden" name="access_key" value="1f2886ec-513e-46af-b21f-d509210c29ab" />
-                <input type="hidden" name="subject" value="New message from The Gym of West Milton website" />
+                <input type="hidden" name="access_key" value="37dc37a5-ac0b-4c11-bbc0-360b89fdbdc8" />
+                {/* <input type="hidden" name="access_key" value="1f2886ec-513e-46af-b21f-d509210c29ab" /> */}
+                <input type="hidden" name="subject" value="New message from the website! 👍🏽" />
                 <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                 <div className="contact-field w-full">
                   <label htmlFor="name">Your Name:</label>

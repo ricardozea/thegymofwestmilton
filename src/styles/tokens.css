@@ -227,6 +227,7 @@
   --header-link: #e1e1e1;
   /* ~15:1 */
   --header-link-active: #ffffff;
+  --header-logo: var(--tgwm-600);
   --header-accent: #8dda3e;
   /* ~9:1 on bg */
   --header-accent-text: #111e06;
@@ -251,6 +252,7 @@
   --header-text-muted: #c7c7c7;
   --header-link: #e1e1e1;
   --header-link-active: #ffffff;
+  --header-logo: var(--tgwm-500);
   --header-accent: #8dda3e;
   --header-accent-text: #111e06;
   --header-mark-bg: #393939;

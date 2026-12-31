@@ -643,7 +643,7 @@
   }
 
   .tgwm-logo {
-    color: var(--accent-primary);
+    color: var(--header-logo);
     overflow: visible;
     image-rendering: auto;
     transform: translateY(2px);
