@@ -3,7 +3,7 @@ import prices from '../data/prices.json'
 import StatusBar from '../components/StatusBar'
 import ShaderPillButton from '../components/ShaderPillButton'
 import { withBase } from '../lib/url'
-import { Cap, ChevronDown, GraduationCap, HeartHandshake, Medal, Shield, User, Users } from 'lucide-react'
+import { Cap, ChevronDown, ChevronUp, GraduationCap, HeartHandshake, Medal, Shield, User, Users } from 'lucide-react'
 import { ArrowRightIcon } from '../components/icons'
 import IconTile from '../components/IconTile'
 import MembershipPlans from '../components/MembershipPlans'
@@ -60,6 +60,7 @@ function stateFromUrl(): { mode: Mode; profile: string | null } | null {
 
 const SCROLL_DURATION_MS = 400
 const SCROLL_GAP_PX = 16
+const ACCORDION_CLOSE_MS = 260
 
 function animateScrollToElement(el: HTMLElement): () => void {
   const headerHeight =
@@ -129,7 +130,16 @@ function load(): { mode: Mode; profile: string | null } {
 
 export default function Memberships() {
   const [state, setState] = useState(load)
+  const [closingProfile, setClosingProfile] = useState<string | null>(null)
   const cancelScrollRef = useRef<(() => void) | null>(null)
+  const closeTimerRef = useRef<number | null>(null)
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current)
+      closeTimerRef.current = null
+    }
+  }, [])
 
   const cancelActiveScroll = useCallback(() => {
     cancelScrollRef.current?.()
@@ -156,10 +166,15 @@ export default function Memberships() {
     [cancelActiveScroll],
   )
 
-  useEffect(() => cancelActiveScroll, [cancelActiveScroll])
+  useEffect(() => () => {
+    cancelActiveScroll()
+    clearCloseTimer()
+  }, [cancelActiveScroll, clearCloseTimer])
 
   const navigateView = (mode: 'choose' | 'all') => {
     cancelActiveScroll()
+    clearCloseTimer()
+    setClosingProfile(null)
     setState({ mode, profile: null })
     const hash = mode === 'all' ? HASH_ALL : HASH_CHOOSE
     if (window.location.hash !== hash) {
@@ -168,6 +183,8 @@ export default function Memberships() {
   }
 
   const selectProfile = (profileId: string) => {
+    clearCloseTimer()
+    setClosingProfile(null)
     setState({ mode: 'single', profile: profileId })
     const slug = PROFILE_SLUGS[profileId] ?? profileId
     const hash = `#${slug}`
@@ -176,13 +193,32 @@ export default function Memberships() {
     }
   }
 
+  const collapseAccordion = (profileId: string) => {
+    cancelActiveScroll()
+    clearCloseTimer()
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!calm) {
+      setClosingProfile(profileId)
+      closeTimerRef.current = window.setTimeout(() => {
+        setClosingProfile(null)
+        closeTimerRef.current = null
+      }, ACCORDION_CLOSE_MS)
+    } else {
+      setClosingProfile(null)
+    }
+    setState({ mode: 'choose', profile: null })
+    if (window.location.hash !== HASH_CHOOSE) {
+      window.history.replaceState(null, '', withBase(`/memberships${HASH_CHOOSE}`))
+    }
+    const listEl = document.getElementById('profile-accordion')
+    if (listEl) {
+      cancelScrollRef.current = animateScrollToElement(listEl)
+    }
+  }
+
   const toggleAccordionProfile = (profileId: string) => {
     if (state.mode === 'single' && state.profile === profileId) {
-      cancelActiveScroll()
-      setState({ mode: 'choose', profile: null })
-      if (window.location.hash !== HASH_CHOOSE) {
-        window.history.replaceState(null, '', withBase(`/memberships${HASH_CHOOSE}`))
-      }
+      collapseAccordion(profileId)
       return
     }
     selectProfile(profileId)
@@ -251,9 +287,11 @@ export default function Memberships() {
   )
 
   const mobileAccordion = (
-    <div className="tgwm-accordion lg:hidden">
+    <div id="profile-accordion" className="tgwm-accordion lg:hidden">
       {profiles.map((p) => {
         const isOpen = state.mode === 'single' && state.profile === p.id
+        const isClosing = closingProfile === p.id && !isOpen
+        const isVisible = isOpen || isClosing
         const Icon = PROFILE_ICONS[p.id] ?? User
         const panelId = `accordion-panel-${p.id}`
         const triggerId = `accordion-trigger-${p.id}`
@@ -280,24 +318,43 @@ export default function Memberships() {
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className="tgwm-accordion__panel p-4 sm:p-6"
+              data-open={isOpen}
+              hidden={!isVisible}
+              className="tgwm-accordion__panel"
             >
-              {isOpen && (
-                <>
-                  <MembershipPlans
-                    rateKey={p.rate as RateKey}
-                    single
-                    featuredFirstOnMobile
-                    idPrefix="mobile-plan"
-                  />
-                  {'addOn' in rates[p.rate as RateKey] && (
-                    <p className="mt-6 font-semibold text-[var(--text-secondary)]">
-                      {(rates[p.rate as RateKey] as { addOn?: string }).addOn}
-                    </p>
-                  )}
-                </>
-              )}
+              <div className="tgwm-accordion__panel-inner">
+                {isVisible && (
+                  <div className="p-4 sm:p-6">
+                    <MembershipPlans
+                      rateKey={p.rate as RateKey}
+                      single
+                      featuredFirstOnMobile
+                      idPrefix="mobile-plan"
+                    />
+                    {'addOn' in rates[p.rate as RateKey] && (
+                      <p className="mt-6 font-semibold text-[var(--text-secondary)]">
+                        {(rates[p.rate as RateKey] as { addOn?: string }).addOn}
+                      </p>
+                    )}
+                    <div className="mt-6">
+                      <button
+                        type="button"
+                        aria-controls={panelId}
+                        onClick={() => {
+                          collapseAccordion(p.id)
+                          window.requestAnimationFrame(() => {
+                            document.getElementById(triggerId)?.focus({ preventScroll: true })
+                          })
+                        }}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--accent-primary)] px-3.5 py-2 text-sm font-bold leading-none text-[var(--text-inverse)] transition-colors hover:bg-[var(--accent-primary-hover)]"
+                      >
+                        Collapse accordion
+                        <ChevronUp size={16} strokeWidth={2.25} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )
