@@ -58,120 +58,150 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="tgwm-header">
-      <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
-        <a
-          href={withBase('/')}
-          className="tgwm-logo-link flex shrink-0 items-center"
-          aria-label="The GYM of West Milton - home"
-          data-shake={logoShake}
-          onMouseEnter={() => setLogoShake('in')}
-          onMouseLeave={() => setLogoShake('out')}
-          onAnimationEnd={(e) => {
-            if ((e.target as Element).classList.contains('tgwm-logo-plates-right')) {
-              setLogoShake('idle')
-            }
-          }}
-        >
-          <TgwmLogo className="block h-14 aspect-[464/292] lg:h-[84px]" />
-        </a>
+        <div className="tgwm-header__inner mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:gap-6 lg:px-8 xl:gap-8">
+          <a
+            href={withBase('/')}
+            className="tgwm-logo-link flex shrink-0 items-center"
+            aria-label="The GYM of West Milton - home"
+            data-shake={logoShake}
+            onMouseEnter={() => setLogoShake('in')}
+            onMouseLeave={() => setLogoShake('out')}
+            onAnimationEnd={(e) => {
+              if ((e.target as Element).classList.contains('tgwm-logo-plates-right')) {
+                setLogoShake('idle')
+              }
+            }}
+          >
+            <TgwmLogo className="block h-14 aspect-[464/292] lg:h-[84px]" />
+          </a>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={withBase(l.href)}
-              className="tgwm-nav-link"
-              aria-current={isCurrent(l.href) ? 'page' : undefined}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
+          {/* Desktop navigation */}
+          <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
+            {NAV_LINKS.map((l) => (
+              <a
+                key={l.href}
+                href={withBase(l.href)}
+                className="tgwm-nav-link"
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
 
-        {/* Desktop actions */}
-        <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
-          <ThemeToggle theme={theme} onToggle={toggle} />
-          <ShaderPillButton href={withBase('/contact')} small className="whitespace-nowrap">
-            Join / Contact
-          </ShaderPillButton>
-        </div>
-
-        {/* Mobile permanent action bar */}
-        <div className="flex items-center gap-1.5 lg:hidden">
-            <ShaderPillButton href="sms:9372393134" small aria-label="Text The GYM">
-              Text Us
-              <PhoneIcon size={18} />
+          {/* Desktop actions */}
+          <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
+            <ThemeToggle theme={theme} onToggle={toggle} />
+            <ShaderPillButton href={withBase('/contact')} small className="whitespace-nowrap">
+              Join / Contact
             </ShaderPillButton>
-            <a
-              href={withBase('/contact#contact-form')}
-              className="tgwm-action tgwm-action--message"
-              onClick={(e) => {
-                if (currentRoutePath() !== '/contact') return
-                const el = document.getElementById('contact-form')
-                if (!el) return
-                e.preventDefault()
-                const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
-                history.pushState(null, '', withBase('/contact#contact-form'))
-              }}
-            >
-              Email Us
-              <MailIcon size={18} />
-            </a>
-            <button
-              type="button"
-              className="tgwm-icon-btn"
-              aria-expanded={open}
-              aria-controls="tgwm-mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span className="tgwm-hamburger" aria-hidden="true">
-                <span className="tgwm-hamburger__bar" />
-                <span className="tgwm-hamburger__bar" />
-                <span className="tgwm-hamburger__bar" />
-              </span>
-            </button>
-        </div>
-      </div>
+          </div>
 
-      {/* Always mounted so the 300ms slide-out is visible; hidden from AT/focus while closed */}
-      {(
-        <div id="tgwm-mobile-menu" className="tgwm-menu lg:hidden" data-open={open} aria-hidden={!open}>
-          <div className="tgwm-menu__panel">
-            <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
-              {NAV_LINKS.map((l) => (
+          {/* Mobile action bar */}
+          <div className="flex items-center gap-1.5 lg:hidden">
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <ShaderPillButton href="sms:9372393134" small className="whitespace-nowrap" aria-label="Text The GYM">
+                  Text Us
+                  <PhoneIcon size={18} />
+                </ShaderPillButton>
                 <a
-                  key={l.href}
-                  href={withBase(l.href)}
-                  className="tgwm-menu__link"
-                  aria-current={isCurrent(l.href) ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
+                  href={withBase('/contact#contact-form')}
+                  className="tgwm-action tgwm-action--message"
+                  onClick={(e) => {
+                    if (currentRoutePath() !== '/contact') return
+                    const el = document.getElementById('contact-form')
+                    if (!el) return
+                    e.preventDefault()
+                    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+                    history.pushState(null, '', withBase('/contact#contact-form'))
+                  }}
                 >
-                  {l.label}
+                  Email Us
+                  <MailIcon size={18} />
                 </a>
-              ))}
-              <button type="button" className="tgwm-menu__theme" onClick={() => {
-                toggle()
-                setOpen(false)
-              }} aria-pressed={theme === 'dark'}>
-                <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
-                <span className="tgwm-icon-btn" aria-hidden="true">
-                  <span className="tgwm-theme-icons">
-                    <span className="tgwm-theme-icon tgwm-theme-icon--moon" data-active={theme === 'dark'}>
-                      <MoonIcon />
-                    </span>
-                    <span className="tgwm-theme-icon tgwm-theme-icon--sun" data-active={theme === 'light'}>
-                      <SunIcon />
-                    </span>
-                  </span>
+              </div>
+              <button
+                type="button"
+                className="tgwm-icon-btn shrink-0"
+                aria-expanded={open}
+                aria-controls="tgwm-mobile-menu"
+                aria-label={open ? 'Close menu' : 'Open menu'}
+                onClick={() => setOpen((v) => !v)}
+              >
+                <span className="tgwm-hamburger" aria-hidden="true">
+                  <span className="tgwm-hamburger__bar" />
+                  <span className="tgwm-hamburger__bar" />
+                  <span className="tgwm-hamburger__bar" />
                 </span>
               </button>
-            </nav>
           </div>
         </div>
-      )}
+
+        {/* Always mounted so the 300ms slide-out is visible; hidden from AT/focus while closed */}
+        {(
+          <div id="tgwm-mobile-menu" className="tgwm-menu lg:hidden" data-open={open} aria-hidden={!open}>
+            <div className="tgwm-menu__panel">
+              <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
+                <div className="flex flex-col gap-2.5 border-b border-[var(--header-border)] pb-3 pt-2 sm:hidden">
+                  <ShaderPillButton
+                    href="sms:9372393134"
+                    small
+                    className="w-full justify-center whitespace-nowrap"
+                    aria-label="Text The GYM"
+                  >
+                    Text Us
+                    <PhoneIcon size={18} />
+                  </ShaderPillButton>
+                  <a
+                    href={withBase('/contact#contact-form')}
+                    className="tgwm-action tgwm-action--message w-full justify-center"
+                    onClick={(e) => {
+                      setOpen(false)
+                      if (currentRoutePath() !== '/contact') return
+                      const el = document.getElementById('contact-form')
+                      if (!el) return
+                      e.preventDefault()
+                      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+                      history.pushState(null, '', withBase('/contact#contact-form'))
+                    }}
+                  >
+                    Email Us
+                    <MailIcon size={18} />
+                  </a>
+                </div>
+                {NAV_LINKS.map((l) => (
+                  <a
+                    key={l.href}
+                    href={withBase(l.href)}
+                    className="tgwm-menu__link"
+                    aria-current={isCurrent(l.href) ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+                <button type="button" className="tgwm-menu__theme" onClick={() => {
+                  toggle()
+                  setOpen(false)
+                }} aria-pressed={theme === 'dark'}>
+                  <span>{theme === 'dark' ? 'Dark mode on' : 'Light mode on'}</span>
+                  <span className="tgwm-icon-btn" aria-hidden="true">
+                    <span className="tgwm-theme-icons">
+                      <span className="tgwm-theme-icon tgwm-theme-icon--moon" data-active={theme === 'dark'}>
+                        <MoonIcon />
+                      </span>
+                      <span className="tgwm-theme-icon tgwm-theme-icon--sun" data-active={theme === 'light'}>
+                        <SunIcon />
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </nav>
+            </div>
+          </div>
+        )}
     </header>
   )
 }
