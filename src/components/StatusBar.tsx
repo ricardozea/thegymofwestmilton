@@ -52,7 +52,7 @@ export default function StatusBar() {
           {open ? (
             <>
               <strong>Gym is Open!</strong>
-              <span> (Get your butt in here! {'\u{1F601}'})</span>
+              <span className="block min-[361px]:inline"> (Get your butt in here! {'\u{1F601}'})</span>
             </>
           ) : (
             <strong>Gym currently closed.</strong>
