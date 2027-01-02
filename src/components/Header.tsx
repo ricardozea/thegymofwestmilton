@@ -143,11 +143,11 @@ export default function Header() {
           <div id="tgwm-mobile-menu" className="tgwm-menu lg:hidden" data-open={open} aria-hidden={!open}>
             <div className="tgwm-menu__panel">
               <nav aria-label="Mobile" className="mx-auto flex w-full max-w-7xl flex-col px-4 pb-4 pt-2 sm:px-6">
-                <div className="flex flex-col gap-2.5 border-b border-[var(--header-border)] pb-3 pt-2 sm:hidden">
+                <div className="grid grid-cols-2 gap-2.5 border-b border-[var(--header-border)] pb-3 pt-2 sm:hidden">
                   <ShaderPillButton
                     href="sms:9372393134"
                     small
-                    className="w-full justify-center whitespace-nowrap"
+                    className="w-full justify-center whitespace-nowrap !px-3 !text-[0.9375rem]"
                     aria-label="Text The GYM"
                   >
                     Text Us
@@ -155,7 +155,7 @@ export default function Header() {
                   </ShaderPillButton>
                   <a
                     href={withBase('/contact#contact-form')}
-                    className="tgwm-action tgwm-action--message w-full justify-center"
+                    className="tgwm-action tgwm-action--message w-full justify-center whitespace-nowrap !px-3"
                     onClick={(e) => {
                       setOpen(false)
                       if (currentRoutePath() !== '/contact') return
